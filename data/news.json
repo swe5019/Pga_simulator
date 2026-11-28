@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-11-28T17:34:32Z",
+ "updatedUtc": "2026-11-28T23:42:17Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 6,
-  "golfersMentioned": 5,
-  "news": 6,
+  "items": 5,
+  "golfersMentioned": 4,
+  "news": 5,
   "chatter": 0
  },
  "sources": [
@@ -61,7 +61,7 @@
    "source": "SportsGrid",
    "ok": false,
    "items": 0,
-   "error": "HTTP 404"
+   "error": "TimeoutError"
   },
   {
    "source": "Yahoo Golf",
@@ -108,7 +108,7 @@
   {
    "source": "Google News: PGA DFS",
    "ok": true,
-   "items": 100,
+   "items": 51,
    "error": null
   },
   {
@@ -144,10 +144,10 @@
    "total": 2
   },
   {
-   "name": "Brooks Koepka",
-   "news": 2,
+   "name": "Blades Brown",
+   "news": 1,
    "chatter": 0,
-   "total": 2
+   "total": 1
   },
   {
    "name": "Luke List",
@@ -156,13 +156,7 @@
    "total": 1
   },
   {
-   "name": "Jackson Koivun",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Patrick Rodgers",
+   "name": "Brooks Koepka",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -170,11 +164,22 @@
  ],
  "items": [
   {
-   "title": "Lone Stars: Childress Hall is a private 2-course feast in the Texas Panhandle",
-   "link": "https://golf.com/travel/courses/childress-hall-private-2-course-feast-texas-panhandle/",
-   "summary": "Not since Streamsong in 2013 has a single property debuted two new 18-holers on the same roster. Get to know Childress Hall. The post Lone Stars: Childress Hall is a private 2-course feast in the Texas Panhandle appeared first on Golf .",
-   "published": "Sat, 28 Nov 2026 14:57:43 +0000",
-   "source": "Golf.com",
+   "title": "Belmont Park Horse Racing Picks and Predictions Today for Sunday, November 29",
+   "link": "https://vsin.com/horse-racing/belmont-park-horse-racing-picks-and-predictions-today-for-sunday-november-29/",
+   "summary": "Belmont Park Picks for November 29: SUNDAY AT BELMONT PARK: A pair of popular trainers, Chad Brown and Linda Rice, each with seven entries \u2014 and a pair of leading riders, Flavien Prat and Manny Franco, with eight and seven runners, respectively, highlight the day\u2019s 10-race card. Once all is said and run, Mr. Ed [&#8230;] The post Belmont Park Horse Racing Picks and Predictions Today for Sunday, No",
+   "published": "Sat, 28 Nov 2026 23:20:49 +0000",
+   "source": "VSiN",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown"
+   ]
+  },
+  {
+   "title": "Running Back Matchups to Target in Week 12 - Breece Hall, Cam Skattebo, Chris Rodriguez Jr., more",
+   "link": "https://www.rotoballer.com/nfl-dfs-picks-running-backs-to-target-in-week-12-2026/2001959",
+   "summary": "Welcome to one of the wackiest Sunday NFL DFS main slates of the season. Not only do we have seven [&#8230;]",
+   "published": "Sat, 28 Nov 2026 20:07:26 +0000",
+   "source": "RotoBaller",
    "kind": "news",
    "golfers": [
     "Harry Hall"
@@ -184,7 +189,7 @@
    "title": "Weekend Players To Cut for Week 12 Lineups - Omar Cooper Jr., Mark Andrews, Darren Waller, Rachaad White, Tyler Allgeier, Jordan Addison",
    "link": "https://www.rotoballer.com/weekend-cut-list-rankings-fantasy-football-drops-week-12-2026/2005050",
    "summary": "Welcome back, RotoBallers, to our Weekend Cut List Rankings for fantasy football Week 12 of the 2026 NFL season. The [&#8230;]",
-   "published": "Sat, 28 Nov 2026 14:45:16 +0000",
+   "published": "Sat, 28 Nov 2026 19:55:16 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
@@ -192,37 +197,14 @@
    ]
   },
   {
-   "title": "Running Back Matchups to Target in Week 12- Breece Hall, Cam Skattebo, Chris Rodriguez Jr., more",
-   "link": "https://www.rotoballer.com/nfl-dfs-picks-running-backs-to-target-in-week-12-2026/2001959",
-   "summary": "Welcome to one of the wackiest Sunday NFL DFS main slates of the season. Not only do we have seven [&#8230;]",
-   "published": "Sat, 28 Nov 2026 14:04:26 +0000",
-   "source": "RotoBaller",
+   "title": "Lone Stars: Childress Hall is a private 2-course feast in the Texas Panhandle",
+   "link": "https://golf.com/travel/courses/childress-hall-private-2-course-feast-texas-panhandle/",
+   "summary": "Not since Streamsong in 2013 has a single property debuted two new 18-holers on the same roster. Get to know Childress Hall. The post Lone Stars: Childress Hall is a private 2-course feast in the Texas Panhandle appeared first on Golf .",
+   "published": "Sat, 28 Nov 2026 14:57:43 +0000",
+   "source": "Golf.com",
    "kind": "news",
    "golfers": [
     "Harry Hall"
-   ]
-  },
-  {
-   "title": "Jackson Koivun wins playoff for final skin and picks up $2 million",
-   "link": "https://sports.yahoo.com/golf/articles/jackson-koivun-wins-playoff-final-205016436.html",
-   "summary": "Jackson Koivun was closest-to-the-pin in a playoff for the final skin and edged out Brooks Koepka in a hole worth $2 million, allowing the 21-year-old PGA Tour rookie to win the Skins Game on Friday.",
-   "published": "Fri, 27 Nov 2026 20:50:16 +0000",
-   "source": "Yahoo Golf",
-   "kind": "news",
-   "golfers": [
-    "Jackson Koivun",
-    "Brooks Koepka"
-   ]
-  },
-  {
-   "title": "Black Friday NFL and College Football Best Bets, Predictions",
-   "link": "https://vsin.com/the-vsin-daily/black-friday-nfl-and-college-football-best-bets-predictions/",
-   "summary": "Best Thanksgiving NFL menu ever? Three games with a combined margin of victory of eight points. Three go-ahead scores with a combined five seconds left. Well, maybe not the best if you had the Cowboys in Circa Survivor. Rodgers Is Out. Money Is Coming In. While Aaron Rodgers enjoys free agency, bookmakers are busy taking [&#8230;] The post Black Friday NFL and College Football Best Bets, Predictio",
-   "published": "Fri, 27 Nov 2026 05:53:13 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Patrick Rodgers"
    ]
   },
   {
