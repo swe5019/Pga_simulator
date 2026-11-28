@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-11-28T07:52:21Z",
+ "updatedUtc": "2026-11-28T17:34:32Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
-  "golfersMentioned": 4,
-  "news": 5,
+  "items": 6,
+  "golfersMentioned": 5,
+  "news": 6,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "HTTP 404"
+   "error": "no items"
   },
   {
    "source": "VSiN",
@@ -108,7 +108,7 @@
   {
    "source": "Google News: PGA DFS",
    "ok": true,
-   "items": 52,
+   "items": 100,
    "error": null
   },
   {
@@ -138,16 +138,22 @@
  ],
  "mentions": [
   {
+   "name": "Harry Hall",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
    "name": "Brooks Koepka",
    "news": 2,
    "chatter": 0,
    "total": 2
   },
   {
-   "name": "Patrick Rodgers",
-   "news": 2,
+   "name": "Luke List",
+   "news": 1,
    "chatter": 0,
-   "total": 2
+   "total": 1
   },
   {
    "name": "Jackson Koivun",
@@ -156,13 +162,46 @@
    "total": 1
   },
   {
-   "name": "Michael Johnson",
+   "name": "Patrick Rodgers",
    "news": 1,
    "chatter": 0,
    "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Lone Stars: Childress Hall is a private 2-course feast in the Texas Panhandle",
+   "link": "https://golf.com/travel/courses/childress-hall-private-2-course-feast-texas-panhandle/",
+   "summary": "Not since Streamsong in 2013 has a single property debuted two new 18-holers on the same roster. Get to know Childress Hall. The post Lone Stars: Childress Hall is a private 2-course feast in the Texas Panhandle appeared first on Golf .",
+   "published": "Sat, 28 Nov 2026 14:57:43 +0000",
+   "source": "Golf.com",
+   "kind": "news",
+   "golfers": [
+    "Harry Hall"
+   ]
+  },
+  {
+   "title": "Weekend Players To Cut for Week 12 Lineups - Omar Cooper Jr., Mark Andrews, Darren Waller, Rachaad White, Tyler Allgeier, Jordan Addison",
+   "link": "https://www.rotoballer.com/weekend-cut-list-rankings-fantasy-football-drops-week-12-2026/2005050",
+   "summary": "Welcome back, RotoBallers, to our Weekend Cut List Rankings for fantasy football Week 12 of the 2026 NFL season. The [&#8230;]",
+   "published": "Sat, 28 Nov 2026 14:45:16 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Luke List"
+   ]
+  },
+  {
+   "title": "Running Back Matchups to Target in Week 12- Breece Hall, Cam Skattebo, Chris Rodriguez Jr., more",
+   "link": "https://www.rotoballer.com/nfl-dfs-picks-running-backs-to-target-in-week-12-2026/2001959",
+   "summary": "Welcome to one of the wackiest Sunday NFL DFS main slates of the season. Not only do we have seven [&#8230;]",
+   "published": "Sat, 28 Nov 2026 14:04:26 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Harry Hall"
+   ]
+  },
   {
    "title": "Jackson Koivun wins playoff for final skin and picks up $2 million",
    "link": "https://sports.yahoo.com/golf/articles/jackson-koivun-wins-playoff-final-205016436.html",
@@ -176,32 +215,10 @@
    ]
   },
   {
-   "title": "Mid-Week Waiver Wire Rankings for Week 12 (2026): Fantasy Football Pickups for Ted Hurst, Jack Bech, Tyler Higbee, Kaleb Johnson, Jonathon Brooks, Chris Rodriguez Jr., more",
-   "link": "https://www.rotoballer.com/mid-week-waiver-wire-rankings-fantasy-football-week-12-2026/2003727",
-   "summary": "Hey RotoBallers! Happy Thanksgiving! Week 12 will be unique, with football games on Wednesday, Thursday, Friday, Sunday, and Monday. Most [&#8230;]",
-   "published": "Fri, 27 Nov 2026 16:15:18 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Michael Johnson"
-   ]
-  },
-  {
    "title": "Black Friday NFL and College Football Best Bets, Predictions",
    "link": "https://vsin.com/the-vsin-daily/black-friday-nfl-and-college-football-best-bets-predictions/",
    "summary": "Best Thanksgiving NFL menu ever? Three games with a combined margin of victory of eight points. Three go-ahead scores with a combined five seconds left. Well, maybe not the best if you had the Cowboys in Circa Survivor. Rodgers Is Out. Money Is Coming In. While Aaron Rodgers enjoys free agency, bookmakers are busy taking [&#8230;] The post Black Friday NFL and College Football Best Bets, Predictio",
    "published": "Fri, 27 Nov 2026 05:53:13 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Patrick Rodgers"
-   ]
-  },
-  {
-   "title": "Broncos vs. Steelers Predictions: Week 12 Black Friday odds, picks, and player props",
-   "link": "https://vsin.com/nfl/broncos-vs-steelers-predictions-week-12-black-friday-odds-picks-and-player-props/",
-   "summary": "The 2026 season&#8217;s Black Friday NFL game features the Pittsburgh Steelers hosting the Denver Broncos. The team will be doing that fresh off the decision to bench \u2014 and release \u2014 Aaron Rodgers. Keep reading for betting odds, picks, and player props for this exciting showdown. Also, make sure you head over to our Week 12 [&#8230;] The post Broncos vs. Steelers Predictions: Week 12 Black Friday ",
-   "published": "Fri, 27 Nov 2026 03:37:27 +0000",
    "source": "VSiN",
    "kind": "news",
    "golfers": [
