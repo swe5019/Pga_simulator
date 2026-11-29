@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-11-28T23:42:17Z",
+ "updatedUtc": "2026-11-29T07:30:48Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
-  "golfersMentioned": 4,
-  "news": 5,
+  "items": 8,
+  "golfersMentioned": 10,
+  "news": 8,
   "chatter": 0
  },
  "sources": [
@@ -61,7 +61,7 @@
    "source": "SportsGrid",
    "ok": false,
    "items": 0,
-   "error": "TimeoutError"
+   "error": "HTTP 404"
   },
   {
    "source": "Yahoo Golf",
@@ -108,13 +108,13 @@
   {
    "source": "Google News: PGA DFS",
    "ok": true,
-   "items": 51,
+   "items": 52,
    "error": null
   },
   {
    "source": "Google News: PGA WD",
    "ok": true,
-   "items": 52,
+   "items": 51,
    "error": null
   },
   {
@@ -144,6 +144,42 @@
    "total": 2
   },
   {
+   "name": "Michael Johnson",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Chris Kirk",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Jordan L. Smith",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Denny McCarthy",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Matt Wallace",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Troy Merritt",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
    "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
@@ -163,6 +199,42 @@
   }
  ],
  "items": [
+  {
+   "title": "5 Fantasy Football Bold Predictions - John Johnson's Week 12 Picks (2026)",
+   "link": "https://www.rotoballer.com/week-12-fantasy-football-bold-predictions-john-johnsons-5-picks-2026/2006997",
+   "summary": "As a fantasy football analyst, nothing is more fun than making wild claims and getting absolutely roasted for them after [&#8230;]",
+   "published": "Sun, 29 Nov 2026 01:23:29 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Michael Johnson"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 12? Jayden Daniels, Kirk Cousins, Cam Ward, Geno Smith, C.J. Stroud, Deshaun Watson, J.J. McCarthy, Fernando Mendoza, Anthony Richardson, Sam Darnold",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-12-jayden-daniels-kirk-cousins-cam-ward-geno-smith-sam-darnold-c-j-stroud-deshaun-watson-j-j-mccarthy-fernando-mendoza-anthony-richardson-sr/2006937",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 12 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sun, 29 Nov 2026 01:06:22 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Chris Kirk",
+    "Jordan L. Smith",
+    "Denny McCarthy"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 12? Omarion Hampton, Antonio Williams, Ladd McConkey, Deebo Samuel Sr., Jacory Croskey-Merritt, Harrison Wallace III, Mack Hollins",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-12-omarion-hampton-antonio-williams-ladd-mcconkey-deebo-samuel-sr-jacory-croskey-merritt-harrison-wallace-iii-mack-hollins/2007204",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 12 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sun, 29 Nov 2026 00:51:39 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace",
+    "Troy Merritt"
+   ]
+  },
   {
    "title": "Belmont Park Horse Racing Picks and Predictions Today for Sunday, November 29",
    "link": "https://vsin.com/horse-racing/belmont-park-horse-racing-picks-and-predictions-today-for-sunday-november-29/",
