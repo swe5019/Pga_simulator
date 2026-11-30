@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-11-30T00:19:43Z",
+ "updatedUtc": "2026-11-30T08:41:48Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
-  "golfersMentioned": 6,
-  "news": 5,
+  "items": 3,
+  "golfersMentioned": 4,
+  "news": 3,
   "chatter": 0
  },
  "sources": [
@@ -108,13 +108,13 @@
   {
    "source": "Google News: PGA DFS",
    "ok": true,
-   "items": 100,
+   "items": 54,
    "error": null
   },
   {
    "source": "Google News: PGA WD",
    "ok": true,
-   "items": 100,
+   "items": 50,
    "error": null
   },
   {
@@ -160,18 +160,6 @@
    "news": 1,
    "chatter": 0,
    "total": 1
-  },
-  {
-   "name": "Harry Hall",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Blades Brown",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
   }
  ],
  "items": [
@@ -207,28 +195,6 @@
    "kind": "news",
    "golfers": [
     "Harris English"
-   ]
-  },
-  {
-   "title": "Running Back Matchups to Target in Week 12 - Breece Hall, Cam Skattebo, Chris Rodriguez Jr., more",
-   "link": "https://www.rotoballer.com/nfl-dfs-picks-running-backs-to-target-in-week-12-2026/2001959",
-   "summary": "Welcome to one of the wackiest Sunday NFL DFS main slates of the season. Not only do we have seven [&#8230;]",
-   "published": "Sun, 29 Nov 2026 03:07:26 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Harry Hall"
-   ]
-  },
-  {
-   "title": "Belmont Park Horse Racing Picks and Predictions Today for Sunday, November 29",
-   "link": "https://vsin.com/horse-racing/belmont-park-horse-racing-picks-and-predictions-today-for-sunday-november-29/",
-   "summary": "Belmont Park Picks for November 29: SUNDAY AT BELMONT PARK: A pair of popular trainers, Chad Brown and Linda Rice, each with seven entries \u2014 and a pair of leading riders, Flavien Prat and Manny Franco, with eight and seven runners, respectively, highlight the day\u2019s 10-race card. Once all is said and run, Mr. Ed [&#8230;] The post Belmont Park Horse Racing Picks and Predictions Today for Sunday, No",
-   "published": "Sat, 28 Nov 2026 23:20:49 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Blades Brown"
    ]
   }
  ]
