@@ -1,19 +1,19 @@
 {
- "updatedUtc": "2026-11-30T08:41:48Z",
+ "updatedUtc": "2026-11-30T22:38:05Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 3,
-  "golfersMentioned": 4,
-  "news": 3,
+  "items": 11,
+  "golfersMentioned": 9,
+  "news": 11,
   "chatter": 0
  },
  "sources": [
   {
    "source": "RotoWire Golf",
-   "ok": false,
-   "items": 0,
-   "error": "no items"
+   "ok": true,
+   "items": 2,
+   "error": null
   },
   {
    "source": "RotoBaller Golf",
@@ -108,13 +108,13 @@
   {
    "source": "Google News: PGA DFS",
    "ok": true,
-   "items": 54,
+   "items": 100,
    "error": null
   },
   {
    "source": "Google News: PGA WD",
    "ok": true,
-   "items": 50,
+   "items": 100,
    "error": null
   },
   {
@@ -138,19 +138,43 @@
  ],
  "mentions": [
   {
-   "name": "Jordan L. Smith",
-   "news": 1,
+   "name": "Carson Young",
+   "news": 2,
    "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Rasmus Neergaard-Petersen",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
+   "total": 2
   },
   {
    "name": "Luke List",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Blades Brown",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Neal Shipley",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Cameron Champ",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Mark Hubbard",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Harry Hall",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -160,26 +184,31 @@
    "news": 1,
    "chatter": 0,
    "total": 1
+  },
+  {
+   "name": "Jeremy Paul",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
   }
  ],
  "items": [
   {
-   "title": "Rasmus Neergaard-Petersen comments on Australian golf fans after his 2025 showdown with Cam Smith",
-   "link": "https://sports.yahoo.com/golf/articles/rasmus-neergaard-petersen-comments-australian-233000904.html",
-   "summary": "Rasmus Neergaard-Petersen has heaped praise on the fans who attended the Australian Open 12 months ago as he reflected on his battle with Cam Smith at Royal Melbourne. It has been a dramatic year for the Dane.",
-   "published": "Sun, 29 Nov 2026 23:30:00 +0000",
-   "source": "Yahoo Golf",
+   "title": "Bryce Young Player Props | Panthers vs Bucs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets)",
+   "link": "https://www.fantasylabs.com/articles/bryce-young-player-props-panthers-vs-bucs-prediction-best-nfl-prop-bets-today-best-nfl-player-props-anytime-td-scorer-mnf-best-bets/",
+   "summary": "The Novig promo code () is perfect to use on Monday Night Football, and this Panthers vs Bucs prediction rounds up... The post Bryce Young Player Props | Panthers vs Bucs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets) appeared first on FantasyLabs .",
+   "published": "Mon, 30 Nov 2026 20:26:19 +0000",
+   "source": "FantasyLabs",
    "kind": "news",
    "golfers": [
-    "Jordan L. Smith",
-    "Rasmus Neergaard-Petersen"
+    "Carson Young"
    ]
   },
   {
-   "title": "The Cut List - Time To Let Go? Who To Consider Dropping For Fantasy Hockey (Week 10)",
-   "link": "https://www.rotoballer.com/the-cut-list-fantasy-hockey-busts-drops-for-week-10-2026/2006761",
-   "summary": "Hey RotoBallers! With another week of NHL action behind us, it's time to take a look at the waiver wire. [&#8230;]",
-   "published": "Sun, 29 Nov 2026 12:42:13 +0000",
+   "title": "Players To Cut Before Week 13 Fantasy Football? Alvin Kamara, Kyle Pitts Sr., Ryan Flournoy, Keenan Allen, Brian Thomas Jr., Bo Nix, Tre Tucker",
+   "link": "https://www.rotoballer.com/cut-list-rankings-fantasy-football-drops-before-week-13-2026/2008275",
+   "summary": "Welcome back, RotoBallers, to our Cut List Rankings for fantasy football Week 13 of the 2026 NFL season. The fantasy [&#8230;]",
+   "published": "Mon, 30 Nov 2026 19:00:52 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
@@ -187,14 +216,104 @@
    ]
   },
   {
-   "title": "EPL DFS Lineup Picks for DraftKings And FanDuel (11/29/26) - English Premier League Soccer Matchweek 12",
-   "link": "https://www.rotoballer.com/epl-dfs-lineup-picks-for-draftkings-and-fanduel-matchweek-12-english-premier-league-soccer-2/2007351",
-   "summary": "Welcome back to \"The Kick-Off!\" and welcome to the 2026-27 season! European play this midweek, followed by another round of [&#8230;]",
-   "published": "Sun, 29 Nov 2026 11:00:36 +0000",
+   "title": "Tiger Woods odds: What chances oddsmakers are giving 15-time major champ to win Hero World Challenge",
+   "link": "https://sports.yahoo.com/betting/articles/tiger-woods-odds-chances-oddsmakers-180932515.html",
+   "summary": "Tiger Woods is playing golf this week in the Bahamas, his first tournament since the 2024 Open Championship. Here are his odds to win the Hero World Challenge.",
+   "published": "Mon, 30 Nov 2026 18:09:32 +0000",
+   "source": "Yahoo Golf",
+   "kind": "news",
+   "golfers": [
+    "Cameron Champ"
+   ]
+  },
+  {
+   "title": "Who Should I Drop for Fantasy Football Week 13? Deshaun Watson, Brian Thomas Jr,, Antonio Williams, Mark Andrews, Keenan Allen, A.J. Brown, Mike Gesicki, Colston Loveland, Tre Tucker",
+   "link": "https://www.rotoballer.com/who-should-i-drop-for-week-13-deshaun-watson-brian-thomas-jr-antonio-williams-mark-andrews-keenan-allen-a-j-brown-mike-gesicki-colston-loveland-tre-tucker/2008374",
+   "summary": "Who Should I Drop? Who Should I Keep? Some of the most common Week 13 fantasy football cut candidates include [&#8230;]",
+   "published": "Mon, 30 Nov 2026 16:03:33 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
+    "Blades Brown"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 12? Emeka Egbuka, Jalen Coker, Chuba Hubbard, Bryce Young, Bucky Irving, Kenny Gainwell, Darren Waller, Tetairoa McMillan, Baker Mayfield, Chris Godwin Jr.",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-12-emeka-egbuka-jalen-coker-chuba-hubbard-bryce-young-bucky-irving-kenny-gainwell-darren-waller-tetairoa-mcmillan-baker-mayfield-chris-godwin-jr-2/2007219",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 12 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Mon, 30 Nov 2026 15:32:40 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Carson Young",
+    "Mark Hubbard"
+   ]
+  },
+  {
+   "title": "Week 13 Waiver Wire Rankings - Fantasy Football Pickups Include Malachi Fields, Justice Hill, Jerry Jeudy, Josh Cameron, Will Shipley, Romeo Doubs, RJ Harvey,Sam Roush, more",
+   "link": "https://www.rotoballer.com/waiver-wire-rankings-fantasy-football-week-13-2026/2008145",
+   "summary": "After a week of having NFL games almost every single day, Week 13 has arrived! Fantasy playoffs begin in two [&#8230;]",
+   "published": "Mon, 30 Nov 2026 15:20:47 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Neal Shipley"
+   ]
+  },
+  {
+   "title": "Biggest Fantasy Football Busts of the Week - Fantasy Outlooks for Josh Allen, Breece Hall, Chase Brown, Ja'Marr Chase, Isaiah Likely",
+   "link": "https://www.rotoballer.com/biggest-busts-fantasy-football-week-12-disappointments-2026/2008125",
+   "summary": "Week 12 of the 2026 NFL season delivered a little bit of everything, ranging from a Thanksgiving Day triple-header to [&#8230;]",
+   "published": "Mon, 30 Nov 2026 15:10:00 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown",
+    "Harry Hall"
+   ]
+  },
+  {
+   "title": "Running Back Fantasy Football Waiver Wire Pickups for Week 13 - Samaje Perine, Will Shipley, Justice Hill, Kenny Gainwell",
+   "link": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-13-2026/2002173",
+   "summary": "You have dedicated extensive time and energy to your roster management throughout the regular season, which has been fueled by [&#8230;]",
+   "published": "Mon, 30 Nov 2026 14:20:19 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Neal Shipley"
+   ]
+  },
+  {
+   "title": "EPL Best Bets and Predictions December 1-3",
+   "link": "https://vsin.com/soccer/epl-best-bets-and-predictions-december-1-3/",
+   "summary": "EPL Best Bets and Predictions December 1-3 The English Premier League hurtles straight into a full midweek slate fresh off a chaotic Matchday 12, which was wrapped up by a fiery 2-2 tie between Arsenal and Manchester City. The aftermath saw City demanding formal answers from Pro Ref (the organization responsible for supplying match officials) [&#8230;] The post EPL Best Bets and Predictions Decemb",
+   "published": "Mon, 30 Nov 2026 13:17:02 +0000",
+   "source": "VSiN",
+   "kind": "news",
+   "golfers": [
     "Harris English"
+   ]
+  },
+  {
+   "title": "Spotted: Callaway adds new Quantum 2 lineup to USGA Conforming List",
+   "link": "https://golfwrx.com/790677/spotted-callaway-adds-new-quantum-2-lineup-to-usga-conforming-list/",
+   "summary": "The gear rumor mill just shifted into overdrive. Six new Callaway drivers under the Quantum 2 name have officially appeared on the USGA Conforming List, offering our first look at the follow-up to the original Quantum lineup. While Callaway hasn\u2019t made an official announcement yet, the USGA database listings reveal a massive six-head lineup, subtle [&#8230;]",
+   "published": "Mon, 30 Nov 2026 13:15:02 +0000",
+   "source": "GolfWRX",
+   "kind": "news",
+   "golfers": [
+    "Luke List"
+   ]
+  },
+  {
+   "title": "Merson: Alonso is in trouble if Chelsea lose to Palace",
+   "link": "https://www.skysports.com/football/news/12040/13618306/xabi-alonso-is-in-trouble-if-chelsea-lose-to-crystal-palace-this-week-says-paul-merson",
+   "summary": "In his latest Sky Sports column, Paul Merson previews a \"massive\" game between Chelsea and Crystal Palace, which he believes could have huge ramifications for Xabi Alonso's future.",
+   "published": "Mon, 30 Nov 2026 10:20:00 GMT",
+   "source": "Sky Sports Golf",
+   "kind": "news",
+   "golfers": [
+    "Jeremy Paul"
    ]
   }
  ]
