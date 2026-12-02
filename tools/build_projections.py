@@ -107,6 +107,15 @@ SAME_DEFAULT = 0.04
 # purpose, so it can only ever catch residue.
 MIN_LINES_IF_RULED_OUT = 4
 
+# How many betting lines a player needs before his market presence is allowed
+# to outrank a team mate's season usage on the depth chart. Deliberately well
+# above a stray line and well below a full book: midweek the median priced
+# player carries about five, and a properly priced starter carries twenty to
+# forty. At 38 against 0, Mason Rudolph clears it over a released Aaron
+# Rodgers; at 1 against 0, Zach Ertz does not clear it over Dallas Goedert.
+MIN_LINES_TO_OUTRANK = 10
+
+
 
 # Opposing team: a shootout lifts both sides, but weakly. Running backs are
 # the exception, since only one team can control the clock.
@@ -596,9 +605,50 @@ def simulate_slate(trials=None):
                   for r in rows)
         if meta_team.get(key) and meta_pos.get(key):
             usage[(meta_team[key], meta_pos[key])].append((tot, key))
+    # THE MARKET OUTRANKS THE SEASON, which is the same principle the skip
+    # rules below already run on, applied to depth rank where it had been
+    # missed. Usage alone is backward looking and cannot tell that a player
+    # has gone: Aaron Rodgers started ten games for Pittsburgh, was released,
+    # and still held rank 1 there with ZERO betting lines on him while Mason
+    # Rudolph, the actual starter carrying 38 lines, sat at rank 2.
+    #
+    # That is not cosmetic. Rank 1 is what the QB correlation is induced
+    # around, further down this file:
+    #
+    #     qbs = [p for p in players if p["pos"] == "QB" and p["rank"] == 1]
+    #
+    # so Pittsburgh's quarterback-to-receiver correlation was being built
+    # around a man who is not on the team, and Rudolph was left with no
+    # correlation to his own pass catchers at all. Every Pittsburgh stack this
+    # project priced was therefore missing the one thing a stack is for.
+    #
+    # THE TEST HAS TO BE A FULL MARKET, NOT ANY LINE AT ALL. A first attempt
+    # at this promoted anyone with a line over anyone without, and that is
+    # wrong midweek: on a Tuesday the median priced player carries five lines
+    # and most genuine starters carry none yet, so it demoted Dallas Goedert
+    # to rank 3 behind a backup tight end holding one stray line. A player is
+    # only treated as having replaced a team mate when the book prices him
+    # PROPERLY and the other not at all.
+    #
+    # Rodgers against Rudolph is 0 lines against 38, which clears this easily.
+    # Goedert against Ertz was 0 against 1, which does not, so usage still
+    # decides there and nothing moves.
+    def market_rank(key):
+        return 1 if len(props_by_player.get(key) or ()) >= MIN_LINES_TO_OUTRANK \
+            else 0
+
     depth = {}
     for (team, pos), lst in usage.items():
-        for i, (_, key) in enumerate(sorted(lst, reverse=True)):
+        # Only reorder on market grounds when somebody is properly priced AND
+        # somebody else has nothing at all; otherwise leave usage alone.
+        priced = [z for z in lst if market_rank(z[1])]
+        blank = [z for z in lst if not props_by_player.get(z[1])]
+        if priced and blank:
+            ordered = sorted(lst, key=lambda z: (market_rank(z[1]), z[0]),
+                             reverse=True)
+        else:
+            ordered = sorted(lst, reverse=True)
+        for i, (_, key) in enumerate(ordered):
             depth[key] = i + 1
 
     built = []
