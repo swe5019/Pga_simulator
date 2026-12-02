@@ -1,494 +1,151 @@
 {
- "updatedUtc": "2026-11-27T21:41:03Z",
- "tournament": "EVENT_2026W48",
- "date": "11/29/26",
+ "updatedUtc": "2026-12-02T11:22:59Z",
+ "tournament": "EVENT_2026W49",
+ "date": "12/3/26",
  "event": "",
- "draftGroupId": "157342",
+ "draftGroupId": "157307",
  "isShowdown": true,
- "count": 69,
+ "count": 20,
  "players": [
   {
-   "name": "Min Woo Lee",
-   "salary": 10800,
+   "name": "Scottie Scheffler",
+   "salary": 14500,
    "status": "",
    "out": false,
-   "dkId": 60544
+   "dkId": 607
   },
   {
-   "name": "Daniel Hillier",
-   "salary": 10600,
+   "name": "Xander Schauffele",
+   "salary": 10200,
    "status": "",
    "out": false,
-   "dkId": 1106
+   "dkId": 722
   },
   {
-   "name": "Adam Scott",
-   "salary": 10500,
-   "status": "",
-   "out": false,
-   "dkId": 875
-  },
-  {
-   "name": "Tom McKibbin",
-   "salary": 10100,
-   "status": "",
-   "out": false,
-   "dkId": 452173
-  },
-  {
-   "name": "Alex Noren",
-   "salary": 10000,
-   "status": "",
-   "out": false,
-   "dkId": 1162
-  },
-  {
-   "name": "Sudarshan Yellamaraju",
+   "name": "Matt Fitzpatrick",
    "salary": 9800,
    "status": "",
    "out": false,
-   "dkId": 706283
+   "dkId": 1199
   },
   {
-   "name": "David Puig",
-   "salary": 9700,
-   "status": "",
-   "out": false,
-   "dkId": 607241
-  },
-  {
-   "name": "Cameron Smith",
+   "name": "Cameron Young",
    "salary": 9500,
    "status": "",
    "out": false,
-   "dkId": 532
+   "dkId": 849
   },
   {
-   "name": "Sandy Scott",
-   "salary": 9300,
-   "status": "",
-   "out": false,
-   "dkId": 452006
-  },
-  {
-   "name": "Nicolai H\u00f8jgaard",
+   "name": "Chris Gotterup",
    "salary": 9200,
    "status": "",
    "out": false,
-   "dkId": 60190
+   "dkId": 525575
   },
   {
-   "name": "Thomas Morrison",
+   "name": "Sam Burns",
    "salary": 9100,
    "status": "",
    "out": false,
-   "dkId": 704841
+   "dkId": 582
   },
   {
-   "name": "Thomas Pieters",
-   "salary": 9000,
-   "status": "",
-   "out": false,
-   "dkId": 864
-  },
-  {
-   "name": "Kazuma Kobori",
-   "salary": 8900,
-   "status": "",
-   "out": false,
-   "dkId": 748452
-  },
-  {
-   "name": "Sam Bairstow",
-   "salary": 8800,
-   "status": "",
-   "out": false,
-   "dkId": 578419
-  },
-  {
-   "name": "Cameron Davis",
-   "salary": 8700,
-   "status": "",
-   "out": false,
-   "dkId": 578
-  },
-  {
-   "name": "Nicolai Von Dellingshausen",
+   "name": "Si Woo Kim",
    "salary": 8600,
    "status": "",
    "out": false,
-   "dkId": 60682
+   "dkId": 870
   },
   {
-   "name": "Haydn Barron",
+   "name": "Hideki Matsuyama",
    "salary": 8500,
    "status": "",
    "out": false,
-   "dkId": 684903
+   "dkId": 1130
   },
   {
-   "name": "Byeong Hun An",
-   "salary": 8400,
-   "status": "",
-   "out": false,
-   "dkId": 639
-  },
-  {
-   "name": "Carlos Ortiz",
+   "name": "J.J. Spaun",
    "salary": 8300,
    "status": "",
    "out": false,
-   "dkId": 580
+   "dkId": 611
   },
   {
-   "name": "Wenyi Ding",
+   "name": "Jacob Bridgeman",
    "salary": 8200,
    "status": "",
    "out": false,
-   "dkId": 685440
+   "dkId": 640848
   },
   {
-   "name": "Marc Leishman",
-   "salary": 8100,
-   "status": "",
-   "out": false,
-   "dkId": 555
-  },
-  {
-   "name": "Michael La Sasso",
+   "name": "Ryan Gerard",
    "salary": 8000,
    "status": "",
    "out": false,
-   "dkId": 900502
+   "dkId": 645035
   },
   {
-   "name": "Lars Van Der Vight",
-   "salary": 8000,
-   "status": "",
-   "out": false,
-   "dkId": 600046
-  },
-  {
-   "name": "Matteo Cristoni",
+   "name": "Tom Kim",
    "salary": 7900,
    "status": "",
    "out": false,
-   "dkId": 992030
+   "dkId": 468158
   },
   {
-   "name": "Daniel Gale",
-   "salary": 7900,
-   "status": "",
-   "out": false,
-   "dkId": 60265
-  },
-  {
-   "name": "Romain Langasque",
+   "name": "Justin Thomas",
    "salary": 7800,
    "status": "",
    "out": false,
-   "dkId": 688
+   "dkId": 1012
   },
   {
-   "name": "MJ Maguire",
-   "salary": 7800,
-   "status": "",
-   "out": false,
-   "dkId": 450611
-  },
-  {
-   "name": "Eddie Pepperell",
-   "salary": 7700,
-   "status": "",
-   "out": false,
-   "dkId": 1152
-  },
-  {
-   "name": "Yanhan Zhou",
-   "salary": 7700,
-   "status": "",
-   "out": false,
-   "dkId": 787760
-  },
-  {
-   "name": "Travis Smyth",
-   "salary": 7600,
-   "status": "",
-   "out": false,
-   "dkId": 60501
-  },
-  {
-   "name": "Thomas Giroux",
-   "salary": 7600,
-   "status": "",
-   "out": false,
-   "dkId": 779677
-  },
-  {
-   "name": "Kiradech Aphibarnrat",
-   "salary": 7500,
-   "status": "",
-   "out": false,
-   "dkId": 1110
-  },
-  {
-   "name": "James Marchesani",
-   "salary": 7500,
-   "status": "",
-   "out": false,
-   "dkId": 60432
-  },
-  {
-   "name": "Nick Voke",
+   "name": "Michael Brennan",
    "salary": 7400,
    "status": "",
    "out": false,
-   "dkId": 60470
+   "dkId": 627796
   },
   {
-   "name": "Elvis Smylie",
-   "salary": 7400,
-   "status": "",
-   "out": false,
-   "dkId": 575536
-  },
-  {
-   "name": "Tapio Pulkkanen",
-   "salary": 7300,
-   "status": "",
-   "out": false,
-   "dkId": 60588
-  },
-  {
-   "name": "Austen Truslow",
-   "salary": 7300,
-   "status": "",
-   "out": false,
-   "dkId": 1155
-  },
-  {
-   "name": "Wade Ormsby",
-   "salary": 7200,
-   "status": "",
-   "out": false,
-   "dkId": 60328
-  },
-  {
-   "name": "Blake Proverbs",
-   "salary": 7200,
-   "status": "",
-   "out": false,
-   "dkId": 60258
-  },
-  {
-   "name": "Douglas Klein",
+   "name": "Robert MacIntyre",
    "salary": 7100,
    "status": "",
    "out": false,
-   "dkId": 60120
+   "dkId": 822
   },
   {
-   "name": "Ricardo Gouveia",
-   "salary": 7100,
-   "status": "",
-   "out": false,
-   "dkId": 60234
-  },
-  {
-   "name": "Maxence Giboudot",
-   "salary": 7000,
-   "status": "",
-   "out": false,
-   "dkId": 1089359
-  },
-  {
-   "name": "Rocco Repetto Taylor",
-   "salary": 7000,
-   "status": "",
-   "out": false,
-   "dkId": 946202
-  },
-  {
-   "name": "Jake McLeod",
-   "salary": 6900,
-   "status": "",
-   "out": false,
-   "dkId": 1207
-  },
-  {
-   "name": "Austin Bautista",
-   "salary": 6900,
-   "status": "",
-   "out": false,
-   "dkId": 525725
-  },
-  {
-   "name": "Anthony Quayle",
+   "name": "Akshay Bhatia",
    "salary": 6800,
    "status": "",
    "out": false,
-   "dkId": 60769
+   "dkId": 952
   },
   {
-   "name": "Filippo Celli",
-   "salary": 6800,
-   "status": "",
-   "out": false,
-   "dkId": 598260
-  },
-  {
-   "name": "Marc Warren",
-   "salary": 6700,
-   "status": "",
-   "out": false,
-   "dkId": 60461
-  },
-  {
-   "name": "Matt Jones",
-   "salary": 6700,
-   "status": "",
-   "out": false,
-   "dkId": 575
-  },
-  {
-   "name": "Adam Bland",
+   "name": "Keegan Bradley",
    "salary": 6600,
    "status": "",
    "out": false,
-   "dkId": 60707
+   "dkId": 518
   },
   {
-   "name": "Eliot Baker",
-   "salary": 6600,
-   "status": "",
-   "out": false,
-   "dkId": 1027070
-  },
-  {
-   "name": "Sebastian S\u00f6derberg",
-   "salary": 6500,
-   "status": "",
-   "out": false,
-   "dkId": 60233
-  },
-  {
-   "name": "Ian Snyman",
-   "salary": 6500,
-   "status": "",
-   "out": false,
-   "dkId": 650239
-  },
-  {
-   "name": "Tom Lewis",
-   "salary": 6500,
-   "status": "",
-   "out": false,
-   "dkId": 548
-  },
-  {
-   "name": "Andrew Wilson",
+   "name": "Rickie Fowler",
    "salary": 6400,
    "status": "",
    "out": false,
-   "dkId": 755
+   "dkId": 991
   },
   {
-   "name": "David Micheluzzi",
-   "salary": 6400,
-   "status": "",
-   "out": false,
-   "dkId": 60677
-  },
-  {
-   "name": "Paul Beauvy",
-   "salary": 6400,
-   "status": "",
-   "out": false,
-   "dkId": 1049602
-  },
-  {
-   "name": "Louis Dobbelaar",
-   "salary": 6300,
-   "status": "",
-   "out": false,
-   "dkId": 471291
-  },
-  {
-   "name": "Marcus Helligkilde",
-   "salary": 6300,
-   "status": "",
-   "out": false,
-   "dkId": 501164
-  },
-  {
-   "name": "Will Enefer",
-   "salary": 6300,
-   "status": "",
-   "out": false,
-   "dkId": 514040
-  },
-  {
-   "name": "Jordan Doull",
+   "name": "Sepp Straka",
    "salary": 6200,
    "status": "",
    "out": false,
-   "dkId": 849790
+   "dkId": 654
   },
   {
-   "name": "Herman Loubser",
-   "salary": 6200,
-   "status": "",
-   "out": false,
-   "dkId": 60602
-  },
-  {
-   "name": "Jason Scrivener",
-   "salary": 6200,
-   "status": "",
-   "out": false,
-   "dkId": 1189
-  },
-  {
-   "name": "Jack Thompson",
-   "salary": 6100,
-   "status": "",
-   "out": false,
-   "dkId": 60460
-  },
-  {
-   "name": "Connor McKinney",
-   "salary": 6100,
-   "status": "",
-   "out": false,
-   "dkId": 684900
-  },
-  {
-   "name": "John Gough",
-   "salary": 6100,
-   "status": "",
-   "out": false,
-   "dkId": 657123
-  },
-  {
-   "name": "Jack Murdoch",
+   "name": "Tiger Woods",
    "salary": 6000,
    "status": "",
    "out": false,
-   "dkId": 685687
-  },
-  {
-   "name": "Jared Edwards",
-   "salary": 6000,
-   "status": "",
-   "out": false,
-   "dkId": 1089354
-  },
-  {
-   "name": "Connor McDade",
-   "salary": 6000,
-   "status": "",
-   "out": false,
-   "dkId": 749530
+   "dkId": 1135
   }
  ]
 }
