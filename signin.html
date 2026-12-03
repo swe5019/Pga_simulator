@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in | SlateSims</title>
+  <link rel="icon" href="assets/img/favicon.svg?v=20260730v" type="image/svg+xml" />
+  <link rel="canonical" href="https://slatesims.com/signin.html" />
+  <meta name="description" content="Sign in to the SlateSims beta with a one time link sent to your email." />
+  <!-- A sign in page has nothing for a search engine and should never be the
+       result someone lands on, so it is kept out of the index entirely. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261017a" />
+  <style>
+    .signbox { max-width: 440px; margin: 8vh auto; padding: 0 16px; }
+    .signbox h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .signbox .sub { margin: 0 0 22px; }
+    .signbox form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .signbox input[type=email] {
+      flex: 1 1 220px; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid var(--line, #2a2f3a); background: transparent;
+      color: inherit; font: inherit;
+    }
+    .signbox button { padding: 11px 20px; }
+    .note { margin-top: 18px; font-size: .92rem; }
+    .err { color: #e06c75; }
+    .okmsg { color: #7ec699; }
+    .hid { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html">SlateSims</a>
+    </header>
+
+    <main class="signbox">
+      <h1>Sign in</h1>
+      <p class="sub">Enter your email and we will send you a link. No password to
+        remember, and the link works once.</p>
+
+      <form id="signForm">
+        <input type="email" id="email" placeholder="you@example.com"
+               autocomplete="email" required />
+        <button type="submit" class="primary" id="sendBtn">Send link</button>
+      </form>
+
+      <p class="note hid" id="msg"></p>
+
+      <p class="note" id="who"></p>
+    </main>
+
+    <footer class="foot">
+      <span>SlateSims · free NFL projections, research and DraftKings PGA DFS tools.</span>
+    </footer>
+  </div>
+
+  <script src="assets/js/auth.js?v=20261203a"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('signForm');
+      var msg = document.getElementById('msg');
+      var btn = document.getElementById('sendBtn');
+
+      function say(text, cls) {
+        msg.textContent = text;
+        msg.className = 'note ' + (cls || '');
+      }
+
+      /* The worker bounces back here with ?error=… when a link cannot be used.
+         Each case gets its own sentence, because "something went wrong" sends
+         people to email support instead of just asking for another link. */
+      var ERRORS = {
+        missing:  'That link was incomplete. Ask for a new one below.',
+        invalid:  'That link is not valid. Ask for a new one below.',
+        used:     'That link has already been used. Links work once, so ask for a fresh one.',
+        expired:  'That link has expired. They last 15 minutes, so ask for a new one.',
+        blocked:  'That account cannot sign in. Reply to any SlateSims email and I will sort it out.'
+      };
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('error')) say(ERRORS[qs.get('error')] || ERRORS.invalid, 'err');
+
+      /* Landing back from the email with #token=… . The fragment never reaches
+         a server, so the session token stays out of logs and referrers. It is
+         stored and then stripped from the address bar so a shared screenshot
+         or a copied URL does not hand over the session. */
+      SlateAuth.consumeFragment().then(function (signedIn) {
+        if (signedIn) {
+          var next = sessionStorage.getItem('slatesims_after_login') || 'index.html';
+          sessionStorage.removeItem('slatesims_after_login');
+          location.replace(next);
+        }
+      });
+
+      SlateAuth.me().then(function (u) {
+        if (u) {
+          document.getElementById('who').innerHTML =
+            'Signed in as <b>' + u.email.replace(/[&<>]/g, '') + '</b>. '
+            + '<a href="#" id="out">Sign out</a>';
+          var out = document.getElementById('out');
+          if (out) out.addEventListener('click', function (e) {
+            e.preventDefault();
+            SlateAuth.logout().then(function () { location.reload(); });
+          });
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('email').value.trim();
+        if (!email) return;
+        btn.disabled = true;
+        say('Sending...', '');
+        SlateAuth.requestLink(email).then(function (ok) {
+          if (ok) {
+            /* Always the same answer, whatever the worker found, because the
+               endpoint deliberately does not reveal whether an address has an
+               account. */
+            say('Check your inbox. If that address can sign in, a link is on its '
+              + 'way and it expires in 15 minutes.', 'okmsg');
+            form.classList.add('hid');
+          } else {
+            say('That did not send. Check the address and try again.', 'err');
+            btn.disabled = false;
+          }
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

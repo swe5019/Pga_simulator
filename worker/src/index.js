@@ -11,11 +11,25 @@
  *   GET  /count?key=…   -> { total, bySource, last7, recent[] }   (admin page)
  *   GET  /export?key=…  -> text/csv of every lead                  (admin page)
  *
+ * Accounts live in src/auth.js and hang off the same database, because a lead
+ * and a login are the same person seen at two moments and splitting them over
+ * two stores would mean reconciling them later:
+ *   POST /auth/request  -> email a magic link
+ *   GET  /auth/verify   -> spend the link, open a session, bounce to the site
+ *   GET  /auth/me       -> who is this session
+ *   POST /auth/logout   -> end it
+ *   GET  /auth/users?key=… -> who signed up and who actually logs in
+ *
  * The browser is the only caller for /lead, so CORS is restricted to the site's
  * own origins. /count and /export need the ADMIN_KEY secret; it is never put in
  * the repo or in admin.html, which is a public file — the admin page asks for
  * it and keeps it in that one browser.
  */
+
+import {
+  handleAuthRequest, handleAuthVerify, handleAuthMe, handleAuthLogout,
+  handleAuthUsers, sweep,
+} from './auth.js';
 
 const ALLOWED_ORIGINS = new Set([
   'https://slatesims.com',
@@ -164,6 +178,14 @@ async function handleExport(url, env, origin) {
 }
 
 export default {
+  // Expired links and dead sessions are swept on a schedule rather than on
+  // every request, so a sign in never waits on housekeeping. Add a cron in
+  // wrangler.toml to drive it; without one nothing breaks, the tables just
+  // keep spent rows and every read already filters on expiry.
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(sweep(env));
+  },
+
   async fetch(request, env) {
     const origin = request.headers.get('origin') || '';
     const url = new URL(request.url);
@@ -179,6 +201,25 @@ export default {
     }
     if (request.method === 'GET' && url.pathname === '/export') {
       return handleExport(url, env, origin);
+    }
+
+    // Accounts. /auth/verify is the only route a browser reaches by following
+    // a link rather than by fetch, so it answers with a redirect and never
+    // needs CORS.
+    if (request.method === 'POST' && url.pathname === '/auth/request') {
+      return handleAuthRequest(request, env, origin, json, validEmail);
+    }
+    if (request.method === 'GET' && url.pathname === '/auth/verify') {
+      return handleAuthVerify(url, request, env);
+    }
+    if (request.method === 'GET' && url.pathname === '/auth/me') {
+      return handleAuthMe(request, env, origin, json);
+    }
+    if (request.method === 'POST' && url.pathname === '/auth/logout') {
+      return handleAuthLogout(request, env, origin, json);
+    }
+    if (request.method === 'GET' && url.pathname === '/auth/users') {
+      return handleAuthUsers(url, env, origin, json, authed);
     }
     return json({ ok: false, error: 'not found' }, 404, origin);
   },

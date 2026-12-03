@@ -53,3 +53,77 @@ keeps it in that browser only.
 
 Free tier: 100,000 requests/day and 5 GB of D1. A signup list will not approach
 either.
+
+---
+
+# Accounts (magic link sign in)
+
+Replaces the old gate, which was one `localStorage` flag and therefore
+collected unverified addresses and could be bypassed from devtools. An account
+only exists once somebody has clicked a link in their own inbox, which is what
+makes "who is logging into the beta" answerable.
+
+Same database, because a lead and a login are the same person at two moments
+and keeping them apart would mean reconciling them later.
+
+## Deploy, after the base Worker above is live
+
+    # 1. add the account tables to the existing database
+    npx wrangler d1 execute slatesims-leads --remote --file=worker/schema_auth.sql
+
+    # 2. email sending, through the same Resend account the other project uses
+    npx wrangler secret put RESEND_API_KEY
+
+    # 3. tell the Worker where it lives and where the site lives
+    #    (plain vars, not secrets, so they can go in wrangler.toml instead)
+    npx wrangler secret put PUBLIC_URL     # https://slatesims-leads.<sub>.workers.dev
+    npx wrangler secret put SITE_URL       # https://slatesims.com
+    npx wrangler secret put EMAIL_FROM     # SlateSims <noreply@slatesims.com>
+
+    npx wrangler deploy
+
+Then set the same Worker URL in two places in the site:
+
+    assets/js/auth.js     var WORKER = '...'
+    admin.html            var LEAD_WORKER = '...'
+
+**Until both are set nothing changes.** `auth.js` falls back to the old
+localStorage flag, so no one is locked out of a beta whose sign in service is
+not running yet.
+
+`EMAIL_FROM` has to be on a domain verified in Resend or the send is rejected.
+
+## Routes
+
+| Route | Purpose |
+|---|---|
+| `POST /auth/request` | `{email}` and a link goes out. Always answers `{ok:true}` so it cannot be used to test whether an address has an account. |
+| `GET /auth/verify?token=…` | Spends the link, opens a session, redirects to `signin.html#token=…` |
+| `GET /auth/me` | The current session's user, from an `Authorization: Bearer` header |
+| `POST /auth/logout` | Ends the session server side |
+| `GET /auth/users?key=…` | Admin page: who signed up, who logs in, how often |
+
+## What is and is not protected
+
+Only SHA-256 hashes of link and session tokens are stored, so a dump of D1
+cannot be replayed into anyone's account. Links last 15 minutes, work once, and
+are capped at 5 live per address. Sessions last 30 days and can be ended from
+the server.
+
+The session token lives in `localStorage` and travels in an `Authorization`
+header, because the site and the Worker are different origins and a cookie
+would be third party. **The upgrade worth making later** is putting the Worker
+on `api.slatesims.com` through a Cloudflare route, which makes the cookie
+same-site and lets it be `HttpOnly`, taking the token out of reach of
+cross-site scripting. Nothing else in the design has to change for that.
+
+Expired rows are swept by the `scheduled` handler. Add a cron trigger to drive
+it; without one nothing breaks, since every read already filters on expiry.
+
+## Tests
+
+    node worker/test/auth.test.mjs
+
+27 checks against a real SQLite database, covering replayed links, expired
+links, forged tokens, blocked accounts, the account oracle problem, throttling,
+and admin key enforcement.
