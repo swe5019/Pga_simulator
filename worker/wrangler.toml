@@ -12,3 +12,20 @@ database_id = "ee9dac61-52e6-446f-901c-07cf4af275a4"
 # It is deliberately NOT in this file: everything here is committed to a public
 # repository, and admin.html is served publicly too, so the key only ever lives
 # in Cloudflare and in the one browser that types it.
+
+# Plain configuration, safe to commit. Each one has a working default in the
+# code, so these are here to be edited rather than to be required.
+[vars]
+# Where the magic link sends people back to.
+SITE_URL = "https://slatesims.com"
+# Must be on a domain verified in Resend or the send is rejected.
+EMAIL_FROM = "SlateSims <noreply@slatesims.com>"
+
+# PUBLIC_URL is deliberately absent: the Worker uses the incoming request's own
+# origin, so it does not need to be told its own address and there is nothing
+# to update if the subdomain changes.
+
+# Sweeps spent links and dead sessions. Nothing breaks without it, since every
+# read already filters on expiry; it just stops the tables growing.
+[triggers]
+crons = ["17 4 * * *"]

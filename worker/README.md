@@ -68,21 +68,18 @@ and keeping them apart would mean reconciling them later.
 
 ## Deploy, after the base Worker above is live
 
-    # 1. add the account tables to the existing database
+Two secrets, one schema file, one deploy. `SITE_URL` and `EMAIL_FROM` are plain
+vars in `wrangler.toml` and already set; `PUBLIC_URL` is not needed at all,
+because the Worker reads its own address off the incoming request.
+
     npx wrangler d1 execute slatesims-leads --remote --file=worker/schema_auth.sql
-
-    # 2. email sending, through the same Resend account the other project uses
     npx wrangler secret put RESEND_API_KEY
-
-    # 3. tell the Worker where it lives and where the site lives
-    #    (plain vars, not secrets, so they can go in wrangler.toml instead)
-    npx wrangler secret put PUBLIC_URL     # https://slatesims-leads.<sub>.workers.dev
-    npx wrangler secret put SITE_URL       # https://slatesims.com
-    npx wrangler secret put EMAIL_FROM     # SlateSims <noreply@slatesims.com>
-
     npx wrangler deploy
 
-Then set the same Worker URL in two places in the site:
+(`ADMIN_KEY` is from the base Worker setup above. If it is already set, it
+covers the account routes too.)
+
+Then set the Worker URL in two places in the site:
 
     assets/js/auth.js     var WORKER = '...'
     admin.html            var LEAD_WORKER = '...'
