@@ -1,19 +1,19 @@
 {
- "updatedUtc": "2026-12-02T15:07:57Z",
+ "updatedUtc": "2026-12-03T17:19:10Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 8,
-  "golfersMentioned": 8,
-  "news": 8,
+  "items": 7,
+  "golfersMentioned": 6,
+  "news": 7,
   "chatter": 0
  },
  "sources": [
   {
    "source": "RotoWire Golf",
-   "ok": true,
-   "items": 4,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "no items"
   },
   {
    "source": "RotoBaller Golf",
@@ -31,7 +31,7 @@
    "source": "Golf News Net",
    "ok": false,
    "items": 0,
-   "error": "HTTP 401"
+   "error": "HTTP 403"
   },
   {
    "source": "FantasyLabs",
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -138,7 +138,7 @@
  ],
  "mentions": [
   {
-   "name": "Carson Young",
+   "name": "Danny Walker",
    "news": 2,
    "chatter": 0,
    "total": 2
@@ -150,31 +150,19 @@
    "total": 2
   },
   {
-   "name": "Blades Brown",
+   "name": "Sam Stevens",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Jordan L. Smith",
+   "name": "Neal Shipley",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Chris Kirk",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Taylor Moore",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Mark Hubbard",
+   "name": "Michael Johnson",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -188,38 +176,59 @@
  ],
  "items": [
   {
-   "title": "Who Should I Start for Fantasy Football Week 13? Deebo Samuel Sr., Ladd McConkey, Rhamondre Stevenson, Chase Brown, Drake London, DeVonta Smith, David Montgomery, Khalil Shakir",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-deebo-samuel-sr-ladd-mcconkey-rhamondre-stevenson-chase-brown-drake-london-devonta-smith-david-montgomery-khalil-shakir/2010152",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Wed, 02 Dec 2026 14:54:11 +0000",
+   "title": "2026 Fantasy Football Kicker Rankings - Week 13 Start, Sit Kickers",
+   "link": "https://www.rotoballer.com/2026-fantasy-football-kicker-rankings-week-13-start-sit-kickers/2011222",
+   "summary": "Mulling over key start-sit options at kicker like Jason Myers, Justin Tucker, Drew Stevens Joey Slye, Wil Lutz, and Jake [&#8230;]",
+   "published": "Thu, 03 Dec 2026 16:05:51 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Blades Brown",
-    "Jordan L. Smith"
+    "Sam Stevens"
    ]
   },
   {
-   "title": "Who Should I Start for Fantasy Football Week 13? Joe Milton III, Bo Nix, Cam Ward, Jared Goff, Caleb Williams, C.J. Stroud, Jordan Love, Sam Darnold, Baker Mayfield, Kirk Cousins",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-joe-milton-iii-bo-nix-cam-ward-jared-goff-caleb-williams-c-j-stroud-jordan-love-sam-darnold-baker-mayfield-kirk-cousins/2010133",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Wed, 02 Dec 2026 14:47:03 +0000",
+   "title": "Fantasy Football Warning Signals for Week 13? Saquon Barkley, Will Shipley, Konata Mumpfield, Devin Singletary, Hunter Henry",
+   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-picks-saquon-barkley-will-shipley-konata-mumpfield-devin-singletary-hunter-henry/2011075",
+   "summary": "Even though the Thanksgiving holiday has come and gone, the fact that we are in Week 13 of the NFL [&#8230;]",
+   "published": "Thu, 03 Dec 2026 14:30:35 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Chris Kirk"
+    "Neal Shipley"
    ]
   },
   {
-   "title": "Who Should I Start for Fantasy Football Week 13? Jakobi Meyers, Jaylen Warren, DK Metcalf, DJ Moore, Chuba Hubbard, Jaylen Waddle, Jameson Williams, D'Andre Swift, Rico Dowdle",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-jakobi-meyers-jaylen-warren-dk-metcalf-dj-moore-chuba-hubbard-jaylen-waddle-jameson-williams-dandre-swift-rico-dowdle/2010107",
+   "title": "Who Should I Start for Week 13? Josh Downs, Blake Corum, Xavier Worthy, Emmett Johnson, Konata Mumpfield, Travis Kelce, Kyren Williams, Rashee Rice, Kenneth Walker III, Tyler Higbee",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-josh-downs-blake-corum-xavier-worthy-emmett-johnson-konata-mumpfield-travis-kelce-kyren-williams-rashee-rice-kenneth-walker-iii-tyler-higbee/2010383",
    "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Wed, 02 Dec 2026 14:36:14 +0000",
+   "published": "Thu, 03 Dec 2026 14:08:08 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Taylor Moore",
-    "Mark Hubbard"
+    "Michael Johnson",
+    "Danny Walker"
+   ]
+  },
+  {
+   "title": "Chiefs-Rams Best Bets, NFL Week 13 Weather Forecast and Falling Totals",
+   "link": "https://vsin.com/the-vsin-daily/chiefs-rams-best-bets-nfl-week-13-weather-forecast-and-falling-totals/",
+   "summary": "A Ground Game on Prime Time For all the star power at quarterback in tonight\u2019s Chiefs-Rams matchup (8:15 p.m. ET, Prime Video), the running backs may determine the outcome. VSiN\u2019s Zach Cohen examines the matchup in the trenches and has identified two plus-money plays, including a Matthew Stafford prop. The Chiefs get Kenneth Walker III [&#8230;] The post Chiefs-Rams Best Bets, NFL Week 13 Weather ",
+   "published": "Thu, 03 Dec 2026 05:11:34 +0000",
+   "source": "VSiN",
+   "kind": "news",
+   "golfers": [
+    "Danny Walker"
+   ]
+  },
+  {
+   "title": "Nedbank Golf Challenge Field 2026: Full Player List, How to Watch",
+   "link": "https://sports.yahoo.com/golf/articles/nedbank-golf-challenge-field-2026-015511068.html",
+   "summary": "Get to know the 2026 Nedbank Golf Challenge field, headlined by Bryson DeChambeau, along with prize money, tournament details and more. The post Nedbank Golf Challenge Field 2026: Full Player List, How to Watch appeared first on HEAVY.",
+   "published": "Thu, 03 Dec 2026 01:55:11 +0000",
+   "source": "Yahoo Golf",
+   "kind": "news",
+   "golfers": [
+    "Luke List"
    ]
   },
   {
@@ -231,39 +240,6 @@
    "kind": "news",
    "golfers": [
     "Harris English"
-   ]
-  },
-  {
-   "title": "Three in the Key: The Hawks are soaring, Trae Young has a new leash, and the Pacers are a value play with Tyrese Haliburton back",
-   "link": "https://vsin.com/nba/three-in-the-key-the-hawks-are-soaring-trae-young-has-a-new-leash-and-the-pacers-are-a-value-play-with-tyrese-haliburton-back/",
-   "summary": "There&#8217;s always something worth digging into in the NBA. Every Tuesday, this space will be devoted to three things that have caught my attention \u2014 a team that&#8217;s better than its reputation, a trend I&#8217;m buying, or something that just isn&#8217;t working. Welcome back to &#8220;Three in the Key.&#8221; This week: why Atlanta, a team [&#8230;] The post Three in the Key: The Hawks are ",
-   "published": "Wed, 02 Dec 2026 02:30:00 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Carson Young"
-   ]
-  },
-  {
-   "title": "Best Prediction Market Promos This Week: 5 Codes, Credit Caps and Expiry Dates for a December 1 Sign-Up",
-   "link": "https://www.fantasylabs.com/articles/best-prediction-market-promos/",
-   "summary": "Five prediction market apps list welcome offers below, and every expiry date is counted for a sign-up today, . Our top... The post Best Prediction Market Promos This Week: 5 Codes, Credit Caps and Expiry Dates for a December 1 Sign-Up appeared first on FantasyLabs .",
-   "published": "Tue, 01 Dec 2026 13:33:35 +0000",
-   "source": "FantasyLabs",
-   "kind": "news",
-   "golfers": [
-    "Luke List"
-   ]
-  },
-  {
-   "title": "Bryce Young Player Props | Panthers vs Bucs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets)",
-   "link": "https://www.fantasylabs.com/articles/bryce-young-player-props-panthers-vs-bucs-prediction-best-nfl-prop-bets-today-best-nfl-player-props-anytime-td-scorer-mnf-best-bets/",
-   "summary": "You don&#8217;t have access to this content. The post Bryce Young Player Props | Panthers vs Bucs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets) appeared first on FantasyLabs .",
-   "published": "Mon, 30 Nov 2026 20:26:19 +0000",
-   "source": "FantasyLabs",
-   "kind": "news",
-   "golfers": [
-    "Carson Young"
    ]
   },
   {

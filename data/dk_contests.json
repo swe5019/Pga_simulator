@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-02T11:23:06Z",
+ "updatedUtc": "2026-12-03T15:21:26Z",
  "tournament": "EVENT_2026W49",
  "event": "",
  "draftGroupId": "157303",
  "contests": [
   {
-   "id": "198391885",
+   "id": "198476171",
    "name": "PGA TOUR FREE 200-Player",
    "fee": 0,
    "entries": 200,
@@ -21,31 +21,23 @@
    "tiers": null
   },
   {
-   "id": "198438193",
-   "name": "PGA TOUR FREE 6-Player",
+   "id": "198475177",
+   "name": "PGA TOUR FREE 20-Player",
    "fee": 0,
-   "entries": 6,
+   "entries": 20,
    "prizePool": 1.0,
    "tiers": null
   },
   {
-   "id": "198438189",
-   "name": "PGA TOUR FREE 5-Player",
-   "fee": 0,
-   "entries": 5,
-   "prizePool": 1.0,
-   "tiers": null
-  },
-  {
-   "id": "198130206",
-   "name": "PGA TOUR $750 Quarter Jukebox",
+   "id": "198482272",
+   "name": "PGA TOUR $50 Quarter Jukebox",
    "fee": 0.25,
-   "entries": 3567,
-   "prizePool": 750.0,
+   "entries": 237,
+   "prizePool": 50.0,
    "tiers": null
   },
   {
-   "id": "198391047",
+   "id": "198477227",
    "name": "PGA TOUR $0.25 Winner Take All [$50 to 1st]",
    "fee": 0.25,
    "entries": 237,
@@ -53,40 +45,16 @@
    "tiers": null
   },
   {
-   "id": "198130205",
-   "name": "PGA TOUR $2.1K mini-MAX [150 Entry Max]",
-   "fee": 0.5,
-   "entries": 5112,
-   "prizePool": 2150.0,
-   "tiers": null
-  },
-  {
-   "id": "198130204",
-   "name": "PGA TOUR $4K Short Game [20 Entry Max]",
+   "id": "198472286",
+   "name": "PGA TOUR $1.25K Short Game [20 Entry Max]",
    "fee": 1,
-   "entries": 4756,
-   "prizePool": 4000.0,
+   "entries": 1486,
+   "prizePool": 1250.0,
    "tiers": null
   },
   {
-   "id": "198432609",
-   "name": "PGA TOUR $250 Divot [Single Entry]",
-   "fee": 1,
-   "entries": 297,
-   "prizePool": 250.0,
-   "tiers": null
-  },
-  {
-   "id": "198130217",
-   "name": "PGA TOUR $200 Divot [Single Entry]",
-   "fee": 1,
-   "entries": 237,
-   "prizePool": 200.0,
-   "tiers": null
-  },
-  {
-   "id": "198391090",
-   "name": "PGA TOUR $1 Winner Take All [$100 to 1st]",
+   "id": "198477185",
+   "name": "PGA TOUR $100 Divot [Single Entry]",
    "fee": 1,
    "entries": 118,
    "prizePool": 100.0,
@@ -125,11 +93,11 @@
    "tiers": null
   },
   {
-   "id": "198130203",
-   "name": "PGA TOUR $2.5K Birdie [20 Entry Max]",
+   "id": "198475712",
+   "name": "PGA TOUR $500 Birdie",
    "fee": 3,
-   "entries": 990,
-   "prizePool": 2500.0,
+   "entries": 198,
+   "prizePool": 500.0,
    "tiers": null
   },
   {
@@ -138,30 +106,6 @@
    "fee": 3,
    "entries": 39,
    "prizePool": 102.0,
-   "tiers": null
-  },
-  {
-   "id": "198130202",
-   "name": "PGA TOUR $80K Drive the Green [$20K to 1st]",
-   "fee": 5,
-   "entries": 19024,
-   "prizePool": 80000.0,
-   "tiers": null
-  },
-  {
-   "id": "198130216",
-   "name": "PGA TOUR $4K Caddie [Single Entry]",
-   "fee": 5,
-   "entries": 951,
-   "prizePool": 4000.0,
-   "tiers": null
-  },
-  {
-   "id": "198130223",
-   "name": "PGA TOUR Single Entry $5 Double Up",
-   "fee": 5,
-   "entries": 172,
-   "prizePool": 750.0,
    "tiers": null
   },
   {
@@ -181,27 +125,19 @@
    "tiers": null
   },
   {
+   "id": "198481415",
+   "name": "PGA TOUR $150 Caddie [Single Entry]",
+   "fee": 5,
+   "entries": 35,
+   "prizePool": 150.0,
+   "tiers": null
+  },
+  {
    "id": "198391088",
    "name": "PGA TOUR $5 Winner Take All [$100 to 1st]",
    "fee": 5,
    "entries": 23,
    "prizePool": 100.0,
-   "tiers": null
-  },
-  {
-   "id": "198130209",
-   "name": "PGA TOUR $6K Full Round Special [18 Entry Max]",
-   "fee": 10,
-   "entries": 705,
-   "prizePool": 6000.0,
-   "tiers": null
-  },
-  {
-   "id": "198130222",
-   "name": "PGA TOUR Single Entry $10 Double Up",
-   "fee": 10,
-   "entries": 114,
-   "prizePool": 1000.0,
    "tiers": null
   },
   {
@@ -213,23 +149,23 @@
    "tiers": null
   },
   {
-   "id": "198391013",
+   "id": "198432465",
    "name": "PGA TOUR $10 Double Up",
    "fee": 10,
-   "entries": 23,
-   "prizePool": 200.0,
+   "entries": 11,
+   "prizePool": 100.0,
    "tiers": null
   },
   {
-   "id": "198130215",
-   "name": "PGA TOUR $3K Albatross [Single Entry]",
-   "fee": 12,
-   "entries": 294,
-   "prizePool": 3000.0,
+   "id": "198472506",
+   "name": "PGA TOUR $20 40-Player (Top 10 Win)",
+   "fee": 20,
+   "entries": 40,
+   "prizePool": 720.0,
    "tiers": null
   },
   {
-   "id": "198391012",
+   "id": "198478175",
    "name": "PGA TOUR $20 Winner Take All [$175 to 1st]",
    "fee": 20,
    "entries": 10,
@@ -253,27 +189,11 @@
    "tiers": null
   },
   {
-   "id": "198391251",
-   "name": "Beginner PGA TOUR $20 5-Player",
-   "fee": 20,
-   "entries": 5,
-   "prizePool": 90.0,
-   "tiers": null
-  },
-  {
-   "id": "198130201",
-   "name": "PGA TOUR $80K Sand Trap [$20K to 1st]",
+   "id": "198477716",
+   "name": "PGA TOUR $10K Sand Trap [$2K to 1st]",
    "fee": 25,
-   "entries": 3764,
-   "prizePool": 80000.0,
-   "tiers": null
-  },
-  {
-   "id": "198130221",
-   "name": "PGA TOUR Single Entry $25 Double Up",
-   "fee": 25,
-   "entries": 45,
-   "prizePool": 1000.0,
+   "entries": 470,
+   "prizePool": 10000.0,
    "tiers": null
   },
   {
@@ -293,11 +213,11 @@
    "tiers": null
   },
   {
-   "id": "198130214",
-   "name": "PGA TOUR $4K Dogleg [Single Entry]",
+   "id": "198474460",
+   "name": "PGA TOUR $1K Dogleg [Single Entry]",
    "fee": 33,
-   "entries": 141,
-   "prizePool": 4000.0,
+   "entries": 35,
+   "prizePool": 1000.0,
    "tiers": null
   },
   {
@@ -309,14 +229,6 @@
    "tiers": null
   },
   {
-   "id": "198130220",
-   "name": "PGA TOUR Single Entry $50 Double Up",
-   "fee": 50,
-   "entries": 22,
-   "prizePool": 1000.0,
-   "tiers": null
-  },
-  {
    "id": "198391020",
    "name": "PGA TOUR $50 Double Up",
    "fee": 50,
@@ -325,7 +237,7 @@
    "tiers": null
   },
   {
-   "id": "198391086",
+   "id": "198391085",
    "name": "PGA TOUR $50 Winner Take All [$500 to 1st]",
    "fee": 50,
    "entries": 11,
@@ -333,19 +245,27 @@
    "tiers": null
   },
   {
-   "id": "198391064",
+   "id": "198391240",
+   "name": "Casual PGA TOUR $50 5-Player",
+   "fee": 50,
+   "entries": 5,
+   "prizePool": 225.0,
+   "tiers": null
+  },
+  {
+   "id": "198391182",
+   "name": "PGA TOUR $50 5-Player",
+   "fee": 50,
+   "entries": 5,
+   "prizePool": 225.0,
+   "tiers": null
+  },
+  {
+   "id": "198391066",
    "name": "PGA TOUR $85 Winner Take All [$300 to 1st]",
    "fee": 85,
    "entries": 4,
    "prizePool": 300.0,
-   "tiers": null
-  },
-  {
-   "id": "198130212",
-   "name": "PGA TOUR $4K Long Drive [Single Entry]",
-   "fee": 100,
-   "entries": 44,
-   "prizePool": 4000.0,
    "tiers": null
   },
   {
@@ -354,14 +274,6 @@
    "fee": 100,
    "entries": 22,
    "prizePool": 2000.0,
-   "tiers": null
-  },
-  {
-   "id": "198130213",
-   "name": "PGA TOUR $1K Long Drive [Single Entry]",
-   "fee": 100,
-   "entries": 11,
-   "prizePool": 1000.0,
    "tiers": null
   },
   {
@@ -389,22 +301,6 @@
    "tiers": null
   },
   {
-   "id": "198130210",
-   "name": "PGA TOUR $15K Driver [Single Entry]",
-   "fee": 200,
-   "entries": 83,
-   "prizePool": 15000.0,
-   "tiers": null
-  },
-  {
-   "id": "198130211",
-   "name": "PGA TOUR $2K Driver [Single Entry]",
-   "fee": 200,
-   "entries": 11,
-   "prizePool": 2000.0,
-   "tiers": null
-  },
-  {
    "id": "198391176",
    "name": "PGA TOUR $215 50-50",
    "fee": 215,
@@ -413,7 +309,7 @@
    "tiers": null
   },
   {
-   "id": "198391177",
+   "id": "198391178",
    "name": "PGA TOUR $215 3-Player",
    "fee": 215,
    "entries": 3,
@@ -421,24 +317,16 @@
    "tiers": null
   },
   {
-   "id": "198130208",
-   "name": "PGA TOUR $30K Par 4 [4 Entry Max]",
-   "fee": 250,
-   "entries": 134,
-   "prizePool": 30250.0,
-   "tiers": null
-  },
-  {
-   "id": "198130218",
-   "name": "PGA TOUR Single Entry $250 Double Up",
-   "fee": 250,
-   "entries": 11,
-   "prizePool": 2500.0,
-   "tiers": null
-  },
-  {
-   "id": "198391050",
+   "id": "198418590",
    "name": "PGA TOUR $267 Winner Take All [$1K to 1st]",
+   "fee": 267,
+   "entries": 4,
+   "prizePool": 1000.0,
+   "tiers": null
+  },
+  {
+   "id": "198391267",
+   "name": "PGA TOUR $267 Winner Take All [$1K to 1st] (Must Fill)",
    "fee": 267,
    "entries": 4,
    "prizePool": 1000.0,
@@ -477,11 +365,11 @@
    "tiers": null
   },
   {
-   "id": "198391080",
-   "name": "PGA TOUR $555 Winner Take All [$2K to 1st]",
+   "id": "198477770",
+   "name": "PGA TOUR $5K Signature Hole [Single Entry]",
    "fee": 555,
-   "entries": 4,
-   "prizePool": 2000.0,
+   "entries": 10,
+   "prizePool": 5000.0,
    "tiers": null
   },
   {
@@ -493,7 +381,7 @@
    "tiers": null
   },
   {
-   "id": "198428520",
+   "id": "198480967",
    "name": "PGA TOUR $1,060 Winner Take All [$3K to 1st] (Must Fill)",
    "fee": 1060,
    "entries": 3,
