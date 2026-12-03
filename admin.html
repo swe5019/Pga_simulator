@@ -170,6 +170,11 @@
           <button id="leadCsv" style="padding:9px 15px;background:#21283a;color:#e6edf3;
                         border:1px solid #2a3140;border-radius:7px;cursor:pointer;font-family:inherit">Export CSV</button>
         </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <input id="leadSearch" type="search" placeholder="Search addresses"
+                 style="flex:1 1 240px;padding:9px 11px;background:#0e1116;color:#e6edf3;
+                        border:1px solid #2a3140;border-radius:7px;font-family:inherit" />
+        </div>
         <p id="leadMsg" style="color:#8b97a7;font-size:13px;margin:0 0 10px"></p>
         <div id="leadStats"></div>
       </div>
@@ -201,10 +206,6 @@
                 var src = d.bySource.map(function (s) {
                   return '<tr><td>' + s.source + '</td><td style="text-align:right">' + s.n + '</td></tr>';
                 }).join('');
-                var recent = d.recent.map(function (r) {
-                  return '<tr><td>' + r.email + '</td><td>' + r.source + '</td><td>'
-                    + r.first_seen.slice(0, 10) + '</td></tr>';
-                }).join('');
                 $('leadStats').innerHTML =
                   '<p style="font-size:26px;font-weight:800;margin:0 0 4px">' + d.total
                   + ' <span style="font-size:13px;color:#8b97a7;font-weight:500">total leads · '
@@ -212,17 +213,78 @@
                   + '<table style="margin:14px 0;border-collapse:collapse;font-size:13px">'
                   + '<thead><tr><th style="text-align:left;padding:4px 14px 4px 0">Source</th>'
                   + '<th style="padding:4px 0">Leads</th></tr></thead><tbody>' + src + '</tbody></table>'
-                  + '<h3 style="font-size:14px;margin:16px 0 6px">25 most recent</h3>'
-                  + '<table style="border-collapse:collapse;font-size:13px">'
-                  + '<thead><tr><th style="text-align:left;padding:4px 14px 4px 0">Email</th>'
-                  + '<th style="text-align:left;padding:4px 14px 4px 0">Source</th>'
-                  + '<th style="text-align:left;padding:4px 0">First seen</th></tr></thead>'
-                  + '<tbody>' + recent + '</tbody></table>';
+                  + '<div id="leadList"></div>';
+                loadList();
               })
               .catch(function (e) {
                 msg.textContent = e === 401 ? 'Wrong key.' : 'Could not reach the Worker (' + e + ').';
               });
           }
+          /* THE FULL LIST, which is what makes this page the record rather than
+             a dashboard over a spreadsheet kept somewhere else. Addresses are
+             attacker supplied text and this is the one page that shows them
+             back, so every cell is written with textContent and never built
+             into an HTML string. */
+          function cellL(text) {
+            var td = document.createElement('td');
+            td.style.padding = '4px 14px 4px 0';
+            td.textContent = text == null ? '' : text;
+            return td;
+          }
+          var listTimer = null;
+          function loadList() {
+            var key = $('leadKey').value.trim();
+            var box = $('leadList');
+            if (!key || !box) return;
+            var q = ($('leadSearch').value || '').trim();
+            fetch(LEAD_WORKER + '/leads?key=' + encodeURIComponent(key)
+                  + '&q=' + encodeURIComponent(q))
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+              .then(function (d) {
+                box.innerHTML = '';
+                var h = document.createElement('h3');
+                h.style.cssText = 'font-size:14px;margin:16px 0 6px';
+                h.textContent = q
+                  ? d.total + ' matching "' + q + '"'
+                  : 'All ' + d.total + ' addresses';
+                box.appendChild(h);
+                var t = document.createElement('table');
+                t.style.cssText = 'border-collapse:collapse;font-size:13px';
+                t.innerHTML = '<thead><tr>'
+                  + '<th style="text-align:left;padding:4px 14px 4px 0">Email</th>'
+                  + '<th style="text-align:left;padding:4px 14px 4px 0">Source</th>'
+                  + '<th style="text-align:left;padding:4px 14px 4px 0">First seen</th>'
+                  + '<th style="text-align:right;padding:4px 14px 4px 0">Visits</th>'
+                  + '<th style="text-align:left;padding:4px 0">Country</th></tr></thead>';
+                var tb = document.createElement('tbody');
+                d.rows.forEach(function (r) {
+                  var tr = document.createElement('tr');
+                  tr.appendChild(cellL(r.email));
+                  tr.appendChild(cellL(r.source));
+                  tr.appendChild(cellL(String(r.first_seen || '').slice(0, 10)));
+                  var n = cellL(r.hits); n.style.textAlign = 'right'; tr.appendChild(n);
+                  tr.appendChild(cellL(r.country));
+                  tb.appendChild(tr);
+                });
+                t.appendChild(tb);
+                box.appendChild(t);
+                if (d.total > d.rows.length) {
+                  var p = document.createElement('p');
+                  p.style.cssText = 'color:#8b97a7;font-size:13px;margin:10px 0 0';
+                  p.textContent = 'Showing the newest ' + d.rows.length + '. '
+                    + 'Search to narrow, or Export CSV for all of them.';
+                  box.appendChild(p);
+                }
+              })
+              .catch(function (e) {
+                box.textContent = e === 401 ? 'Wrong key.' : 'Could not load the list (' + e + ').';
+              });
+          }
+          $('leadSearch').addEventListener('input', function () {
+            clearTimeout(listTimer);
+            listTimer = setTimeout(loadList, 250);
+          });
+
           $('leadGo').addEventListener('click', load);
           $('leadKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
           $('leadCsv').addEventListener('click', function () {

@@ -30,7 +30,8 @@ using Formspree, so nothing breaks while this sits undeployed.
 | Route | Purpose |
 |---|---|
 | `POST /lead` | `{email, source}` from the site. CORS limited to slatesims.com. |
-| `GET /count?key=…` | Totals, by source, last 7 days, 25 most recent. Admin page. |
+| `GET /count?key=…` | Totals, by source, last 7 days. Admin page header. |
+| `GET /leads?key=…&q=&limit=&offset=` | The full list, newest first, searchable by address. This is what makes the admin page the record. |
 | `GET /export?key=…` | Every lead as CSV. |
 
 `ADMIN_KEY` guards the two read routes. It is not in this repo and must not go
@@ -55,6 +56,17 @@ Free tier: 100,000 requests/day and 5 GB of D1. A signup list will not approach
 either.
 
 ---
+
+## No more typing addresses anywhere
+
+The admin page IS the list. `/leads` returns every address, newest first, with
+a search box over it, so there is nothing to maintain by hand and no
+spreadsheet in the loop. Export CSV is there if a copy is wanted for something
+else, not because the page depends on one.
+
+Search escapes `%` and `_` before the LIKE, so typing either into the box
+matches the literal character instead of silently turning into a wildcard and
+returning the wrong rows.
 
 ## Bringing the existing list in
 

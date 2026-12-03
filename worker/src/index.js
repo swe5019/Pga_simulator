@@ -9,6 +9,7 @@
  * Routes
  *   POST /lead          { email, source } -> { ok: true }
  *   GET  /count?key=…   -> { total, bySource, last7, recent[] }   (admin page)
+ *   GET  /leads?key=…&q=&limit=&offset=  -> the full list, searchable
  *   GET  /export?key=…  -> text/csv of every lead                  (admin page)
  *
  * Accounts live in src/auth.js and hang off the same database, because a lead
@@ -158,6 +159,36 @@ async function handleCount(url, env, origin) {
   }, 200, origin);
 }
 
+/**
+ * The full list, for the admin page. /count answers "how many" and tops out at
+ * 25 recent rows, which is a dashboard, not a list. This is the list, so the
+ * admin page can BE the record of who signed up and a spreadsheet never has to
+ * be kept by hand.
+ *
+ * `q` filters by address substring. LIKE with an explicit ESCAPE, because an
+ * unescaped % or _ typed into the search box would otherwise be a wildcard and
+ * quietly return the wrong rows.
+ */
+async function handleLeads(url, env, origin) {
+  if (!authed(url, env)) return json({ ok: false, error: 'unauthorized' }, 401, origin);
+  const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
+  const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '200', 10) || 200, 1), 1000);
+  const offset = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
+
+  const where = q ? " WHERE email_key LIKE ?1 ESCAPE '\\'" : '';
+  const like = '%' + q.toLowerCase().replace(/[\\%_]/g, (c) => '\\' + c) + '%';
+
+  const totalStmt = env.DB.prepare('SELECT COUNT(*) AS n FROM leads' + where);
+  const total = await (q ? totalStmt.bind(like) : totalStmt.bind()).first();
+
+  const sql = 'SELECT email, source, first_seen, last_seen, hits, country FROM leads'
+    + where + ' ORDER BY first_seen DESC, id DESC LIMIT ? OFFSET ?';
+  const stmt = env.DB.prepare(sql);
+  const rows = await (q ? stmt.bind(like, limit, offset) : stmt.bind(limit, offset)).all();
+
+  return json({ ok: true, total: total.n, limit, offset, rows: rows.results }, 200, origin);
+}
+
 async function handleExport(url, env, origin) {
   if (!authed(url, env)) return json({ ok: false, error: 'unauthorized' }, 401, origin);
   const rows = await env.DB.prepare(
@@ -198,6 +229,9 @@ export default {
     }
     if (request.method === 'GET' && url.pathname === '/count') {
       return handleCount(url, env, origin);
+    }
+    if (request.method === 'GET' && url.pathname === '/leads') {
+      return handleLeads(url, env, origin);
     }
     if (request.method === 'GET' && url.pathname === '/export') {
       return handleExport(url, env, origin);
