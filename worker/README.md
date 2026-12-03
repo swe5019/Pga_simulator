@@ -56,6 +56,29 @@ either.
 
 ---
 
+## Bringing the existing list in
+
+Signups currently arrive as Formspree emails and get typed into a spreadsheet
+by hand. Deploying the Worker stops new ones needing that, but the old list
+would be stranded and there would be two records of who signed up, which is
+worse than one. So import it once:
+
+    # export the sheet from Excel as CSV first (File, Save As, CSV UTF-8)
+    node worker/import_leads.mjs leads.csv > seed.sql
+    npx wrangler d1 execute slatesims-leads --remote --file=seed.sql
+
+It finds the email column by name, or falls back to whichever column actually
+holds addresses, so a bare one column sheet with no header works. A date or
+source column is used when present. Blank rows, duplicates and anything that
+is not an address are skipped and counted.
+
+SAFE TO RUN TWICE. Rows upsert on the lower-cased address, so re-importing a
+corrected sheet updates instead of duplicating, and a later live signup keeps
+the earliest `first_seen` rather than overwriting the imported history.
+
+After this the Worker is the record and the spreadsheet is a backup. The
+Export CSV button on the admin page regenerates it any time.
+
 # Accounts (magic link sign in)
 
 Replaces the old gate, which was one `localStorage` flag and therefore
