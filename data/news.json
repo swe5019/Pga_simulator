@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-03T17:19:10Z",
+ "updatedUtc": "2026-12-04T09:42:09Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 7,
-  "golfersMentioned": 6,
-  "news": 7,
+  "items": 2,
+  "golfersMentioned": 2,
+  "news": 2,
   "chatter": 0
  },
  "sources": [
@@ -31,7 +31,7 @@
    "source": "Golf News Net",
    "ok": false,
    "items": 0,
-   "error": "HTTP 403"
+   "error": "HTTP 401"
   },
   {
    "source": "FantasyLabs",
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "HTTP 404"
+   "error": "no items"
   },
   {
    "source": "VSiN",
@@ -138,37 +138,13 @@
  ],
  "mentions": [
   {
-   "name": "Danny Walker",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
-   "name": "Luke List",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
-   "name": "Sam Stevens",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
    "name": "Neal Shipley",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Michael Johnson",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Harris English",
+   "name": "Luke List",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -176,70 +152,14 @@
  ],
  "items": [
   {
-   "title": "2026 Fantasy Football Kicker Rankings - Week 13 Start, Sit Kickers",
-   "link": "https://www.rotoballer.com/2026-fantasy-football-kicker-rankings-week-13-start-sit-kickers/2011222",
-   "summary": "Mulling over key start-sit options at kicker like Jason Myers, Justin Tucker, Drew Stevens Joey Slye, Wil Lutz, and Jake [&#8230;]",
-   "published": "Thu, 03 Dec 2026 16:05:51 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Sam Stevens"
-   ]
-  },
-  {
    "title": "Fantasy Football Warning Signals for Week 13? Saquon Barkley, Will Shipley, Konata Mumpfield, Devin Singletary, Hunter Henry",
    "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-picks-saquon-barkley-will-shipley-konata-mumpfield-devin-singletary-hunter-henry/2011075",
    "summary": "Even though the Thanksgiving holiday has come and gone, the fact that we are in Week 13 of the NFL [&#8230;]",
-   "published": "Thu, 03 Dec 2026 14:30:35 +0000",
+   "published": "Thu, 03 Dec 2026 23:00:35 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
     "Neal Shipley"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 13? Josh Downs, Blake Corum, Xavier Worthy, Emmett Johnson, Konata Mumpfield, Travis Kelce, Kyren Williams, Rashee Rice, Kenneth Walker III, Tyler Higbee",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-josh-downs-blake-corum-xavier-worthy-emmett-johnson-konata-mumpfield-travis-kelce-kyren-williams-rashee-rice-kenneth-walker-iii-tyler-higbee/2010383",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Thu, 03 Dec 2026 14:08:08 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Michael Johnson",
-    "Danny Walker"
-   ]
-  },
-  {
-   "title": "Chiefs-Rams Best Bets, NFL Week 13 Weather Forecast and Falling Totals",
-   "link": "https://vsin.com/the-vsin-daily/chiefs-rams-best-bets-nfl-week-13-weather-forecast-and-falling-totals/",
-   "summary": "A Ground Game on Prime Time For all the star power at quarterback in tonight\u2019s Chiefs-Rams matchup (8:15 p.m. ET, Prime Video), the running backs may determine the outcome. VSiN\u2019s Zach Cohen examines the matchup in the trenches and has identified two plus-money plays, including a Matthew Stafford prop. The Chiefs get Kenneth Walker III [&#8230;] The post Chiefs-Rams Best Bets, NFL Week 13 Weather ",
-   "published": "Thu, 03 Dec 2026 05:11:34 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Danny Walker"
-   ]
-  },
-  {
-   "title": "Nedbank Golf Challenge Field 2026: Full Player List, How to Watch",
-   "link": "https://sports.yahoo.com/golf/articles/nedbank-golf-challenge-field-2026-015511068.html",
-   "summary": "Get to know the 2026 Nedbank Golf Challenge field, headlined by Bryson DeChambeau, along with prize money, tournament details and more. The post Nedbank Golf Challenge Field 2026: Full Player List, How to Watch appeared first on HEAVY.",
-   "published": "Thu, 03 Dec 2026 01:55:11 +0000",
-   "source": "Yahoo Golf",
-   "kind": "news",
-   "golfers": [
-    "Luke List"
-   ]
-  },
-  {
-   "title": "EPL Best Bets and Predictions December 1-3",
-   "link": "https://vsin.com/soccer/epl-best-bets-and-predictions-december-1-3/",
-   "summary": "EPL Best Bets and Predictions December 1-3 The English Premier League hurtles straight into a full midweek slate fresh off a chaotic Matchday 12, which was wrapped up by a fiery 2-2 tie between Arsenal and Manchester City. The aftermath saw City demanding formal answers from Pro Ref (the organization responsible for supplying match officials) [&#8230;] The post EPL Best Bets and Predictions Decemb",
-   "published": "Wed, 02 Dec 2026 02:33:42 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Harris English"
    ]
   },
   {
