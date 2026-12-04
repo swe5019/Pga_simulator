@@ -49,16 +49,40 @@ Matched field share against top-1% share on the *same* construction:
 
 | Slate | 2-man | 3-man | 4-man |
 |---|---|---|---|
-| 8 Nov game stacks | 1.8x | 11.0x | 34.0x |
-| 15 Nov game stacks | 3.2x | 35.0x | 16.7x |
+| 8 Nov game stacks | 1.8x | 11.7x | 22.8x |
+| 15 Nov game stacks | 2.6x | 32.7x | 18.8x |
 | 22 Nov team stacks | 1.5x | 2.6x | 19.5x |
+| 29 Nov game stacks | 1.9x | 5.5x | 5.5x |
+| **pooled game stacks** | **2.1x** | **9.1x** | **14.9x** |
 
-*(medians over the rows FantasyLabs listed)*
+*(58 stacks over three game-stack captures; 22 Nov is team stacks and is
+listed for the shape, not pooled)*
 
 **Read these ratios as directional, not literal.** The panel lists stacks
 sorted by top-1% share, so everything in it is selected on having done well,
 and deeper stacks have mechanically smaller field shares. Both inflate the
-ratio, and more so at depth.
+ratio, and more so at depth. The ordering has now held on four captures and
+is the part to trust.
+
+**A popular stack is not a worse stack.** Across 58 stacks, field share
+against top-1% share correlates **+0.10** for 2-man, **+0.73** for 3-man and
+**+0.19** for 4-man. All positive, same as every other popularity measure in
+this file.
+
+Field share against the *ratio* comes out at -0.32 to -0.54, and that number
+is worthless: the ratio is top-1% divided by field share, so correlating it
+against field share is correlating something with its own denominator, which
+manufactures a negative every time. It is the same trap as dividing a win
+rate by modelled ownership, recorded further down. Do not quote it.
+
+**How popular the winner's own core was, three slates running: 0.1%, 5.4%,
+1.2%.** On 8 November the winning four-stack (Love / Watson / Golden /
+Douglas) was built by 0.1% of the field and took 3.4% of the top 1%. On 22
+November the winner's Prescott / Lamb pair was the *chalkiest stack on the
+board* at 5.4%. On 29 November Stroud / Flowers / Collins sat at 1.2%, about
+the sixth most-built of 8,870, and still led the whole slate with 7.8% of the
+top 1%. There is no rule here. **The stack is where you take correlation. It
+is not where you take differentiation.**
 
 The cleanest single piece of evidence is the Dallas ladder from 22 November,
 because it contains the popular *and* unpopular versions of the same stack:

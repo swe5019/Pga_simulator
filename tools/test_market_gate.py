@@ -43,7 +43,7 @@ def P(n, pos, tm, sal):
     return {"n": n, "pos": pos, "tm": tm, "sal": sal}
 
 
-def build(players, anchor_map):
+def build(players, anchor_map, volume=None):
     """Run the real build_pool with a simulation that covers everybody."""
     from enrich_props import nrm
     sims = {}
@@ -51,7 +51,9 @@ def build(players, anchor_map):
         key = f"dst_{p['tm']}" if p["pos"] == "DST" else nrm(p["n"])
         sims[key] = np.full(TRIALS, 5.0)
     anchors = {nrm(k): v for k, v in anchor_map.items()}
-    return ds.build_pool(slate(players), sims, anchors, {}, trials=TRIALS)
+    vol = None if volume is None else {nrm(k): v for k, v in volume.items()}
+    return ds.build_pool(slate(players), sims, anchors, {}, trials=TRIALS,
+                         volume=vol)
 
 
 # A realistically priced game: plenty of players carry markets, one does not.
@@ -103,6 +105,40 @@ print("\nwithout an anchor map nothing is excluded, so a caller that cannot "
 pool, _ = build(priced_roster + [P("Davis Allen", "TE", "BBB", 200)], {})
 ok("Davis Allen" in [p["name"] for p in pool],
    f"no anchors supplied means no gate, pool keeps all {len(pool)}")
+
+print("\nAT THE SALARY FLOOR, a touchdown price alone is not a market")
+# The book quotes anyone to score. It quotes receptions and yardage only on a
+# player it expects to be used, so at $200 the second kind is the test.
+floor_anchors = dict(priced_anchors)
+floor_anchors["Nick Kallerup"] = 1           # has a market, so gate one lets him by
+players = priced_roster + [P("Nick Kallerup", "TE", "BBB", 200)]
+pool, _ = build(players, floor_anchors, volume={"Nick Kallerup": 0})
+ok("Nick Kallerup" not in [p["name"] for p in pool],
+   "a $200 player with a touchdown price and no usage market is out")
+
+pool, _ = build(players, floor_anchors, volume={"Nick Kallerup": 3})
+ok("Nick Kallerup" in [p["name"] for p in pool],
+   "the same $200 player WITH a usage market is kept")
+
+print("\nand it is NOT applied above the floor, which is the whole safety margin")
+# Chris Rodriguez Jr. carries touchdown lines and nothing else, and he was
+# 41.1% owned on 29 November for a 1.37x return: the most correct chalk on the
+# slate. A volume rule applied to everyone would have deleted him.
+rod = [P("Chris Rodriguez Jr.", "RB", "AAA", 6300)]
+pool, _ = build(priced_roster + rod,
+                {**priced_anchors, "Chris Rodriguez Jr.": 1},
+                volume={"Chris Rodriguez Jr.": 0})
+ok("Chris Rodriguez Jr." in [p["name"] for p in pool],
+   "a $6,300 starter with only touchdown lines is KEPT, the Goedert lesson")
+ok(ds.MIN_SALARY_FOR_VOLUME_GATE <= 2000,
+   f"the volume gate stops at ${ds.MIN_SALARY_FOR_VOLUME_GATE:,}, below the "
+   f"$2,000 of the cheapest genuine contributor on the slate that broke this")
+
+print("\nwithout a volume map the second gate does nothing, same fail-safe "
+      "direction as the first")
+pool, _ = build(players, floor_anchors)
+ok("Nick Kallerup" in [p["name"] for p in pool],
+   "no volume counts supplied means no volume gate")
 
 print("\nthe live file no longer carries a player the book will not price")
 import json      # noqa: E402

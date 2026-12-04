@@ -93,6 +93,22 @@ RED_CHEAP = 10
 # up and off when it has not.
 MIN_PRICED_FOR_GATE = 12
 
+# At or below this salary, a touchdown price is not enough: the book must have
+# posted a VOLUME market (receptions, yardage, targets, attempts) too. Set at
+# $1,500 because the showdown minimum is $200 and the players that broke this
+# sat at $200, $600, $1,000 and $1,200, while the cheapest genuine contributor
+# on the same slate was $2,000. Deliberately low: above it the ordinary gate
+# applies and a touchdown line is accepted, which is what keeps real starters
+# the book prices thinly, such as Chris Rodriguez Jr., in the pool.
+MIN_SALARY_FOR_VOLUME_GATE = 1500
+
+# The one anchor in nfl_projections.json that is not a usage market. Anyone
+# can be given a touchdown price; only a player the book expects on the field
+# gets a receptions or yardage line.
+TD_ONLY_STATS = frozenset({
+    "Anytime TD", "First TD Scorer", "1H Rush + Rec TDs", "1Q Rush + Rec TDs",
+})
+
 
 
 def log(*a):
@@ -208,6 +224,23 @@ def anchor_counts():
             for p in doc.get("players", [])}
 
 
+def volume_counts():
+    """How many of each player's markets are USAGE markets rather than
+    touchdown prices. Same keys as anchor_counts().
+
+    Used only at the salary floor, by the second gate in build_pool. See the
+    comment there for why it is not applied to everybody.
+    """
+    path = os.path.join(DATA, "nfl_projections.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    return {nrm(p["player"]): sum(1 for a in (p.get("anchors") or [])
+                                  if a.get("stat") not in TD_ONLY_STATS)
+            for p in doc.get("players", [])}
+
+
 def kicker_markets():
     """Every kicker's de-viggable lines, keyed by normalised name.
 
@@ -232,7 +265,8 @@ def kicker_markets():
     return {k: dict(v) for k, v in out.items()}
 
 
-def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
+def build_pool(slate, sims, anchors=None, kickers=None, trials=None,
+               volume=None):
     """Join the showdown's priced players onto the correlated simulation.
 
     The DK rows carry their own team code, so a defence is keyed straight to
@@ -247,6 +281,7 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
     ball and negatively with it reaching the end zone.
     """
     anchors = {} if anchors is None else anchors
+    volume = {} if volume is None else volume
     kickers = {} if kickers is None else kickers
     rng_k = np.random.default_rng(90210)
 
@@ -284,7 +319,7 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
         return None, None
     other = {teams[0]: teams[1], teams[1]: teams[0]}
 
-    pool, missing, n_kick, n_unpriced = [], [], 0, []
+    pool, missing, n_kick, n_unpriced, n_token = [], [], 0, [], []
     for p in slate["players"]:
         key = f"dst_{p['tm']}" if p["pos"] == "DST" else nrm(p["n"])
         # Defences never carry player props, so their silence says nothing.
@@ -293,6 +328,36 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
         if (gate_on and p["pos"] not in ("DST", "K")
                 and not (anchors.get(key) or 0)):
             n_unpriced.append(p)
+            continue
+        # SECOND GATE, for the minimum-salary end only.
+        #
+        # The gate above asks whether the book priced the player at all, and a
+        # single Anytime TD line answers yes. The book posts a touchdown price
+        # on anybody who might fall into the end zone; it posts receptions,
+        # yardage or attempts only on players it expects to be USED. So a
+        # touchdown line alone is not a market, it is the book being polite.
+        #
+        # At the salary floor that distinction decides lineups, because a
+        # $200 player is free salary to the solver and it will take him to
+        # afford somebody expensive. Nick Kallerup at $200 and Luke
+        # Schoonmaker at $600, each with nothing but touchdown prices, were
+        # turning up in 11% of simulated winners. That is the Davis Allen
+        # failure wearing a market as a disguise.
+        #
+        # It is deliberately NOT applied above the floor. Chris Rodriguez Jr.
+        # carries touchdown lines and nothing else, and he was 41.1% owned on
+        # 29 November and returned 1.37x: the most correct chalk on the slate.
+        # A volume rule applied to everyone would have deleted him, which is
+        # the same mistake that shrinking thin projections made with Emmett
+        # Johnson and that the first depth-rank fix made with Dallas Goedert.
+        #
+        # `volume` being empty disables this gate rather than excluding
+        # everyone at the floor, the same fail-safe direction as the anchor
+        # map above: a caller that cannot see the evidence does not act on it.
+        if (gate_on and volume and p["pos"] not in ("DST", "K")
+                and p["sal"] <= MIN_SALARY_FOR_VOLUME_GATE
+                and not (volume.get(key) or 0)):
+            n_token.append(p)
             continue
         fp = sims.get(key)
         if fp is None and p["pos"] == "K" and trials:
@@ -316,6 +381,13 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
             f"them. The ones that cost real money are the ones with a "
             f"projection:")
         for m in sorted(n_unpriced, key=lambda q: -q["sal"])[:8]:
+            log(f"      {m['pos']:4} {m['n']:24} ${m['sal']:<7} {m['tm']}")
+    if gate_on and n_token:
+        log(f"   {len(n_token)} excluded at the salary floor (${
+            MIN_SALARY_FOR_VOLUME_GATE:,} or less) carrying only a touchdown "
+            f"price and no usage market. The book will quote anyone to score; "
+            f"it quotes receptions and yardage on players it expects to play:")
+        for m in sorted(n_token, key=lambda q: -q["sal"]):
             log(f"      {m['pos']:4} {m['n']:24} ${m['sal']:<7} {m['tm']}")
     elif not gate_on:
         log(f"   market gate OFF: only {priced} player(s) carry markets, so the "
@@ -433,7 +505,8 @@ def script_of(total, margin, t_lo, t_hi, m_hi):
     return "ordinary (nothing extreme)"
 
 
-def solve_slate(slate, sims, args, anchors=None, kickers=None):
+def solve_slate(slate, sims, args, anchors=None, kickers=None,
+                volume=None):
     """Everything for ONE showdown slate. Returns its result dict, or None.
 
     Separated from main so the joint simulation, which is the expensive part
@@ -445,8 +518,10 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None):
         f"starts {slate.get('start','?')})")
     log("#" * 76)
 
-    pool, teams = build_pool(slate, sims, anchors, kickers,
-                             trials=len(next(iter(sims.values()))) if sims else None)
+    pool, teams = build_pool(
+        slate, sims, anchors, kickers,
+        trials=len(next(iter(sims.values()))) if sims else None,
+        volume=volume)
     if not pool or len(pool) < ROSTER:
         log("not enough projectable players to fill a lineup")
         return None
@@ -702,12 +777,13 @@ def main():
     import build_projections as bp
     sims, _res = bp.player_scores(args.trials, "dk")
     anchors = anchor_counts()
+    volume = volume_counts()
     kickers = kicker_markets()
     log(f"kicker markets found for {len(kickers)} kicker(s)")
 
     results = []
     for slate in slates:
-        r = solve_slate(slate, sims, args, anchors, kickers)
+        r = solve_slate(slate, sims, args, anchors, kickers, volume)
         if r:
             results.append(r)
     if not results:
