@@ -8,14 +8,21 @@ optimizer on the slate also does, so it lands on the lineups everybody else
 lands on. This builds to the three structural rules that have actually been
 measured against real contests, and only then maximises inside them:
 
-  FOUR DEEP IN ONE GAME. The best entry in a simulated field is four or more
-  deep in a single game 40.5% of the time, against 10.2% for the unconstrained
-  optimum (compare_winner_shapes.py). Both real winners on record were four
-  deep: CIN/TEN on 1 November, GB/NE on 8 November.
+  THREE OR MORE DEEP IN ONE GAME. The best entry in a simulated field is four
+  or more deep 40.5% of the time against 10.2% for the unconstrained optimum
+  (compare_winner_shapes.py). All three main-slate winners on file cleared
+  three: GB/NE x4 on 8 Nov, DAL/TEN x3 on 22 Nov, BAL/HOU x3 on 29 Nov. The
+  default is 3 rather than 4 because 4 would have refused two of the three.
 
-  TOTAL OWNERSHIP NEAR 100%. The 8 November winner totalled 90.6%. Lineups
-  ranked by raw projection average 141.3%. The cap costs about 4.5 projected
-  points, roughly 3%, which is the cheapest differentiation available.
+  RARE, WHICH IS NOT THE SAME AS LOW-OWNED. An earlier version of this file
+  capped total ownership at 110% on the strength of one winner at 90.6%. That
+  was wrong and the cap would have refused the 22 November winner outright at
+  161.4%. The three winners run 90.6%, 161.4% and 109.5%: summed ownership is
+  noise. What they share is being impossible to duplicate, and duplication is
+  driven by the product of the ownerships, not the sum. Swapping one 4.8%
+  running back for a 41.1% one multiplies the expected copies by 8.6; swapping
+  a 12.8% quarterback for a 19.4% one multiplies them by 1.5. So the ownership
+  cap is left loose and a RARITY FLOOR does the real work. See rarity().
 
   CHEAP CORRELATION. Take the unowned piece of the stacked game rather than
   the obvious bring-back. Darren Waller was 0.7% owned at $3,300 for 23.00
@@ -31,10 +38,11 @@ every game is tried as the stack and the results are reported per game, for you
 to choose on your own read.
 
 USAGE
-  python tools/build_structured_lineup.py [--own-cap 110] [--stack 4] [--top 5]
+  python tools/build_structured_lineup.py [--stack 3] [--min-rarity 9] [--top 5]
 """
 import argparse
 import json
+import math
 import os
 import random
 import sys
@@ -98,13 +106,35 @@ MAX_RB_PER_TEAM = 1
 NO_MARKET_OWN_FLOOR = 15.0
 
 
-def legal(ids, pool, own_cap):
+def rarity(sel):
+    """How hard this lineup is to duplicate, as -log10 of the product of its
+    ownerships. Higher is rarer; each point is a factor of ten.
+
+    Measured on the three main-slate winners on file: 11.08, 9.05, 8.98. On
+    29 November the nine most-owned players score 4.92 and a roster-legal
+    chalk build scores about 5.9, so the winners sit three to six factors of
+    ten rarer than the chalk. A floor of 9 is the winners' own range.
+
+    Read it as an ORDERING, not a probability. Multiplying ownerships assumes
+    entries are drawn independently and they are not, because everybody stacks
+    the same games, so the absolute number is far too optimistic for everyone.
+    What survives the assumption is which of two lineups is harder to copy.
+    """
+    p = 0.0
+    for q in sel:
+        p += math.log10(max(q["own"], 0.05) / 100.0)
+    return -p
+
+
+def legal(ids, pool, own_cap, min_rarity=0.0):
     if len(set(ids)) != len(SLOTS):
         return False
     sel = [pool[i] for i in ids]
     if sum(p["sal"] for p in sel) > CAP:
         return False
     if sum(p["own"] for p in sel) > own_cap:
+        return False
+    if min_rarity and rarity(sel) < min_rarity:
         return False
     t = defaultdict(int)
     for p in sel:
@@ -142,7 +172,7 @@ def fills_roster(sel):
     return flex == 1 and have["QB"] == 1 and have["DST"] == 1
 
 
-def build_for_game(pool, game, own_cap, stack, rng, iters):
+def build_for_game(pool, game, own_cap, stack, rng, iters, min_rarity=0.0):
     """Best lineup we can find that takes `stack` players from `game`."""
     # Skill players only. A defence in the stacked game is not a piece of that
     # game going off, it is a bet on the opposite, so counting it toward the
@@ -196,29 +226,35 @@ def build_for_game(pool, game, own_cap, stack, rng, iters):
             continue
         rest = sorted(outside, key=weight, reverse=True)
         sel = list(pick)
+        # Fill the remaining slots greedily, but never take a player that makes
+        # the roster impossible to finish. The old version only capped the
+        # positions and let the last slot through unchecked, so a build that
+        # had used its nine spots on skill players simply had no room left for
+        # a defence; every such attempt was thrown away by fills_roster and on
+        # a board with plenty of cheap receivers that was ALL of them, which is
+        # why this returned "nothing legal" whatever the ownership cap said.
+        NEED = {"QB": 1, "RB": 2, "WR": 3, "TE": 1, "DST": 1}
+        MAXP = {"QB": 1, "DST": 1, "RB": 3, "WR": 4, "TE": 2}
         for i in rest:
             if len(sel) == len(SLOTS):
                 break
             trial = sel + [i]
-            if len(trial) < len(SLOTS):
-                # Keep the partial roster assignable: never take a second QB
-                # or DST, and leave room for the ones still required.
-                cnt = defaultdict(int)
-                for j in trial:
-                    cnt[pool[j]["pos"]] += 1
-                if cnt["QB"] > 1 or cnt["DST"] > 1:
-                    continue
-                if cnt["RB"] > 3 or cnt["WR"] > 4 or cnt["TE"] > 2:
-                    continue
-                sel = trial
-            else:
-                sel = trial
+            cnt = defaultdict(int)
+            for j in trial:
+                cnt[pool[j]["pos"]] += 1
+            if any(cnt[p] > m for p, m in MAXP.items()):
+                continue
+            # Still room for everything the roster has not got yet?
+            short = sum(max(0, n - cnt[p]) for p, n in NEED.items())
+            if short > len(SLOTS) - len(trial):
+                continue
+            sel = trial
         if len(sel) != len(SLOTS) or not fills_roster([pool[i] for i in sel]):
             continue
         # Repair: while illegal, drop the worst ceiling-per-dollar piece from
         # OUTSIDE the stack and try a cheaper or less owned replacement.
         for _ in range(60):
-            if legal(sel, pool, own_cap):
+            if legal(sel, pool, own_cap, min_rarity):
                 break
             swappable = [i for i in sel if i not in pick]
             if not swappable:
@@ -232,7 +268,8 @@ def build_for_game(pool, game, own_cap, stack, rng, iters):
             if not opts:
                 break
             sel[sel.index(worst)] = max(opts, key=lambda i: pool[i]["ceil"])
-        if not legal(sel, pool, own_cap) or not fills_roster([pool[i] for i in sel]):
+        if not legal(sel, pool, own_cap, min_rarity) \
+                or not fills_roster([pool[i] for i in sel]):
             continue
         # Improve: any single swap that raises ceiling and stays legal.
         improved = True
@@ -247,7 +284,7 @@ def build_for_game(pool, game, own_cap, stack, rng, iters):
                     if pool[alt]["ceil"] <= pool[s]["ceil"]:
                         continue
                     trial = [alt if x == s else x for x in sel]
-                    if legal(trial, pool, own_cap) and fills_roster(
+                    if legal(trial, pool, own_cap, min_rarity) and fills_roster(
                             [pool[i] for i in trial]):
                         sel = trial
                         improved = True
@@ -280,12 +317,19 @@ def show(pool, ids, label):
     log(f"   stack: {shape or 'none'}   "
         + ", ".join(f"{k} x{v}" for k, v in
                     sorted(g.items(), key=lambda kv: -kv[1]) if v >= 2))
+    r = rarity(sel)
+    cheap = sorted(sel, key=lambda p: p["own"])[:4]
+    log(f"   rarity {r:.2f}   (winners on file: 11.08, 9.05, 8.98; "
+        f"a chalk build about 5)")
+    log("   bought in the cheap slots: "
+        + ", ".join(f"{p['player'].split()[-1]} {p['own']:.1f}%" for p in cheap))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--own-cap", type=float, default=110.0)
-    ap.add_argument("--stack", type=int, default=4)
+    ap.add_argument("--own-cap", type=float, default=165.0)
+    ap.add_argument("--stack", type=int, default=3)
+    ap.add_argument("--min-rarity", type=float, default=9.0)
     ap.add_argument("--top", type=int, default=5)
     ap.add_argument("--iters", type=int, default=600)
     ap.add_argument("--seed", type=int, default=20261115)
@@ -308,14 +352,16 @@ def main():
         log(f"avoiding {len(avoid)} player(s): {before - len(pool)} removed")
     log(f"slate: {board['slate']['name']}   built {board['built']}")
     log(f"{len(pool)} players with a projection, an ownership and an opponent")
-    log(f"structure: {args.stack} deep in one game, "
-        f"total ownership at most {args.own_cap:.0f}%, maximising CEILING")
+    log(f"structure: {args.stack} deep in one game, rarity at least "
+        f"{args.min_rarity:.1f}, total ownership at most {args.own_cap:.0f}%, "
+        f"maximising CEILING")
 
     rng = random.Random(args.seed)
     games = sorted({p["game"] for p in pool})
     out = []
     for g in games:
-        r = build_for_game(pool, g, args.own_cap, args.stack, rng, args.iters)
+        r = build_for_game(pool, g, args.own_cap, args.stack, rng,
+                           args.iters, args.min_rarity)
         if r:
             out.append((r[0], g, r[1]))
     if not out:
@@ -326,11 +372,13 @@ def main():
     log("\n" + "=" * 78)
     log(f"BEST BUILD PER STACKED GAME, by ceiling")
     log("=" * 78)
-    log(f"   {'game':12}{'ceiling':>9}{'proj':>8}{'own':>8}{'salary':>9}")
+    log(f"   {'game':12}{'ceiling':>9}{'proj':>8}{'own':>8}{'salary':>9}"
+        f"{'rarity':>9}")
     for tot, g, ids in out:
         sel = [pool[i] for i in ids]
         log(f"   {g:12}{tot:>9.1f}{sum(p['proj'] for p in sel):>8.1f}"
-            f"{sum(p['own'] for p in sel):>7.1f}%{sum(p['sal'] for p in sel):>9,}")
+            f"{sum(p['own'] for p in sel):>7.1f}%{sum(p['sal'] for p in sel):>9,}"
+            f"{rarity(sel):>9.2f}")
 
     for tot, g, ids in out[:args.top]:
         show(pool, ids, f"STACK {g}  —  ceiling {tot:.1f}")
