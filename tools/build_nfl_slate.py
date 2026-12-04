@@ -107,6 +107,14 @@ W_VALUE = 1.00      # points per thousand of salary
 W_SALARY = 0.22     # the pull toward expensive players who are plainly good
 W_CEILING = 0.35    # upside, which matters more the larger the field
 
+# How many of a team's players must carry betting markets before an absence of
+# one is read as absence of the player. Measured: on a Sunday slate three days
+# out every team on the board showed 10 to 14, while on the Tuesday before it
+# the whole slate showed almost none and Saquon Barkley and Dallas Goedert
+# were among the unpriced. Eight sits in that gap, so the rule is off exactly
+# when the book has not turned up yet.
+MIN_PRICED_PER_TEAM = 8
+
 # Contest behaviour. Temperature is how concentrated the field is: lower means
 # more of the money piles onto the same few players.
 # TEMPERATURES WERE RAISED 40% ON 23 NOVEMBER, from 0.78 / 1.00 / 1.25.
@@ -426,7 +434,33 @@ def main():
     proj_dst = {p["team"]: p for p in pr["players"] if p["pos"] == "DST"}
     scoring = "dk"
 
-    players, matched, unmatched = [], 0, defaultdict(int)
+    # ONCE THE BOOK HAS PRICED A TEAM, NO MARKET MEANS NOT PLAYING.
+    #
+    # Same hole the showdown pool had, and the same player found it: somebody
+    # placed on injured reserve after playing in the latest completed week
+    # drops OFF the practice report rather than onto it, so the ruled-out rule
+    # has nothing to read, and the "gone quiet for two weeks" rule has not
+    # reached him. He keeps a role prior projection, and a projection divided
+    # by a cheap salary is what an optimiser chases.
+    #
+    # GATED PER TEAM, NOT PER SLATE, because books post game by game. On a
+    # Tuesday almost nobody is priced and this must do nothing at all: on
+    # 2 December the median priced player carried six lines and Saquon Barkley
+    # and Dallas Goedert carried none, so a slate-wide rule would have deleted
+    # them. By midweek the same two are priced and every team on the slate
+    # carries 10 to 14 players with markets, which is when the rule should
+    # start biting. A team's own coverage is what separates those two states.
+    #
+    # The player is NOT removed from the board, because the board deliberately
+    # lists every player DraftKings prices. He loses his projection, which is
+    # what makes him unownable and unoptimisable, and gains the explanation
+    # already used for everyone else without one.
+    priced_by_team = defaultdict(int)
+    for pp in pr["players"]:
+        if pp["pos"] != "DST" and (pp.get("anchors") or []):
+            priced_by_team[pp["team"]] += 1
+
+    players, matched, unmatched, gated = [], 0, defaultdict(int), []
     for d in slate["players"]:
         key = nrm(d["n"])
         tm = dk_team(d["tm"])
@@ -462,6 +496,17 @@ def main():
                 # for an unpopular player.
                 "noMarket": not (pp.get("anchors") or []),
             })
+            if (d["pos"] != "DST" and row["noMarket"]
+                    and priced_by_team.get(tm, 0) >= MIN_PRICED_PER_TEAM):
+                gated.append(row)
+                for k in ("proj", "med", "floor", "ceil", "super", "curve"):
+                    row[k] = None
+                row["why"] = (
+                    f"No projection. The book has priced {priced_by_team[tm]} "
+                    f"{tm} players for this week and posts nothing on him, "
+                    f"which is what a player on injured reserve or inactive "
+                    f"looks like. DraftKings still lists him, so he is shown "
+                    f"rather than hidden.")
             for k in ("outAhead", "outBasis", "roleCtx", "roleCtxN",
                       "selfOut", "selfBasis", "selfInjury", "roleUnknown"):
                 if k in pp:
@@ -476,6 +521,13 @@ def main():
                           "rather than hidden.")
             unmatched[d["pos"]] += 1
         players.append(row)
+
+    if gated:
+        gated.sort(key=lambda r: -r["sal"])
+        log(f"\n{len(gated)} player(s) had a projection REMOVED: their team is "
+            f"priced for this week and the book posts nothing on them:")
+        for r in gated[:12]:
+            log(f"      {r['pos']:4}{r['player'][:22]:24}${r['sal']:<7}{r['team']}")
 
     log(f"{matched} of {len(players)} DK players carry a projection")
     if unmatched:

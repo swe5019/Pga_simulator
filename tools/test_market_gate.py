@@ -122,6 +122,67 @@ else:
        "no minimum priced player is winning more than 5% of lineups"
        + ("" if not bad else ": " + "; ".join(bad)))
 
+# ------------------------------------------------------------------
+# The same rule on the MAIN slate, where it is gated per TEAM rather than per
+# slate, because books post game by game and a slate-wide test would delete
+# real starters on a Tuesday.
+# ------------------------------------------------------------------
+print("\nmain slate: the rule is per team, and sits in the measured gap")
+import build_nfl_slate as B     # noqa: E402
+ok(2 <= B.MIN_PRICED_PER_TEAM <= 10,
+   f"MIN_PRICED_PER_TEAM is {B.MIN_PRICED_PER_TEAM}: below the 10 to 14 a "
+   f"priced team shows, above the nothing a Tuesday shows")
+
+
+def gated(noMarket, team_priced):
+    """The shipped condition, isolated."""
+    return bool(noMarket) and team_priced >= B.MIN_PRICED_PER_TEAM
+
+
+ok(gated(True, 13), "no market on a team with 13 priced is gated")
+ok(not gated(True, 2),
+   "no market on a team with 2 priced is NOT gated, which is the Tuesday case "
+   "that would otherwise have deleted Barkley and Goedert")
+ok(not gated(False, 13), "a player with a market is never gated")
+
+print("")
+print("the live board: nothing with a projection is unpriced on a priced team")
+bpath = os.path.join(os.path.dirname(HERE), "data", "nfl_slate_board.json")
+ppath = os.path.join(os.path.dirname(HERE), "data", "nfl_projections.json")
+if not (os.path.exists(bpath) and os.path.exists(ppath)):
+    print("   SKIP no board on disk")
+else:
+    import collections       # noqa: E402
+    board = json.load(open(bpath, encoding="utf-8"))
+    projs = json.load(open(ppath, encoding="utf-8"))["players"]
+    priced = collections.Counter(
+        q["team"] for q in projs if q["pos"] != "DST" and (q.get("anchors") or []))
+    bad = [r for r in board["players"]
+           if r["pos"] != "DST" and r.get("proj") is not None
+           and r.get("noMarket") and priced.get(r["team"], 0) >= B.MIN_PRICED_PER_TEAM]
+    ok(not bad,
+       f"{len(bad)} such player(s)"
+       + ("" if not bad else ": " + ", ".join(f"{r['player']} ({r['team']})"
+                                              for r in bad[:5])))
+    withproj = [r for r in board["players"] if r.get("proj") is not None]
+    ok(len(withproj) > 150,
+       f"the board still carries {len(withproj)} projected players, so the "
+       f"gate has not emptied it")
+    # A count would depend on how many games the slate has; the share does
+    # not. Anyone expensive enough to matter is priced by the book, so the
+    # gate should essentially never reach them.
+    hi = [r for r in board["players"] if r["sal"] >= 7000 and r["pos"] != "DST"]
+    kept = [r for r in hi if r.get("proj") is not None]
+    share = len(kept) / max(len(hi), 1)
+    ok(share >= 0.9,
+       f"{len(kept)} of {len(hi)} players priced $7,000 or more keep a "
+       f"projection ({share:.0%}, must stay at or above 90%)")
+    gated_hi = [r for r in hi if r.get("proj") is None and r.get("noMarket")]
+    ok(not gated_hi,
+       f"the gate itself removed {len(gated_hi)} expensive player(s)"
+       + ("" if not gated_hi else ": "
+          + ", ".join(r["player"] for r in gated_hi[:4])))
+
 print()
 if fails:
     print(f"{len(fails)} check(s) FAILED")
