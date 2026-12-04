@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-04T09:42:09Z",
+ "updatedUtc": "2026-12-04T20:53:12Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 2,
-  "golfersMentioned": 2,
-  "news": 2,
+  "items": 7,
+  "golfersMentioned": 8,
+  "news": 7,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -138,7 +138,43 @@
  ],
  "mentions": [
   {
-   "name": "Neal Shipley",
+   "name": "Jordan L. Smith",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Harris English",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Troy Merritt",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Sam Stevens",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Taylor Moore",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Blades Brown",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Mark Hubbard",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -152,14 +188,71 @@
  ],
  "items": [
   {
-   "title": "Fantasy Football Warning Signals for Week 13? Saquon Barkley, Will Shipley, Konata Mumpfield, Devin Singletary, Hunter Henry",
-   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-picks-saquon-barkley-will-shipley-konata-mumpfield-devin-singletary-hunter-henry/2011075",
-   "summary": "Even though the Thanksgiving holiday has come and gone, the fact that we are in Week 13 of the NFL [&#8230;]",
-   "published": "Thu, 03 Dec 2026 23:00:35 +0000",
+   "title": "EPL DFS Lineup Picks for DraftKings And FanDuel (12/5/26) - English Premier League Soccer Matchweek 13",
+   "link": "https://www.rotoballer.com/epl-dfs-lineup-picks-for-draftkings-and-fanduel-matchweek-13-english-premier-league-soccer-2/2012554",
+   "summary": "Welcome back to \"The Kick-Off!\" and welcome to the 2026-27 season! 'Tis the season to be merry! That's my name!' [&#8230;]",
+   "published": "Fri, 04 Dec 2026 20:26:45 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Neal Shipley"
+    "Harris English"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 13? Deebo Samuel Sr., DK Metcalf, Marvin Harrison Jr., Drake London, DeVonta Smith, Jacory Croskey-Merritt, Calvin Ridley, Jerry Jeudy, Aaron Jones Sr.",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-deebo-samuel-sr-dk-metcalf-marvin-harrison-jr-drake-london-devonta-smith-jacory-croskey-merritt-calvin-ridley-jerry-jeudy-aaron-jones-sr/2012534",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 04 Dec 2026 20:16:24 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith",
+    "Troy Merritt"
+   ]
+  },
+  {
+   "title": "Kickers Strength of Schedule Analysis: Best Fantasy Football Matchups ROS (Weeks 13-17)",
+   "link": "https://www.rotoballer.com/fantasy-football-kicker-matchups-strength-of-schedule-analysis-weeks-13-17/2011588",
+   "summary": "Washington has the best kicker schedule among teams that play in both Weeks 13 and 14. Drew Stevens gets Tennessee, [&#8230;]",
+   "published": "Fri, 04 Dec 2026 19:50:27 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Sam Stevens"
+   ]
+  },
+  {
+   "title": "Matt Youmans: College Football Conference Championship Best Bets",
+   "link": "https://vsin.com/college-football/matt-youmans-ollege-football-conference-championship-best-bets-and-predictions/",
+   "summary": "College Football Conference Championship Best Bets, Predictions and Picks from Matt Youmans If you read the straw polls and listen to TV talking heads, the Heisman Trophy race is over and Ohio State receiver Jeremiah Smith has crossed the finish line first. Smith is a strong odds-on favorite to win an award that was handed [&#8230;] The post Matt Youmans: College Football Conference Championship B",
+   "published": "Fri, 04 Dec 2026 19:20:48 +0000",
+   "source": "VSiN",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 13? Tony Pollard, Ladd McConkey, Rico Dowdle, DJ Moore, Josh Cameron, Cooper Kupp, Malachi Fields, Chris Rodriguez Jr., Makai Lemon",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-tony-pollard-ladd-mcconkey-rico-dowdle-dj-moore-josh-cameron-cooper-kupp-malachi-fields-chris-rodriguez-jr-makai-lemon-2/2012245",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 04 Dec 2026 19:01:50 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Taylor Moore"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 13? D'Andre Swift, Caleb Douglas, Chase Brown, Carnell Tate, Jaylen Waddle, Jakobi Meyers, Jameson Williams, Chuba Hubbard, Jaylen Warren",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-dandre-swift-caleb-douglas-chase-brown-carnell-tate-jaylen-waddle-jakobi-meyers-jameson-williams-chuba-hubbard-jaylen-warren/2012130",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 04 Dec 2026 18:59:46 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown",
+    "Mark Hubbard"
    ]
   },
   {
