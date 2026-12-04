@@ -31,6 +31,18 @@ or wrong; Denver's game went 38-24 and Kansas City's went 34-7.
 
 So: pick the game first. The shape is a detail you settle afterwards.
 
+**But do not pick it off the total.** Tested on 29 November against the book's
+own pre-lock fantasy-points lines, summed per game. Correlation with top-1%
+share: **-0.06**, and the ranking was close to inverted at the top. Cincinnati
+/ New Orleans carried the highest book total on the board at 127.8 and
+finished eighth of nine, taking 85.5% of the field's ownership into 21.8% of
+the top 1%, a **0.25x** return. Baltimore / Houston, which the winner went
+three deep in, had a middling 98.2 and finished first at **2.31x**.
+
+That is the second time a game-level read has pointed the wrong way (PHI/PIT
+on 22 November was the first). "Which game" still decides it. Nothing yet
+tells you which game in advance.
+
 ### Depth pays, and three is the threshold
 
 Matched field share against top-1% share on the *same* construction:
@@ -253,6 +265,36 @@ Be honest about these; several have already cost real money.
 - **Scheduled refreshes are unreliable.** On 22 November none of the three
   Sunday pre-lock cron runs fired, leaving the data 15.7 hours stale with
   under an hour to lock.
+- **You cannot tell correct chalk from incorrect chalk. Five ways tested, all
+  noise.** On 29 November the field was 29.4% on Ja'Marr Chase (2.50 points,
+  1.1% of the top 1%), 34.4% on Justin Jefferson and 34.1% on Cam Skattebo,
+  and 41.1% on Chris Rodriguez Jr., who returned 1.37x. Everything below was
+  computed from files written at 02:12Z against an 18:00Z lock:
+  1. *The book's own fantasy-points line beats our projection.* It does not.
+     Our projection scored 6.74 mean error against the book's 7.44 over 45
+     players. Worse, the five biggest disagreements contained the slate's
+     worst bust (Chase, ours +7.4 over the book) **and** two of its best plays
+     (Smith-Njigba +7.5, Flowers +6.8). The gap has no sign.
+  2. *Ownership above what salary implies marks the field's opinion.* Fitted
+     as a power law, the residual of MODELLED ownership against salary
+     correlates **-0.06** with realised leverage. Using actual ownership,
+     which you cannot have pre-lock, it reaches only -0.28, and its four most
+     "over-owned" players were Hockenson, Cameron, Rodriguez and Meyers, all
+     of whom beat their ownership.
+  3. *Game total.* See Part 1: **-0.06**, inverted at the top.
+  4. *Fade the top ownership band.* 29 Nov supports it, the other three
+     slates refuse it. Ratio of top-1% share to field share in the 25%+ band:
+     1.18x, 1.29x, 1.64x, 0.73x. Pooled over 13 players, **1.15x**. Heavy
+     chalk is mildly GOOD on the record so far. 29 Nov is the outlier.
+  5. *Carry more cheap players.* All three winners held exactly four players
+     under 8% owned, which looks like a signature until you work out that the
+     average entry holds about 3.2 to 4.0. The count is not the edge; what
+     those four returned was (48%, 35% and 54% of the winning score), and
+     that is an outcome, not a decision.
+
+  The flat fact underneath: of the 12 players owned 19% or more on 29 Nov,
+  **5 beat their ownership in the top 1% and 7 did not**. A coin flip is what
+  an efficient field looks like. Stop trying to call it.
 - **Possibly thin tails, nowhere near proven.** On 29 Nov, 4 of 37 scored
   players (10.8%) beat 2.2x their projection, where the sim's top-decile mean
   implies roughly 4 to 5%. That is 1.2 standard errors on a single slate of
