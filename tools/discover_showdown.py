@@ -86,6 +86,14 @@ MAX_EXACT = 30
 RED_SCORE = 20
 RED_CHEAP = 10
 
+# How many players on a single-game slate must carry betting markets before an
+# absence of markets is read as "not playing". Twelve is comfortably below what
+# a priced game shows (20 to 25 on every upcoming showdown measured) and well
+# above what an unpriced one shows, so the gate is on when the book has turned
+# up and off when it has not.
+MIN_PRICED_FOR_GATE = 12
+
+
 
 def log(*a):
     print(*a, flush=True)
@@ -241,15 +249,51 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
     anchors = {} if anchors is None else anchors
     kickers = {} if kickers is None else kickers
     rng_k = np.random.default_rng(90210)
+
+    # ONCE THE BOOK HAS PRICED THE GAME, NO MARKET MEANS NOT PLAYING.
+    #
+    # Davis Allen was placed on injured reserve after playing in week 12, and
+    # every existing guard missed him: a player on IR drops off the weekly
+    # practice report rather than appearing on it, so the ruled-out rule had
+    # nothing to read, and because he played in the latest completed week the
+    # "gone quiet for two weeks" rule had not reached him either. He kept a 4.0
+    # point projection at the $200 minimum, which to a solver is free salary,
+    # and he turned up in 13.9% of winning lineups for a 639,296 entry contest.
+    #
+    # Salary cannot be the test. In a showdown the book prices players all the
+    # way down to $200, and players it will not price run as high as $9,600, so
+    # a cheapness threshold separates nothing.
+    #
+    # Market presence can, but only once the market exists. On the KC at LAR
+    # slate an hour before lock, every single contributor carried 18 to 40
+    # lines, and the only players at zero were Davante Adams, who is out, the
+    # four backup quarterbacks in the $6,000 bin, and Davis Allen. That matches
+    # what the scored contests already showed: 23 of 23 non-defence players
+    # with no markets went unrostered by the field.
+    #
+    # So the rule is gated on the book having turned up. Below the threshold
+    # nothing is excluded, which keeps a midweek build of a Sunday showdown
+    # behaving exactly as it does now.
+    priced = sum(1 for q in slate["players"]
+                 if q["pos"] != "DST" and (anchors.get(nrm(q["n"])) or 0) > 0)
+    gate_on = priced >= MIN_PRICED_FOR_GATE
+
     teams = sorted({p["tm"] for p in slate["players"] if p["tm"]})
     if len(teams) != 2:
         log(f"expected two teams, found {teams}")
         return None, None
     other = {teams[0]: teams[1], teams[1]: teams[0]}
 
-    pool, missing, n_kick = [], [], 0
+    pool, missing, n_kick, n_unpriced = [], [], 0, []
     for p in slate["players"]:
         key = f"dst_{p['tm']}" if p["pos"] == "DST" else nrm(p["n"])
+        # Defences never carry player props, so their silence says nothing.
+        # Kickers do carry them, and their own model already refuses to price
+        # one the book has ignored, so they are left to it.
+        if (gate_on and p["pos"] not in ("DST", "K")
+                and not (anchors.get(key) or 0)):
+            n_unpriced.append(p)
+            continue
         fp = sims.get(key)
         if fp is None and p["pos"] == "K" and trials:
             fp = kick.sample_points(rng_k, kickers.get(key, {}), trials)
@@ -266,6 +310,17 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None):
 
     log(f"\npool: {len(pool)} of {len(slate['players'])} priced players have a "
         f"simulated score")
+    if gate_on and n_unpriced:
+        log(f"   {len(n_unpriced)} excluded as NOT PLAYING: the book has priced "
+            f"this game ({priced} players carry markets) and posts nothing on "
+            f"them. The ones that cost real money are the ones with a "
+            f"projection:")
+        for m in sorted(n_unpriced, key=lambda q: -q["sal"])[:8]:
+            log(f"      {m['pos']:4} {m['n']:24} ${m['sal']:<7} {m['tm']}")
+    elif not gate_on:
+        log(f"   market gate OFF: only {priced} player(s) carry markets, so the "
+            f"book has not priced this game yet and nobody is excluded for "
+            f"lacking one")
     if n_kick:
         log(f"   {n_kick} of those are kickers priced from their own markets "
             f"({kick.describe()}); they are UNCORRELATED with the rest of the "
