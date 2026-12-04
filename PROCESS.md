@@ -129,16 +129,43 @@ being different, you are paid for being correct in a place few others were.
 
 ### Main-slate winners are NOT reliably chalky, unlike showdown winners
 
-Do not carry finding 3 across formats. The two main-slate winners on file:
+Do not carry finding 3 across formats. The three main-slate winners on file:
 
-| | Total ownership | Points | Game stack |
-|---|---|---|---|
-| 8 Nov | **90.6%** | 221.38 | GB/NE x4 |
-| 22 Nov | **161.4%** | 219.30 | DAL/TEN x3 |
+| | Total ownership | Points | Deepest game | Duplicates |
+|---|---|---|---|---|
+| 8 Nov | **90.6%** | 221.38 | GB/NE x4 | 0 |
+| 22 Nov | **161.4%** | 219.30 | DAL/TEN x3 | 0 |
+| 29 Nov | **109.5%** | 217.64 | BAL/HOU x3 | 0 |
 
 Across nine roster slots, 90.6% is an average of 10% per player: genuinely
-contrarian. 161.4% is about 18%: moderately chalky. With two observations
-there is no band to aim at, and the showdown band does not transfer.
+contrarian. 161.4% is about 18%: moderately chalky. 109.5% is back to 12%.
+Three observations spread over a 70-point range are not a band, and the
+showdown band does not transfer. **Stop looking for a target ownership
+number on main slates.**
+
+The other two columns are the ones that repeat. Three for three, the winner
+was **unique** and went **three or more deep in a single game**. Those are
+what to build toward; summed ownership is an output, not a target.
+
+Note also how little the winning score moved: 221.38, 219.30, 217.64, across
+slates of 9 to 11 games. That is a far tighter number than the ownership, and
+it is the one worth treating as a target when pricing a lineup (Step 5).
+
+### The edge has two halves and they fail independently
+
+A leverage play needs two things to be true at once: the field has to be off
+the player, and the player has to go off. The project predicts those with two
+different machines, and 29 November is the clean case where exactly one broke.
+
+Rhamondre Stevenson went **4.8% owned to 73.2% of the top 1%**, a 15.3x ratio
+and the biggest recorded on any main slate. The ownership model had him at
+6.5% against 4.8% actual: a good read, arguably the best single read on the
+board. His projection was **14.52 and he scored 45.00**.
+
+So the failure was not "who will be cheap". It was "what can he do". That is
+worth keeping straight, because the instinct after a miss is to blame the
+ownership model, which here was right. When a 15x play goes by, check which
+half missed before fixing anything.
 
 ### The two ownership markets are not the same market
 
@@ -159,6 +186,29 @@ averages 50.8% against 16 to 23% for every other position at comparable money.
 | Showdown flex ownership | **7.5 pts** | 12.2 | 98 players, about a third of a typical value |
 
 Read all three in bands, never as figures. None will tell you 18% from 24%.
+
+**The main-slate figure above is measured over whole boards, tail included.**
+Scored on only the top of each position list, which is the hard part, 29 Nov
+came in at 5.82 against a 6.95 baseline with +0.60 correlation. Both numbers
+are real; they measure different jobs. Use 3.25 to judge the model, and
+expect something nearer 6 when you are looking at the twenty players you are
+actually choosing between.
+
+**The one calibration defect that has now replicated.** The model under-fills
+the 15-to-30% band: **-10.7** points on 22 Nov, **-8.0** on 29 Nov. Raising
+the softmax temperature x1.40 narrowed it and did not close it. Two slates,
+same sign, same region.
+
+**Why that defect is dangerous rather than merely inaccurate.** On 29 Nov the
+four largest under-predictions were Skattebo (16 vs 34), Chase Brown (8 vs
+23), Lawrence (6 vs 19) and Daniels (6 vs 19). Every one of them busted, so
+the error cost nothing in points. It costs money a different way: the model
+would have offered Skattebo at 15.6% as a *differentiator* while a third of
+the field was on him. Uniqueness is the one thing all three main-slate
+winners share, and this is precisely the error that takes it away without
+telling you. **Before locking, sanity-check any player the model calls
+moderately owned but the price and the narrative call obvious.** That check
+is cheap and the model will not do it for you.
 
 **Never divide a win rate by a modelled ownership to make a leverage number.**
 Tested: on the two showdowns where it could be checked, that division ranked
@@ -203,6 +253,12 @@ Be honest about these; several have already cost real money.
 - **Scheduled refreshes are unreliable.** On 22 November none of the three
   Sunday pre-lock cron runs fired, leaving the data 15.7 hours stale with
   under an hour to lock.
+- **Possibly thin tails, nowhere near proven.** On 29 Nov, 4 of 37 scored
+  players (10.8%) beat 2.2x their projection, where the sim's top-decile mean
+  implies roughly 4 to 5%. That is 1.2 standard errors on a single slate of
+  selected players, so **nothing was changed on it**. Re-measure it on the
+  next three captures before touching a distribution. The centre of the
+  projection is sound either way: median actual/projected was 1.01x.
 
 ---
 

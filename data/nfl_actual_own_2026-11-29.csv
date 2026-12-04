@@ -1,0 +1,123 @@
+# WHAT THIS SLATE SETTLED
+#
+# Scored against data/ownership_history/own_2026-11-29_157066.json, written
+# 2026-11-29T02:13Z against an 18:00Z lock, so none of this is hindsight. It
+# is the first slate scored since the softmax temperature was raised x1.40.
+#
+# 1. A CLAIM I HAD BEEN CARRYING IS WRONG. I had "winners are chalk-heavy"
+#    in my head for main slates. Summed ownership of the three main-slate
+#    winners captured: 90.6%, 161.4%, 109.5%. That is not a property, it is
+#    noise. Chalk-heaviness is a SHOWDOWN finding (146.5% to 189.4% across
+#    seven) and does not carry over. Two things DO hold three for three on
+#    main slates: every winner is UNIQUE (zero duplicates) and every winner
+#    goes THREE OR MORE DEEP in one game. Those are the ones to build on.
+#
+# 2. THE 15-TO-30% GAP IS REAL AND STILL OPEN. Measured again, independently:
+#      actual 30%+       n=2   modelled 26.7 vs actual 37.6   bias -10.9
+#      actual 15 to 30%  n=9   modelled 11.4 vs actual 19.4   bias  -8.0
+#      actual 5 to 15%   n=16  modelled  8.5 vs actual  9.1   bias  -0.6
+#      actual under 5%   n=10  modelled  3.7 vs actual  2.9   bias  +0.8
+#    On 22 Nov the 15-30 band was -10.7. The temperature raise narrowed it to
+#    -8.0 and did not close it. Two slates, same sign, same region: this is
+#    the one calibration defect that has now replicated.
+#
+# 3. THE EXPENSIVE VERSION OF THAT DEFECT, which is new. The four largest
+#    under-predictions were Skattebo (16 vs 34), Chase Brown (8 vs 23),
+#    Lawrence (6 vs 19) and Daniels (6 vs 19). All four BUSTED. That sounds
+#    harmless and is not: the model would have shown Cam Skattebo at 15.6%
+#    as a differentiator when a third of the field was on him. The error that
+#    costs money is not the one that makes you miss a good player, it is the
+#    one that makes you think you are unique when you are not. Zero
+#    duplicates is the thing winners share, and this is the error that takes
+#    it away from you.
+#
+# 4. THE OWNERSHIP MODEL FOUND THE WINNING PLAY; THE PROJECTION DID NOT.
+#    Rhamondre Stevenson went 4.8% owned to 73.2% of the top 1%, a 15.3x
+#    leverage ratio and the largest recorded on any main slate. The ownership
+#    model had him at 6.5% against 4.8% actual, which is a good read. His
+#    PROJECTION was 14.52 and he scored 45.00. So the miss was not "who will
+#    be cheap", it was "what can he do". Worth keeping in view: the two
+#    halves of the edge fail independently, and only one of them failed here.
+#
+# 5. HEADLINE ACCURACY, with a caveat that matters. MAE 5.82 against a 6.95
+#    mean-prediction baseline, correlation +0.60, over 37 players. The 22 Nov
+#    figures were 4.92 and +0.68 over 79. These are NOT comparable: this
+#    capture is the top of each of QB, RB and TE with no WR or DST panel, so
+#    it is missing the long low-owned tail that is easy to predict. Treat
+#    5.82 as a number for the hard part of the board, not a regression.
+#
+# 6. NOT ESTABLISHED, recorded so it is not re-derived as news. Actual scores
+#    came in at 2.2x projection or better 4 times in 37 (10.8%), where the
+#    sim's top-decile mean implies roughly 4 to 5%. That hints the tails are
+#    too thin. It is 1.2 standard errors on one slate, so NOTHING was changed
+#    on it. Projections are well centred: median actual/projected is 1.01x.
+#
+# 7. Rodriguez Jr. was 41.1% owned, SCORED (21.80), and sits in 56.2% of the
+#    top 1%. The winner faded him anyway and still won. "Fade the chalk" is
+#    not the lesson. There were two roads and the cheap one paid 103.80
+#    points from three running backs costing 14.8% of ownership, against
+#    55.40 from the field's four favourites costing 119.4%.
+#
+# Actual contest ownership, DraftKings NFL Sunday main slate, 29 November 2026
+# (week 13, DK draft group 157066, "Sun Nov 29 Main · 9 games").
+#
+# Transcribed from FantasyLabs Field Exposure. QB sorted by All; RB is the
+# UNION of the All sort and the Top 1% sort; TE sorted by Top 1%.
+#
+# PARTIAL. WR and DST panels were not captured, so this covers 35 of the
+# slate's players and the `all` column sums to roughly 320%, not 900%.
+# ingest_actual_ownership.py will reject it on the completeness check, and it
+# should: use it for per-player scoring, not for anything that needs the whole
+# field. The four winner-only rows at the bottom carry `all` from the lineup
+# panel and have no tier split, so their top20/top10/top1 are blank.
+#
+# Columns: all = share of all entries, top20/top10/top1 = share within that
+# tier of finishers.
+#
+# TEAM ATTRIBUTION. Teams for the lineup's nine players are read from the
+# matchup column of the lineup panel and are certain. Teams for the rest are
+# resolved against data/nfl_projections.json where the player is on the
+# current slate; Anthony Richardson, Jacoby Brissett, Tyler Shough, Geno
+# Smith, Breece Hall, Derrick Henry and Tyler Warren are not, and their teams
+# are read from the Field Exposure logo alone. Those seven are the ones to
+# re-check if a team matters to an analysis.
+player,pos,team,salary,points,all,top20,top10,top1
+Trevor Lawrence,QB,JAX,6700,16.42,19.4,19.2,18.4,15.7
+Jayden Daniels,QB,WAS,6000,8.10,19.0,8.0,6.2,2.8
+C.J. Stroud,QB,HOU,6500,27.54,12.8,28.3,32.2,43.0
+Joe Burrow,QB,CIN,7700,19.14,11.2,2.6,1.8,1.3
+Kirk Cousins,QB,MIN,5800,10.24,10.1,8.8,8.0,4.5
+Mac Jones,QB,SF,4000,17.80,6.1,8.7,8.7,7.7
+Anthony Richardson,QB,IND,4800,18.42,4.7,6.8,7.1,7.1
+J.J. McCarthy,QB,NYG,5400,13.62,4.5,3.7,3.4,3.9
+Jacoby Brissett,QB,BAL,5100,14.44,2.9,4.1,3.9,3.5
+Tyler Shough,QB,NO,5700,14.22,2.2,1.7,1.5,1.7
+Geno Smith,QB,NYJ,5200,13.52,2.0,1.9,2.0,2.1
+Chris Rodriguez Jr.,RB,JAX,5300,21.80,41.1,58.3,57.5,56.2
+Cam Skattebo,RB,NYG,6100,7.30,34.1,25.8,20.8,12.2
+Chase Brown,RB,CIN,6400,4.00,22.9,11.8,9.0,3.7
+Breece Hall,RB,NYJ,6000,2.30,21.3,9.7,7.7,2.8
+Bijan Robinson,RB,ATL,7700,29.30,12.2,24.8,26.4,26.4
+Ollie Gordon II,RB,MIA,5800,18.30,9.5,13.2,13.4,10.9
+Jacory Croskey-Merritt,RB,WAS,5100,15.70,8.8,13.3,12.8,10.0
+Christian McCaffrey,RB,SF,8600,19.10,8.3,10.8,9.4,5.3
+Jonathan Taylor,RB,IND,6900,35.90,5.9,17.0,21.3,29.1
+Tony Pollard,RB,TEN,6500,14.20,5.3,5.4,4.9,3.0
+Derrick Henry,RB,BAL,6700,9.60,5.0,4.2,3.7,2.3
+Rhamondre Stevenson,RB,NE,5900,45.00,4.8,23.1,33.6,73.2
+Omarion Hampton,RB,LAC,5600,22.90,4.1,8.3,8.8,9.2
+T.J. Hockenson,TE,MIN,4300,18.30,20.5,33.4,34.7,36.6
+Trey McBride,TE,ARI,6600,18.70,15.4,20.5,20.2,19.5
+Chig Okonkwo,TE,WAS,3900,6.80,13.0,10.9,10.1,8.6
+Mike Gesicki,TE,CIN,3600,2.10,13.0,7.8,7.0,5.4
+Isaiah Likely,TE,NYG,5900,4.00,10.7,6.8,5.7,3.5
+Brenton Strange,TE,JAX,4100,10.80,8.7,10.6,10.9,11.4
+Dalton Schultz,TE,HOU,3500,11.60,2.8,6.0,7.2,9.3
+Tyler Warren,TE,IND,4700,12.30,2.4,3.8,4.2,4.5
+George Kittle,TE,SF,6500,13.50,2.1,3.2,3.0,2.6
+Greg Dulcich,TE,MIA,2900,17.80,1.3,2.7,3.1,3.0
+Kyle Pitts,TE,ATL,3800,4.90,1.2,1.1,1.2,1.3
+Nico Collins,WR,HOU,7100,19.20,20.8,,,
+Josh Cameron,WR,JAX,3400,10.80,18.3,,,
+Zay Flowers,WR,BAL,7200,25.00,17.0,,,
+NY Jets Defense,DST,NYJ,3100,13.00,5.3,,,

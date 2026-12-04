@@ -1,0 +1,32 @@
+# Winning lineup, DraftKings NFL Millionaire Maker, 29 November 2026 (week 13).
+# ThatStunna, first place, $1,000,000, ZERO DUPLICATES.
+# Transcribed from the FantasyLabs lineup panel.
+#
+# $50,000 of $50,000 spent (to the dollar), 217.64 points,
+# 109.5% summed ownership, 1 team stack, 2 game stacks.
+#
+# Game exposure 3-2-1-1-1-1:
+#   BAL/HOU x3   Stroud + Collins (team stack) + Flowers as the bring-back
+#   NE/LAC  x2   Stevenson + Hampton, one from each side
+#   NYG/IND x1   Taylor
+#   TEN/JAX x1   Cameron
+#   ATL/MIN x1   Hockenson
+#   NYJ/MIA x1   Jets DST
+#
+# Final scores in the lineup's games: BAL 23 @ HOU 26, NYG 34 @ IND 30,
+# NE 35 @ LAC 10, TEN 20 @ JAX 37, ATL 14 @ MIN 28, NYJ 23 @ MIA 12.
+#
+# `own` is contest-wide ownership from the Field Exposure panel. This is ONE
+# LINEUP: the column sums to 109.5%, not the 900% a full field must sum to, so
+# do not feed it to ingest_actual_ownership.py, whose completeness check would
+# correctly reject it.
+slot,player,pos,team,salary,own,points
+QB,C.J. Stroud,QB,HOU,6500,12.8,27.54
+RB,Jonathan Taylor,RB,IND,6900,5.9,35.90
+RB,Omarion Hampton,RB,LAC,5600,4.1,22.90
+WR,Zay Flowers,WR,BAL,7200,17.0,25.00
+WR,Nico Collins,WR,HOU,7100,20.8,19.20
+WR,Josh Cameron,WR,JAX,3400,18.3,10.80
+TE,T.J. Hockenson,TE,MIN,4300,20.5,18.30
+FLEX,Rhamondre Stevenson,RB,NE,5900,4.8,45.00
+DST,NY Jets Defense,DST,NYJ,3100,5.3,13.00
