@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-05T02:55:21Z",
+ "updatedUtc": "2026-12-05T12:00:16Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 7,
-  "golfersMentioned": 8,
-  "news": 7,
+  "items": 5,
+  "golfersMentioned": 5,
+  "news": 5,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -162,24 +162,6 @@
    "total": 1
   },
   {
-   "name": "Taylor Moore",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Blades Brown",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Mark Hubbard",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
    "name": "Luke List",
    "news": 1,
    "chatter": 0,
@@ -230,29 +212,6 @@
    "kind": "news",
    "golfers": [
     "Sam Stevens"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 13? Tony Pollard, Ladd McConkey, Rico Dowdle, DJ Moore, Josh Cameron, Cooper Kupp, Malachi Fields, Chris Rodriguez Jr., Makai Lemon",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-tony-pollard-ladd-mcconkey-rico-dowdle-dj-moore-josh-cameron-cooper-kupp-malachi-fields-chris-rodriguez-jr-makai-lemon-2/2012245",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Fri, 04 Dec 2026 19:01:50 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Taylor Moore"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 13? D'Andre Swift, Caleb Douglas, Chase Brown, Carnell Tate, Jaylen Waddle, Jakobi Meyers, Jameson Williams, Chuba Hubbard, Jaylen Warren",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-dandre-swift-caleb-douglas-chase-brown-carnell-tate-jaylen-waddle-jakobi-meyers-jameson-williams-chuba-hubbard-jaylen-warren/2012130",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Fri, 04 Dec 2026 18:59:46 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Blades Brown",
-    "Mark Hubbard"
    ]
   },
   {
