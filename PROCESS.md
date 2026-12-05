@@ -319,6 +319,40 @@ Be honest about these; several have already cost real money.
   The flat fact underneath: of the 12 players owned 19% or more on 29 Nov,
   **5 beat their ownership in the top 1% and 7 did not**. A coin flip is what
   an efficient field looks like. Stop trying to call it.
+- **A backup quarterback does NOT help his running backs. Tested and
+  refuted, in the direction that matters most.** The idea came from 29
+  November, where Stevenson (Tommy DeVito, $4,600) and Hampton (DJ
+  Uiagalelei, $4,300) were in the same game behind backups and both went
+  off. Measured over 1,448 team-weeks in 2024, 2025 and 2026, of which 271
+  were started by someone other than the team's season-long primary:
+  - team run rate, carries over carries plus dropbacks: **39.60% behind a
+    backup against 39.87% behind the primary**, t = -0.39. No effect.
+  - running back points against that back's own season average: **-0.33
+    against +0.07**, t = -1.15.
+  - the only number a tournament cares about, a startable back reaching 20
+    points: **12.4% behind a backup against 18.1%**, t = **-2.89**. Worse,
+    and significantly so.
+
+  The intuition fails because it only counts one side. A weak passer does
+  push a team toward the run, but he also makes the team trail, and trailing
+  forces throwing. Those cancel on run rate, and what remains is a worse
+  offence with fewer scoring chances, which costs the tail most of all.
+  Stevenson's 45.00 happened DESPITE DeVito. `tools/study_backup_qb.py`
+  re-runs it as weeks arrive.
+- **Nothing in this project has ever seen a point spread or a game total.**
+  The props come from Underdog Fantasy's over_under_lines endpoint, which
+  sells player props and nothing else, and the DraftKings feed carries no
+  lines either. Summing a team's de-vigged fantasy-points lines is the only
+  available proxy and it breaks exactly where it is needed: on 29 November
+  LAC/NE had three priced players against CIN/NO's eleven, so its "team
+  total" of 10.6 measures how little the book had posted by 02:12, not how
+  good the team was.
+
+  This is worth more than the question that raised it. Part 1 says the game
+  decides the tournament and that nothing yet tells you which game. A total
+  and a spread are the first things anybody would try, and they have never
+  been in the data. **Getting them is the highest-value missing input in the
+  project**, ahead of any further tuning of the ownership model.
 - **Possibly thin tails, nowhere near proven.** On 29 Nov, 4 of 37 scored
   players (10.8%) beat 2.2x their projection, where the sim's top-decile mean
   implies roughly 4 to 5%. That is 1.2 standard errors on a single slate of
