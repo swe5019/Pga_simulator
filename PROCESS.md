@@ -490,6 +490,35 @@ A cross-contest pattern is a prior over all game scripts. The script-bucket
 output is conditional on the one in front of you. When they disagree, the
 conditional one is the one that knows something.
 
+### Step 3c. Show EVERY game the tool built. Narrowing is overriding.
+
+Step 3b forbids contradicting the tool. It did not forbid quietly showing
+less of it, and that turns out to be the same mistake with better manners.
+
+6 December. `build_structured_lineup.py` was run across all eleven games and
+its output was in hand. Three games were then picked out by eye and built by
+hand, on the rule "which game holds the single highest win multiple". That is
+choosing a game by one player, which Step 3 says is noise. GB/NO was dropped,
+and the user asked about it unprompted.
+
+The cost was measurable and ran the wrong way the whole time:
+
+  the tool's eleven builds        rarity 9.57 to 10.22
+  the three hand-built ones       rarity 8.68, 8.84, 9.17
+
+Every hand-built lineup was worse than every tool-built one, on the metric
+established the day before. The dropped game, GB/NO, had the **lowest summed
+ownership of any clean build on the board** at 103.1% against 112 to 126%
+elsewhere, and carried no thin-history player. The game that was led with,
+ARI/PHI, carried three.
+
+The ceilings across all eleven games spanned 10.9 points, about 4%. The tool
+cannot separate games and says so. Selecting three of them invents a ranking
+the data does not support and hides the one real signal, which was ownership.
+
+So: enumerate every game, print every game, and let the person choose. A
+shortlist is a claim that the games differ. On this evidence they do not.
+
 ### Step 4. Spend your differentiation on ONE decision
 
 Showdown makes this explicit: all five winners were chalk in five slots and
