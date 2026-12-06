@@ -1,19 +1,19 @@
 {
- "updatedUtc": "2026-12-06T02:21:10Z",
+ "updatedUtc": "2026-12-06T11:57:58Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 8,
-  "golfersMentioned": 9,
-  "news": 8,
+  "items": 9,
+  "golfersMentioned": 10,
+  "news": 9,
   "chatter": 0
  },
  "sources": [
   {
    "source": "RotoWire Golf",
-   "ok": false,
-   "items": 0,
-   "error": "no items"
+   "ok": true,
+   "items": 3,
+   "error": null
   },
   {
    "source": "RotoBaller Golf",
@@ -138,10 +138,22 @@
  ],
  "mentions": [
   {
-   "name": "Michael Johnson",
-   "news": 3,
+   "name": "Jordan L. Smith",
+   "news": 2,
    "chatter": 0,
-   "total": 3
+   "total": 2
+  },
+  {
+   "name": "Michael Johnson",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Taylor Moore",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
   },
   {
    "name": "Chris Kirk",
@@ -180,12 +192,6 @@
    "total": 1
   },
   {
-   "name": "Jordan L. Smith",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
    "name": "Luke List",
    "news": 1,
    "chatter": 0,
@@ -193,6 +199,28 @@
   }
  ],
  "items": [
+  {
+   "title": "Key Starters and Tough Calls - Lineup Spotlights for Fantasy Football Week 13 Include Zach Charbonnet, DJ Moore, Luther Burden III",
+   "link": "https://www.rotoballer.com/key-fantasy-football-starts-and-sits-for-week-13-2026/2013733",
+   "summary": "This Key Starters and Tough Calls feature for Week 13 of the 2026 season helps you make challenging running back [&#8230;]",
+   "published": "Sun, 06 Dec 2026 02:27:07 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Taylor Moore"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 13? Jaylen Waddle, Caleb Douglas, Rhamondre Stevenson, Jalen Coker, DeVonta Smith, Khalil Shakir, Aaron Jones Sr., Courtland Sutton, Makai Lemon",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-jaylen-waddle-caleb-douglas-rhamondre-stevenson-jalen-coker-devonta-smith-khalil-shakir-aaron-jones-sr-courtland-sutton-makai-lemon/2013840",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 13 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sun, 06 Dec 2026 02:23:30 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith"
+   ]
+  },
   {
    "title": "Who Should I Start for Week 13? Bo Nix, Baker Mayfield, Bryce Young, Kirk Cousins, Jordan Love, Jared Goff, Caleb Williams, Cam Ward, Joe Milton III, Joe Burrow",
    "link": "https://www.rotoballer.com/who-should-i-start-for-week-13-bo-nix-baker-mayfield-bryce-young-kirk-cousins-jordan-love-jared-goff-caleb-williams-cam-ward-joe-milton-iii-joe-burrow/2013822",
@@ -214,17 +242,6 @@
    "kind": "news",
    "golfers": [
     "Will Gordon"
-   ]
-  },
-  {
-   "title": "5 Fantasy Football Bold Predictions - John Johnson's Week 13 Picks (2026)",
-   "link": "https://www.rotoballer.com/week-13-fantasy-football-bold-predictions-john-johnsons-5-picks-2026/2012874",
-   "summary": "Fantasy football isn't always fun. Neither is making predictions only to see them miserably fail to come true. When you're [&#8230;]",
-   "published": "Sun, 06 Dec 2026 00:41:49 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Michael Johnson"
    ]
   },
   {
