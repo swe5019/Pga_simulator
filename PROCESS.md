@@ -339,6 +339,26 @@ Be honest about these; several have already cost real money.
   offence with fewer scoring chances, which costs the tail most of all.
   Stevenson's 45.00 happened DESPITE DeVito. `tools/study_backup_qb.py`
   re-runs it as weeks arrive.
+- **Weather is not modelled anywhere, and it reaches the numbers only if the
+  book has already priced it.** There is no weather variable in the project;
+  `nfl-projections.html` says so under "What this does not know". That is
+  less damaging than it sounds, because the props set the LOCATION of every
+  projection and the market prices weather itself: our projections correlate
+  **+0.918** with the book's own fantasy-points lines. So the route exists,
+  but it has two conditions, and both have to be checked on the day.
+  1. *The props must be current.* On 6 December they were 35 hours old at
+     midday on a slate with rain about. See the note on the population gate.
+  2. *The book must actually have moved.* On 6 December it had not. Total
+     priced passing yards per game, Friday night against 14:41Z Sunday: the
+     largest cut on the board was CIN/CLE at **-12 yards**, about 3%, and
+     ten of thirteen games moved by two yards or less. Whatever the forecast
+     said, no weather adjustment was in the prices yet.
+
+  Untested, and flagged rather than claimed: the FIELD reacts to weather
+  behaviourally, fading a wet game whether or not the lines move. If that
+  reaction is larger than the book's, the ownership model will over-predict
+  ownership on those passing players, since it only sees what the market
+  sees. There is no weather data here to test it with.
 - **Nothing in this project has ever seen a point spread or a game total.**
   The props come from Underdog Fantasy's over_under_lines endpoint, which
   sells player props and nothing else, and the DraftKings feed carries no
