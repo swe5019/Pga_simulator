@@ -72,13 +72,13 @@ def add_stale(d):
     d['players'].append(g); d['count']=len(d['players'])
 ok.append(mutate(add_stale,'Jayden Reed shape: on injured reserve, still projected','not played in two or more weeks'))
 
-# 4. A whole position vanishing from a team.
+# 4. A whole position vanishing from SEVERAL teams, which is a broken feed.
 def strip_qbs(d):
-    teams={p['team'] for p in d['players']}
-    t=sorted(teams)[0]
-    d['players']=[p for p in d['players'] if not (p['team']==t and p['pos']=='QB')]
+    teams=sorted({p['team'] for p in d['players']})[:2]
+    d['players']=[p for p in d['players']
+                  if not (p['team'] in teams and p['pos']=='QB')]
     d['count']=len(d['players'])
-ok.append(mutate(strip_qbs,'a team left with no quarterback','missing a position'))
+ok.append(mutate(strip_qbs,'TWO teams left with no quarterback','missing a position'))
 
 # 5. Mass churn against the baseline.
 restore(); run()   # set a clean baseline
@@ -121,9 +121,38 @@ for f in blocked[:1]:
     print(f'           {f[:150]}')
 ok.append(passed)
 
+# 7. The other half of the thin-team rule: ONE team short must still publish.
+#
+# 6 December 2026. Michael Penix Jr. was expected to start for Atlanta and was
+# not confirmed, so the book priced no Atlanta quarterback. That single gap
+# failed the build three refreshes running, and because the commit comes after
+# this check, fresh lines for all eleven games were fetched and discarded each
+# time while the site served 35 hour old prices into a Sunday morning.
+restore(); run()
+
+
+def strip_one_team_qb(d):
+    t = sorted({p['team'] for p in d['players']})[0]
+    d['players'] = [p for p in d['players']
+                    if not (p['team'] == t and p['pos'] == 'QB')]
+    d['count'] = len(d['players'])
+
+
+d = json.load(open(PR)); strip_one_team_qb(d)
+json.dump(d, open(PR, 'w'), separators=(',', ':'))
+code, fails = run()
+blocked = [f for f in fails if 'missing a position' in f.lower()]
+passed = not blocked
+print(f'{"ALLOWED" if passed else "BLOCKED"} ONE team short at one position, '
+      f'the unconfirmed starter the book has not priced')
+for f in blocked[:1]:
+    print(f'           {f[:150]}')
+ok.append(passed)
+
 restore(); run()
 print()
 caught = sum(ok[:5])
 print(f'{caught} of 5 historical bug shapes caught; '
-      f'market turnover {"allowed" if ok[5] else "WRONGLY BLOCKED"}')
+      f'market turnover {"allowed" if ok[5] else "WRONGLY BLOCKED"}; '
+      f'one thin team {"allowed" if ok[6] else "WRONGLY BLOCKED"}')
 sys.exit(0 if all(ok) else 1)

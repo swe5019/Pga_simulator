@@ -60,6 +60,10 @@ from enrich_props import nrm  # noqa: E402
 
 # A team fielding fewer than this at a position is missing somebody real.
 MIN_PER_TEAM = {"QB": 1, "RB": 1, "WR": 2, "TE": 1}
+# How many team-position gaps are tolerated before the build is refused. One is
+# an unconfirmed starter the book has not priced; two or more is a feed that
+# has gone wrong. See the note at the thin-team check for what this cost.
+MAX_THIN_TEAMS_TOLERATED = 1
 # More than this at a position on one team means ghosts are piling up.
 MAX_PER_TEAM = {"QB": 4, "RB": 7, "WR": 11, "TE": 7}
 # A player carrying at least this many betting lines is one the market is
@@ -210,9 +214,36 @@ def main():
         for pos, ceil in MAX_PER_TEAM.items():
             if counts.get(pos, 0) > ceil:
                 fat_teams.append(f"{team} has {counts.get(pos, 0)} {pos}")
-    if thin_teams:
+    # ONE team short at ONE position is a real-world Sunday, not a broken
+    # feed, and failing the build over it costs more than it saves.
+    #
+    # 6 December 2026: Michael Penix Jr. was expected to start for Atlanta but
+    # was not confirmed, so the book had posted nothing on him and no other
+    # Atlanta quarterback carried a line. ATL therefore had 0 QB, this check
+    # failed, and because the commit runs after it, THREE consecutive refreshes
+    # fetched fresh lines for all eleven games and threw every one of them
+    # away. The site served 35 hour old prices into a Sunday morning with
+    # weather about, and nothing on the page said so.
+    #
+    # Nothing wrong would have been published. The board already handles an
+    # unpriced player properly: he gets no projection and a plain English
+    # `why` saying the book posts nothing on him. The other ten games were
+    # fine. "Stale is recoverable" stops being true a few hours before lock.
+    #
+    # Two or more is still a FAIL, because that is what a feed that has rolled
+    # to the wrong week or lost a position looks like, and that is the thing
+    # this check exists to stop.
+    if len(thin_teams) > MAX_THIN_TEAMS_TOLERATED:
         fails.append(f"{len(thin_teams)} teams are missing a position "
                      f"entirely: " + "; ".join(thin_teams[:6]))
+    elif thin_teams:
+        warns.append(f"{len(thin_teams)} team is missing a position entirely: "
+                     + "; ".join(thin_teams)
+                     + ". Published anyway, because one team short at one "
+                       "position is usually a start the book has not priced "
+                       "yet rather than a broken feed, and the board marks "
+                       "such players as having no projection. Two or more "
+                       "fails the build.")
     if fat_teams:
         warns.append(f"{len(fat_teams)} teams carry more at a position than "
                      f"a real roster does: " + "; ".join(fat_teams[:6]))
