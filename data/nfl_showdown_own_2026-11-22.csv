@@ -1,3 +1,9 @@
+# TRUNCATION: this capture is the TOP of the FantasyLabs captain list,
+# not all of it. Its captain column sums to 65.1% of the 100% a captain
+# market must total, so 35% of the market is missing. Normalising a
+# model over only these players inflates every prediction. Score against
+# this file by scaling the model to 65.1%, never to 100%.
+#
 # Field exposure, DraftKings NFL Showdown, MIN at SF, Sunday 22 November 2026.
 # Transcribed from the FantasyLabs Field Exposure panel. Final SF 35, MIN 10.
 #

@@ -313,6 +313,27 @@ captains, better than published. Split by salary it is a different story:
 | next five | 5 | 1.88 |
 | the other twelve | 12 | 0.95 |
 
+**EVERY CAPTAIN NUMBER PUBLISHED BEFORE 7 DECEMBER WAS FLATTERED BY A
+MEASUREMENT BUG.** Seven of the nine showdown captures are the TOP of the
+FantasyLabs captain list rather than all of it: their captain columns sum to
+62% to 87% of the 100% a captain market must total. Scoring a model that
+normalises to 100% against a capture holding only 84% of the market inflates
+every prediction, and the inflation points the same way as the model's known
+defect, so it hid it. Only 3 and 6 December are complete, at 99.2% and 99.7%,
+and they are the two worst misses on record. That is not a coincidence.
+
+Scored honestly, by scaling the model to the share of the market each capture
+actually holds, the shipped form gets **2.82**, and a refit gets 2.93, so the
+shipped parameters are not overfitted. On the two COMPLETE captures the new
+model beats the old one cleanly: **2.85 to 2.06** on 3 December and **2.19 to
+1.97** on 6 December. The market term is a real improvement.
+
+**But that headline is the wrong number to care about.** A mean over twenty
+captains is dominated by the fifteen sitting at 0 to 5%, which are trivial.
+The chalk captain is still missed by about ten points on BOTH complete
+slates: Corum 12.7% against 22.3%, Warren 11.7% against 22.6%. Captures are
+annotated with their own truncation so this cannot be re-derived by accident.
+
 **Replicated on 6 December**, HOU at PIT: 4.93 on the five most expensive,
 1.87 on the next five, 1.10 on the rest. Two slates, same shape, error at the
 top four to eight times the error anywhere else.
@@ -336,6 +357,32 @@ errs by -6.4 to +4.2, rank 3 by -5.3 and -11.0, rank 5 by -12.6.
   and 22 November degrades from 7.81 to 9.03. The positions it fits well are
   the ones with few captains; the error lives at the top of the salary list,
   which is mostly backs and receivers.
+
+**TWO MORE WERE TESTED ON 7 DECEMBER, with the truncation bug corrected, and
+neither shipped either.**
+- *Read the level off the empirical curve.* Actual captain ownership by rank
+  is remarkably stable across the two complete captures: 22.3/22.6 for the
+  top captain, 14.3/16.5 for the second, 11.2/14.4 for the third. So order
+  with the model and assign levels from that curve. It is WORSE: 2.52
+  against 2.07, and 2.20 against 1.97. Calibrating levels cannot help while
+  the ordering is wrong, and the ordering is wrong exactly at the top.
+- *Position multipliers, re-tested properly.* 2.761 against 2.821 pooled,
+  and a wash on the complete captures. The folds still disagree, picking QB
+  0.7 or 1.0 and RB 1.0 or 1.4.
+
+**The ordering error has a shape, and it is the same both times.** On the two
+complete slates the model's top captain was a QUARTERBACK and the field's was
+a RUNNING BACK:
+
+| | Model says | Field actually |
+|---|---|---|
+| 3 Dec | Mahomes 15.4%, Stafford 13.6% | **Corum 22.3%**, Mahomes 14.3% |
+| 6 Dec | Stroud 16.5%, Collins 14.4% | **Warren 22.6%**, Stroud 16.5% |
+
+The real chalk captain was ranked THIRD by the model both times. Quarterbacks
+carry the top salaries on a showdown slate, so a price-led model puts them
+first, and the field does not captain them: it flexes them. Flex quarterback
+ownership averages 45.4% against 12.5% at captain.
 
 **So this is an ORDERING problem, not a scale one, and that is why neither
 worked.** Every monotone function of salary produces the same ranking. No
