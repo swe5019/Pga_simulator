@@ -241,6 +241,46 @@ def volume_counts():
             for p in doc.get("players", [])}
 
 
+def fantasy_lines():
+    """Each player's de-vigged FANTASY POINTS line, keyed by normalised name.
+
+    This is what the captain ownership model uses to tell apart two players
+    the salary cap prices alike. The book posts a fantasy points line only on
+    a player it expects to be used, so a missing line is itself the signal:
+    on 3 December Emmett Johnson was the second most expensive player on the
+    slate, carried no line, and was captained by 1.7% of the field against
+    the 13.5% a salary-only model predicted.
+
+    Where several lines exist for one player, the one priced nearest a coin
+    flip is kept, because that is the book's best read on the middle of his
+    distribution rather than a deliberately lopsided alternative.
+
+    An empty mapping leaves the model on its salary-only form.
+    """
+    path = os.path.join(DATA, "nfl_props.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    rows = doc.get("props") if isinstance(doc, dict) else doc
+    sides = {}
+    for r in rows or []:
+        if r.get("stat") != "Fantasy Points" or not r.get("decimal"):
+            continue
+        key = (r.get("player"), r.get("line"))
+        sides.setdefault(key, {})[r.get("side", "")] = r["decimal"]
+    best = {}
+    for (name, line), s in sides.items():
+        if "over" not in s or "under" not in s or line is None:
+            continue
+        io, iu = 1.0 / s["over"], 1.0 / s["under"]
+        tilt = abs(io / (io + iu) - 0.5)
+        k = nrm(name)
+        if k not in best or tilt < best[k][1]:
+            best[k] = (float(line), tilt)
+    return {k: v[0] for k, v in best.items()}
+
+
 def kicker_markets():
     """Every kicker's de-viggable lines, keyed by normalised name.
 
@@ -579,8 +619,10 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None,
     # flex are SEPARATE markets, summing to 100% and 500%: on the five
     # captured contests the ratio between a player's two shares ran from 1.4
     # to 32, so neither can be derived from the other.
+    fplines = fantasy_lines()
     own_in = [{"player": p["name"], "sal": p["sal"], "pos": p["pos"],
-               "anchors": p.get("anchors")} for p in pool]
+               "anchors": p.get("anchors"),
+               "fp": fplines.get(nrm(p["name"]))} for p in pool]
     cpt_own = captain_ownership(own_in)
     flex_own = flex_ownership(own_in)
     skipped = [p for p in pool if not is_rostered(

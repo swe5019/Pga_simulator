@@ -200,6 +200,51 @@ no winner has been unique. 4-2 is now five of eight.
 5. **In a blowout the winning side's defence is close to mandatory.** Houston
    Defense was 28.1% owned and appeared in **100% of the top 1%**.
 
+### The FLEX market is efficient. The CAPTAIN market is not. This is the edge.
+
+Pooled over every capture, correlating a player's ownership against his share
+of the top 1%, per slot, per slate:
+
+| Slot | Mean | Slates | Per slate |
+|---|---|---|---|
+| FLEX | **+0.52** | 9 | +0.32, +0.32, +0.49, +0.56, +0.56, +0.58, +0.59, +0.60, +0.68 |
+| CPT | **+0.30** | 8 | **-0.50**, -0.05, +0.25, +0.33, +0.49, +0.58, +0.58, +0.71 |
+
+**Every single flex slate is positive and they cluster tightly.** In the flex
+slots the field knows what it is doing: popular players really do turn up in
+winning lineups at about the rate their ownership implies, and fading them
+costs you. The captain column is half as strong on average and swings from
+-0.50 to +0.71, so on any given slate the field's captain opinion may carry
+no information at all.
+
+That is the measurement behind a rule this file already had on other grounds:
+**be chalk in the five flex slots and spend the whole differentiation budget
+on the captain.** The flex market is close to efficiently priced and the
+captain market is the one that misprices.
+
+It also explains the model asymmetry. Flex ownership carries 7.5 points of
+error and captain ownership 3.3, yet the captain figure is the dangerous one,
+because it is the only slot where being wrong about the field changes a
+decision.
+
+### Which positions the field under-rosters, pooled over all captures
+
+Mean top-1% share minus mean ownership, same rows as above:
+
+| | FLEX | | CPT |
+|---|---|---|---|
+| DST | **+10.3** (n=17) | RB | +3.3 (n=20) |
+| QB | +6.3 (n=19) | TE | +2.9 (n=15) |
+| K | +4.6 (n=19) | DST | +2.5 (n=7) |
+| RB | +3.6 (n=35) | QB | +2.2 (n=15) |
+| WR | +1.0 (n=64) | WR | +1.8 (n=34) |
+| TE | **-2.7** (n=39) | K | -0.2 (n=6) |
+
+In the FLEX the gaps are real and worth acting on: a defence turns up in
+winners about half again as often as the field rosters it, and a tight end
+rather less. At CAPTAIN every position sits within about three points of
+neutral, so there is no positional edge in that slot — only a player one.
+
 ### Main-slate winners are NOT reliably chalky, unlike showdown winners
 
 Do not carry finding 3 across formats. The three main-slate winners on file:

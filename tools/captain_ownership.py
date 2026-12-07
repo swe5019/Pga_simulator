@@ -131,6 +131,38 @@ the top scorer once in five.
 # them, so this is left alone. Revisit only on a much larger sample.
 EXPONENT = 3.3
 
+# THE MARKET TERM, added 7 December on eight slates and 94 captains.
+#
+# Salary alone cannot order the TOP of the captain market, which is exactly
+# where the lineup decision is made. Error by salary tier under salary alone:
+# 6.46 on the five most expensive, 2.04 on the next five, 1.00 on the rest.
+# Three attempted fixes were tested leave-one-slate-out and all three were
+# noise: a lower exponent (3.653 to 3.587), position multipliers (3.653 to
+# 3.643) and the de-vigged Anytime TD price (3.653 to 3.628).
+#
+# The book's own FANTASY POINTS line is the one that works. It says what the
+# market expects a player to score, which is the question a captain slot
+# asks, and critically the book DECLINES TO POST ONE on a player it does not
+# expect to be used. On 3 December Emmett Johnson was the second most
+# expensive player on the slate and carried no fantasy points line; the field
+# captained him 1.7% while salary alone predicted 13.5%.
+#
+#    weight  proportional to  salary ** EXPONENT_FP  *  (FP_FLOOR + line/FP_SCALE) ** FP_EXPONENT
+#
+# Leave one slate out: 3.653 to 3.320, a 9% reduction, with seven of the
+# eight folds improving and six of eight choosing exactly these parameters.
+# Every salary tier improves: top five 6.46 to 5.82, next five 2.04 to 1.84,
+# the rest 1.00 to 0.95. Half the gain is simply knowing whether a line
+# EXISTS (a presence-only version scores 3.395); the rest is its value.
+#
+# It does not fix the top tier, it dents it. Blake Corum still reads 12.7%
+# against an actual 22.3%, and Jaylen Warren 11.7% against 22.6%: when the
+# field likes a player MORE than the book does, nothing here sees it.
+EXPONENT_FP = 1.8      # salary exponent when fantasy lines are available
+FP_EXPONENT = 0.4      # weight on the market's own expectation
+FP_SCALE = 25.0        # points that map a fantasy line onto roughly 0..1
+FP_FLOOR = 0.05        # what a player the book will not price is worth
+
 from flex_ownership import is_rostered  # noqa: E402  (shared guard)
 
 # Captain ownership below this is not meaningfully distinguishable from zero
@@ -156,12 +188,23 @@ def captain_ownership(players, exponent=EXPONENT):
     pool = [p for p in players if (p.get("sal") or 0) > 0]
     if not pool:
         return {}
+    # Use the market form only when the market is actually there. If no
+    # caller supplied a fantasy line, fall back to salary alone at the
+    # original exponent, so a caller without prop data behaves exactly as
+    # before rather than silently getting a flatter curve.
+    has_fp = any(p.get("fp") is not None for p in pool)
+    exp = EXPONENT_FP if (has_fp and exponent == EXPONENT) else exponent
     weights, unrostered = {}, {}
     for p in pool:
         if not is_rostered(p):
             unrostered[p["player"]] = MIN_REPORTABLE
             continue
-        weights[p["player"]] = float(p["sal"]) ** exponent
+        w = float(p["sal"]) ** exp
+        if has_fp:
+            fp = p.get("fp")
+            w *= (FP_FLOOR + (0.0 if fp is None else float(fp) / FP_SCALE)) \
+                ** FP_EXPONENT
+        weights[p["player"]] = w
     total = sum(weights.values())
     if total <= 0:
         return dict(unrostered)
@@ -172,8 +215,11 @@ def captain_ownership(players, exponent=EXPONENT):
 
 
 def describe():
-    return (f"captain ownership modelled as salary^{EXPONENT} normalised to "
-            f"100%, fitted on 45 captains over 5 contests: about 3.4 points of "
-            f"mean error out of sample against 5.7 for spreading evenly. The "
-            f"exponent varies 1.5 to 10 by slate, so read the ordering rather "
-            f"than the level")
+    return (f"captain ownership modelled as salary^{EXPONENT_FP} times the "
+            f"book's own fantasy points line^{FP_EXPONENT}, normalised to "
+            f"100%. Fitted on 94 captains over 8 contests: 3.32 points of "
+            f"mean error leaving each slate out, against 3.65 for salary "
+            f"alone and 5.7 for spreading evenly. Without fantasy lines it "
+            f"falls back to salary^{EXPONENT} alone. Error is still 5.8 on "
+            f"the five most expensive captains against 0.95 on the rest, so "
+            f"read the top of the board as a guess and the rest as a number")
