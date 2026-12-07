@@ -156,7 +156,28 @@ being different, you are paid for being correct in a place few others were.
    So: take the target off the simulation's own distribution of winning
    scores, then pick the captain for that target. Below about 170 you want the
    quarterback's floor; above it you want a receiver's tail.
-2. **Leverage goes to whoever captained the top scorer. 6 for 6.**
+2. **Leverage goes to whoever captained the top scorer. 6 for 7, broken on
+   3 December, and the exception is the useful part.**
+
+   KC at LA. The top-scoring captain was Kenneth Walker: 28.50 captained,
+   against 24.90 for Josh Downs. **Downs won anyway**, taking 43.9% of the
+   top 1% against Walker's 18.3%. The reason is salary, not score. A Walker
+   captaincy costs $17,100 and leaves $32,900 for five; a Downs captaincy
+   costs $8,700 and leaves $41,300. The winner spent that difference on
+   Walker (19.00) AND Mahomes (18.20) in the flex, so he ended up holding the
+   top two scorers on the slate anyway, plus the cheap captain.
+
+   So the rule is really about the CAPTAIN SLOT'S PRICE, and the top scorer
+   satisfies it only while he is affordable. When the best scores sit on the
+   two most expensive players, the captain to buy is the cheapest player who
+   can plausibly reach their neighbourhood.
+
+   Across all seven captures with captain rows, the winning captain's
+   ownership ran 4.9%, 5.3%, 9.7%, 13.0%, 14.3%, 20.1% and 33.3%. **Six of
+   seven were under 21%.** The one time the field's most-owned captain won
+   was 16 November, Derrick Henry at 33.3%, returning 0.8x. On 3 December
+   this project captained the most-owned player on the slate, which is the
+   position that has worked once in seven.
 3. **Winners are chalk-heavy and duplicated.** 149.6% to **189.4%** of summed
    ownership, 1 to 32 duplicates. Not one was a unique lineup.
 4. **The team split is not a rule.** 4-2 three times, 5-1 twice, 3-3 once.
@@ -220,6 +241,34 @@ averages 50.8% against 16 to 23% for every other position at comparable money.
 | Main-slate ownership | **3.25 pts** | 5.48 | 270 players, 3 contests, +0.75 correlation |
 | Showdown captain ownership | **3.4 pts** | 5.7 | 45 captains, 5 contests |
 | Showdown flex ownership | **7.5 pts** | 12.2 | 98 players, about a third of a typical value |
+
+**The captain figure is an average over a board, and the board is mostly
+players nobody captains.** Scored on 3 December it came in at 2.85 over 22
+captains, better than published. Split by salary it is a different story:
+
+| | n | mean absolute error |
+|---|---|---|
+| five most expensive captains | 5 | **8.35** |
+| next five | 5 | 1.88 |
+| the other twelve | 12 | 0.95 |
+
+**It is accurate everywhere except where the decision is made.** The model is
+`salary ** 3.3`, so it ranks captains by price alone, and at the top of the
+board price stops carrying the information:
+
+| Player | Salary rank | Model rank | ACTUAL rank |
+|---|---|---|---|
+| Kenneth Walker | 1 | 1 | 3 |
+| Emmett Johnson | 2 | 2 | **14** |
+| Patrick Mahomes | 3 | 3 | 2 |
+| Matthew Stafford | 4 | 4 | **9** |
+| Blake Corum | 5 | 5 | **1** |
+
+Emmett Johnson was the second most expensive player on the slate and 1.7%
+captained. Blake Corum was fifth and 22.3%. The field can tell a lead back
+from a priced-up one and this model cannot, because salary is all it reads.
+**Do not build a lineup on a captain ownership figure in the top five by
+price.** Below that tier it is worth trusting.
 
 Read all three in bands, never as figures. None will tell you 18% from 24%.
 

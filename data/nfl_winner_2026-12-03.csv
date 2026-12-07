@@ -1,0 +1,32 @@
+# Winning lineup, DraftKings NFL showdown, KC at LA Rams, 3 December 2026.
+# sauce834, first place, $120,000. NOT unique: 3 duplicates, four entries
+# held it (RMoorah, Szink13, KillaKam224, sauce834).
+#
+# $48,900 of $50,000, 96.70 points, 166.3% summed ownership,
+# 2 team stacks, 1 game stack, 4-2 toward Kansas City.
+# Final score KC 17, LA 10.
+#
+# `own` is contest-wide ownership for that slot: the captain line is captain
+# ownership, which sums to 100% across the slate, and the flex lines are flex
+# ownership, which sums to 500%. They are different markets and must not be
+# added together or compared to each other.
+slot,player,pos,team,salary,own,points
+CPT,Josh Downs,WR,KC,8700,5.3,24.90
+FLEX,Kenneth Walker,RB,KC,11400,38.2,19.00
+FLEX,Patrick Mahomes,QB,KC,10000,53.5,18.20
+FLEX,Blake Corum,RB,LA,9400,43.4,16.00
+FLEX,Justin Tucker,K,KC,5000,23.8,10.00
+FLEX,Max Klare,TE,LA,4400,2.1,8.60
+#
+# FOR COMPARISON, the lineup this project built and the user entered:
+#   CPT Blake Corum        14100  22.3  24.00
+#   FLEX Patrick Mahomes   10000  53.5  18.20
+#   FLEX Travis Kelce       7800  33.0   6.40
+#   FLEX Konata Mumpfield   6800  27.8   6.30
+#   FLEX Josh Downs         5800  26.6  16.60
+#   FLEX Brandon McManus    4800  32.3   4.00
+#   $49,300, 195.5% summed ownership, 75.50 points. Beaten by 21.20.
+#
+# Three of the six were the same player. The whole gap is that Downs was
+# flexed rather than captained, and that the captain slot went to a $14,100
+# back instead of an $8,700 receiver.

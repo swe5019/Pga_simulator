@@ -1,0 +1,105 @@
+# WHAT THIS CONTEST SETTLED
+#
+# This is the one I built and the user entered. It lost. The lineup was
+# CPT Blake Corum, then Mahomes / Kelce / Mumpfield / Downs / McManus:
+# $49,300, 195.5% summed ownership, 75.50 points against the winner's 96.70.
+#
+# I named the test before lock, in writing: "The thing I'd most like to find
+# out is whether Corum actually leads the board. The sim has him at 33% of
+# winning lineups against 9.8% of the field, which is the widest captain gap
+# I've seen on any slate so far. And if it misses, that's worth just as much."
+# It missed. Both halves of it missed, and they missed in opposite directions.
+#
+# 1. THE CAPTAIN OWNERSHIP MODEL WAS WRONG BY 12.5 POINTS, ON THE PLAYER THE
+#    WHOLE LINEUP RESTED ON. Corum was not a 9.8% captain, he was a 22.3%
+#    captain, the CHALK of the slate. The build was sold on leverage that did
+#    not exist. Every captain figure quoted before lock, against actual:
+#      Blake Corum        predicted  9.8%   actual 22.3%   -12.5
+#      Kenneth Walker     predicted 18.5%   actual 11.2%    +7.3
+#      Emmett Johnson     predicted 13.6%   actual  1.7%   +11.9
+#    Three captains, mean absolute error 10.6 points, and the ordering was
+#    inverted: the model's chalkiest captain finished third and its leverage
+#    play finished first in ownership.
+#
+# 2. THE WIN SHARE WAS WRONG THE OTHER WAY. The sim had Corum captained in
+#    33.0% of winning lineups. Captained Corum took 16.3% of the top 1%, less
+#    than half, and returned 0.73x his own captain ownership.
+#
+# 3. THE WINNING CAPTAIN WAS IN MY LINEUP, IN THE WRONG SLOT. Josh Downs was
+#    flexed at 16.60. Captained he scored 24.90, and at 5.3% captain
+#    ownership he took 43.9% of the top 1%, an 8.3x return and the best play
+#    on the board. Moving one player between two slots was 21.2 of the 21.2
+#    points I lost by.
+#
+# 4. "LEVERAGE FOLLOWS THE TOP SCORER CAPTAIN" IS NOW 7 FOR 8. The top flex
+#    scorer was Kenneth Walker at 19.00. Captaining him scored 28.50, MORE
+#    than captaining Downs, and he was cheaper in ownership than Corum at
+#    11.2%. He still only took 18.3% of the top 1% against Downs' 43.9%,
+#    because a $17,100 captain leaves $31,800 for five and a $8,700 captain
+#    leaves $40,200. On a slate this cheap at the top, captain SALARY decided
+#    it rather than captain SCORE.
+#
+# 5. The winner was NOT unique: 3 duplicates, four entries held it
+#    (RMoorah, Szink13, KillaKam224, sauce834), and it summed to 166.3%,
+#    inside the 146.5 to 189.4 band every previous showdown winner has sat in.
+#    Mine summed to 195.5%, above that band, which is the wrong side of it.
+#
+# Actual contest ownership, DraftKings NFL showdown, KC at LA Rams,
+# 3 December 2026. Final score KC 17, LA 10.
+# Transcribed from the FantasyLabs Field Exposure panel, sorted by All.
+# Completeness: captain column sums to 99.2% of 100, flex to 489.6% of 500,
+# so this is nearly the whole field and the missing tail is small.
+# Columns: all = share of entries, top20/top10/top1 = share within that tier.
+slot,player,pos,team,salary,points,all,top20,top10,top1
+FLEX,Patrick Mahomes,QB,KC,10000,18.20,53.5,64.6,68.1,83.3
+FLEX,Blake Corum,RB,LA,9400,16.00,43.4,54.9,58.8,83.3
+FLEX,Kenneth Walker,RB,KC,11400,19.00,38.2,50.6,55.3,82.4
+FLEX,Kyren Williams,RB,LA,8400,2.50,36.7,11.4,8.3,0.0
+FLEX,Travis Kelce,TE,KC,7800,6.40,33.0,25.5,19.8,0.0
+FLEX,Brandon McManus,K,LA,4800,4.00,32.3,27.7,25.8,20.7
+FLEX,Matthew Stafford,QB,LA,9800,10.24,29.7,16.8,14.2,0.4
+FLEX,Konata Mumpfield,WR,LA,6800,6.30,27.8,26.7,19.1,0.4
+FLEX,Josh Downs,WR,KC,5800,16.60,26.6,57.6,63.1,56.9
+FLEX,Justin Tucker,K,KC,5000,10.00,23.8,33.5,44.1,50.6
+FLEX,Rashee Rice,WR,KC,8000,9.20,21.7,17.7,16.2,3.6
+FLEX,LA Rams Defense,DST,LA,3800,5.00,19.4,11.8,11.5,13.1
+FLEX,Kansas City Defense,DST,KC,4000,7.00,17.1,23.7,26.0,36.6
+FLEX,Tyler Higbee,TE,LA,7000,5.30,14.8,9.4,7.6,0.0
+FLEX,Emmett Johnson,RB,KC,10400,6.00,11.8,2.8,1.3,0.0
+FLEX,Noah Gray,TE,KC,2800,4.10,11.3,13.7,11.4,16.3
+FLEX,Cyrus Allen,WR,KC,2200,3.50,9.9,10.8,9.1,15.4
+FLEX,Colby Parkinson,TE,LA,6400,6.90,9.5,8.3,8.6,8.4
+FLEX,Xavier Worthy,WR,KC,5400,8.50,8.8,9.8,11.3,14.1
+FLEX,CJ Daniels,WR,LA,2000,0.00,8.4,7.3,5.5,4.4
+FLEX,Tutu Atwell,WR,LA,3000,2.10,4.4,3.3,2.7,4.1
+FLEX,Max Klare,TE,LA,4400,8.60,2.1,2.9,3.4,7.3
+FLEX,Andrew Armstrong,WR,KC,1200,0.00,1.4,1.2,0.8,0.1
+FLEX,Jake Briningstool,TE,KC,800,0.00,1.2,1.1,1.1,0.3
+FLEX,Brennan Presley,WR,LA,200,0.00,0.8,1.6,2.9,0.0
+FLEX,Harrison Butker,K,KC,5000,0.00,0.7,0.2,0.1,0.0
+FLEX,Jack Stoll,TE,LA,600,0.00,0.6,0.6,0.7,0.0
+FLEX,Ronnie Rivers,RB,LA,2400,0.00,0.3,0.1,0.1,0.0
+FLEX,John FitzPatrick,TE,KC,200,0.00,0.2,0.3,0.4,0.0
+FLEX,Justin Watson,WR,KC,1000,0.00,0.2,0.1,0.1,0.0
+CPT,Blake Corum,RB,LA,14100,24.00,22.3,26.4,25.4,16.3
+CPT,Patrick Mahomes,QB,KC,15000,27.30,14.3,24.4,24.0,17.4
+CPT,Kenneth Walker,RB,KC,17100,28.50,11.2,17.6,19.4,18.3
+CPT,Kyren Williams,RB,LA,12600,3.75,10.1,0.0,0.0,0.0
+CPT,Travis Kelce,TE,KC,11700,9.60,6.3,1.5,0.0,0.0
+CPT,Konata Mumpfield,WR,LA,10200,9.45,5.9,2.0,1.0,0.0
+CPT,Josh Downs,WR,KC,8700,24.90,5.3,17.0,21.7,43.9
+CPT,Rashee Rice,WR,KC,12000,13.80,4.7,2.4,1.9,0.0
+CPT,Matthew Stafford,QB,LA,14700,15.36,3.3,0.6,0.3,0.0
+CPT,LA Rams Defense,DST,LA,5700,7.50,2.3,0.4,0.2,0.0
+CPT,Tyler Higbee,TE,LA,10500,7.95,2.3,0.5,0.3,0.0
+CPT,Brandon McManus,K,LA,7200,6.00,2.2,0.7,0.2,0.0
+CPT,Kansas City Defense,DST,KC,6000,10.50,2.1,2.4,2.5,1.6
+CPT,Emmett Johnson,RB,KC,15600,9.00,1.7,0.2,0.0,0.0
+CPT,Justin Tucker,K,KC,7500,15.00,1.4,1.6,1.0,1.9
+CPT,Colby Parkinson,TE,LA,9600,10.35,1.2,0.5,0.4,0.0
+CPT,Xavier Worthy,WR,KC,8100,12.75,0.9,0.8,0.7,1.0
+CPT,CJ Daniels,WR,LA,3000,0.00,0.5,0.2,0.4,0.0
+CPT,Noah Gray,TE,KC,4200,6.15,0.4,0.2,0.1,0.0
+CPT,Cyrus Allen,WR,KC,3300,5.25,0.3,0.1,0.1,0.0
+CPT,Tutu Atwell,WR,LA,4500,3.15,0.3,0.0,0.0,0.0
+CPT,Max Klare,TE,LA,6600,12.90,0.2,0.4,0.5,0.4
