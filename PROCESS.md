@@ -313,26 +313,31 @@ captains, better than published. Split by salary it is a different story:
 | next five | 5 | 1.88 |
 | the other twelve | 12 | 0.95 |
 
-**EVERY CAPTAIN NUMBER PUBLISHED BEFORE 7 DECEMBER WAS FLATTERED BY A
-MEASUREMENT BUG.** Seven of the nine showdown captures are the TOP of the
-FantasyLabs captain list rather than all of it: their captain columns sum to
-62% to 87% of the 100% a captain market must total. Scoring a model that
-normalises to 100% against a capture holding only 84% of the market inflates
-every prediction, and the inflation points the same way as the model's known
-defect, so it hid it. Only 3 and 6 December are complete, at 99.2% and 99.7%,
-and they are the two worst misses on record. That is not a coincidence.
+**HOW TO SCORE A CAPTAIN MODEL, because two obvious ways are both wrong.**
+The captures list the captains carrying meaningful ownership and leave out
+the rest, which is minimal; their captain columns sum to 62% to 99%. That is
+deliberate and correct transcription, not missing data. But it means:
 
-Scored honestly, by scaling the model to the share of the market each capture
-actually holds, the shipped form gets **2.82**, and a refit gets 2.93, so the
-shipped parameters are not overfitted. On the two COMPLETE captures the new
-model beats the old one cleanly: **2.85 to 2.06** on 3 December and **2.19 to
-1.97** on 6 December. The market term is a real improvement.
+- normalising the model to 100% over only the listed players hands those few
+  the mass the whole pool should share, and
+- rescaling the model to the captured share does the same thing more subtly,
+  redistributing the absent players' mass in proportion to weights the model
+  already assigned.
 
-**But that headline is the wrong number to care about.** A mean over twenty
-captains is dominated by the fifteen sitting at 0 to 5%, which are trivial.
-The chalk captain is still missed by about ten points on BOTH complete
-slates: Corum 12.7% against 22.3%, Warren 11.7% against 22.6%. Captures are
-annotated with their own truncation so this cannot be re-derived by accident.
+Both inflate predictions, and the inflation points the same way as the
+model's real defect, so for weeks both hid it. **Predict over the WHOLE slate
+pool, which the FLEX rows of the same capture give, then compare only the
+captains listed.** Every capture now carries that instruction in its header.
+
+Scored that way, the market term is still a clear win: **3.10 to 2.86**
+pooled over 94 captains, and on the two fullest captures 2.84 to 2.05 and
+2.13 to 1.97.
+
+**And the real defect is far worse than any of this suggested.** The chalk
+captain is UNDER-CALLED ON EIGHT SLATES OUT OF EIGHT, mean **-9.0 points**.
+Not two slates, not a tendency: every single one, same direction. A mean over
+twenty captains hides it completely, because fifteen of them sit at 0 to 5%
+and are trivial to predict.
 
 **Replicated on 6 December**, HOU at PIT: 4.93 on the five most expensive,
 1.87 on the next five, 1.10 on the rest. Two slates, same shape, error at the
@@ -358,7 +363,32 @@ errs by -6.4 to +4.2, rank 3 by -5.3 and -11.0, rank 5 by -12.6.
   the ones with few captains; the error lives at the top of the salary list,
   which is mostly backs and receivers.
 
-**TWO MORE WERE TESTED ON 7 DECEMBER, with the truncation bug corrected, and
+**THREE MORE WERE TESTED ON 7 DECEMBER with full-pool scoring. None shipped,
+but the last one is the strongest lead in the file.**
+- *Refit the exponent against correct scoring.* The shipped 1.8/0.4 is
+  already optimal: 2.813 against 2.832 for a refit. And the bias survives at
+  the best possible exponent, -9.01 on 8 of 8. **No power law on price and
+  market expectation can fix this.**
+- *Boost whatever the model ranks first.* Worse at every strength, 2.813 to
+  2.952 to 3.165 to 3.480, and the bias does not move. The reason is brutal:
+  **the model's top captain is the field's top captain on 1 slate out of 8.**
+  It ranks the right player 2nd or 3rd on the other seven, so it is close,
+  but boosting its first choice boosts the wrong man.
+- *Position multipliers, third attempt, full-pool scoring.* In sample this
+  WORKS and works well: with QB 0.8 and RB 1.3 the model's top pick becomes
+  the field's top pick on **5 of 8** instead of 1 of 8, and the bias improves
+  from -9.47 to -7.33. Out of sample it still fails, 2.919 against 2.813,
+  because the folds cannot agree on the multipliers (QB 0.6 to 1.0, RB 1.0
+  to 1.3).
+
+  That combination — a large, coherent in-sample effect that will not
+  replicate across folds — is what a real effect measured on too little data
+  looks like. The composition says the same thing: the model picks a
+  quarterback first on 5 of 8 slates, the field picks a running back first on
+  4 of 8. **This is the thing to retest at fifteen or twenty slates**, and it
+  is the only candidate so far that has moved the ordering at all.
+
+**TWO WERE TESTED EARLIER, with scoring that is now known to be wrong, and
 neither shipped either.**
 - *Read the level off the empirical curve.* Actual captain ownership by rank
   is remarkably stable across the two complete captures: 22.3/22.6 for the

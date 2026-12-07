@@ -1,8 +1,12 @@
-# TRUNCATION: this capture is the TOP of the FantasyLabs captain list,
-# not all of it. Its captain column sums to 85.1% of the 100% a captain
-# market must total, so 15% of the market is missing. Normalising a
-# model over only these players inflates every prediction. Score against
-# this file by scaling the model to 85.1%, never to 100%.
+# COVERAGE: this capture lists the captains carrying meaningful
+# ownership. The rest of the slate is minimal and was deliberately not
+# transcribed, so the captain column sums to 85.1% rather than 100%.
+# This is NOT missing data. Score a model against it by predicting over
+# the WHOLE slate pool, which the FLEX rows below give, and then
+# comparing only the captains listed here. Do not normalise the model
+# over just these players and do not rescale it to 85.1%: both hand
+# the listed few the mass the whole pool should share, and both flatter
+# the model by about the size of its real error.
 #
 # Field exposure, DraftKings NFL Showdown, NYG at WAS, Thursday 13 November 2026.
 # Transcribed from the FantasyLabs Field Exposure panel, sorted by All.
