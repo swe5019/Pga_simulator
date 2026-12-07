@@ -81,10 +81,24 @@ def strip_qbs(d):
 ok.append(mutate(strip_qbs,'TWO teams left with no quarterback','missing a position'))
 
 # 5. Mass churn against the baseline.
+#
+# The check only fails on players who left WHILE THE MARKET STILL PRICES
+# THEM, so the mutation has to drop exactly those. An earlier version sliced
+# the first 60% of the list, which drops whoever happens to sit at the front
+# of it; when a rebuild reordered the file that slice stopped containing
+# priced players and the test silently stopped testing anything.
 restore(); run()   # set a clean baseline
+
+
 def churn(d):
-    d['players']=d['players'][:int(len(d['players'])*0.6)]; d['count']=len(d['players'])
-ok.append(mutate(churn,'40% of the board disappearing between builds',
+    priced = [p for p in d['players'] if (p.get('anchors') or [])]
+    victims = {p['player'] for p in priced[:max(1, int(len(priced) * 0.4))]}
+    d['players'] = [p for p in d['players'] if p['player'] not in victims]
+    d['count'] = len(d['players'])
+
+
+ok.append(mutate(churn,
+                 '40% of the PRICED board disappearing between builds',
                  'dropped while the market still prices them'))
 
 # 6. The other half of the job: movement the market explains must NOT fail.
