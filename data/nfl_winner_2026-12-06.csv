@@ -1,0 +1,28 @@
+# Winning lineup, DraftKings NFL showdown, HOU at PIT, Sunday night
+# 6 December 2026. stevegoodman, first place, $46,500.
+# NOT unique: 9 duplicates, ten entries held it.
+#
+# $48,700 of $50,000, 81.48 points, 161.3% summed ownership,
+# 2 team stacks, 1 game stack, 4-2 toward Pittsburgh.
+# Final score HOU 10, PIT 13. A 23 point game; the winning score was 81.48,
+# which is in line with the other low-total showdowns on file (90.21 at a
+# game total of 29, 99.49 at 29).
+#
+# `own` is ownership for that SLOT: the captain line is captain ownership,
+# which sums to 100% across the slate, the flex lines are flex ownership,
+# which sums to 500%. Different markets; never add them together.
+slot,player,pos,team,salary,own,points
+CPT,Mason Rudolph,QB,PIT,12900,3.0,21.96
+FLEX,C.J. Stroud,QB,HOU,10600,62.6,12.82
+FLEX,Jaylen Warren,RB,PIT,9200,47.1,11.70
+FLEX,DK Metcalf,WR,PIT,8000,21.6,9.90
+FLEX,Pat Freiermuth,TE,PIT,4400,8.9,12.80
+FLEX,Xavier Hutchinson,WR,HOU,3600,18.1,12.30
+#
+# BOTH QUARTERBACKS, one captained and one flexed. Opposing quarterbacks
+# correlate +0.16, the only meaningfully positive cross-team pair in the
+# measured table. Same-team QB1 to QB2 is -0.48 and is a different thing.
+#
+# The captain was 3.0% owned, the lowest winning captain of the eight
+# showdowns on file, and he was the FOURTH most expensive captain on the
+# slate at $12,900. Price and ownership came apart completely.

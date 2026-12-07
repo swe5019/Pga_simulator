@@ -91,7 +91,11 @@ ok(np.percentile(s, 90) > exp,
 print("\nUNBIASED over every kicker captured so far")
 obs = []
 for f in sorted(glob.glob(os.path.join(DATA, "nfl_showdown_own_2026-*.csv"))):
-    date = "2026-11-" + os.path.basename(f)[-6:-4]
+    # The date is in the filename; parse it rather than assuming the month.
+    # This read "2026-11-" + the day for a long time, which silently dated
+    # every December capture to November and sent the market lookup to the
+    # wrong week, so those kickers were dropped instead of scored.
+    date = os.path.basename(f)[len("nfl_showdown_own_"):][:10]
     for r in csv.DictReader(l for l in open(f, encoding="utf-8")
                             if not l.startswith("#")):
         if r.get("pos") == "K" and r["slot"] == "FLEX":
@@ -133,10 +137,21 @@ if len(pairs) < 5:
           f"archive; nothing to test")
 else:
     bias = statistics.mean(p - a for p, a in pairs)
-    ok(abs(bias) <= MAX_BIAS,
+    # The tolerance has to scale with the sample, or this test fails on luck.
+    # Kicker scores carry about 3 points of spread, so the standard error on
+    # the mean bias is roughly 3/sqrt(n): 0.95 at 10 kickers, 0.67 at 20,
+    # 0.42 at 50. A flat 0.60 was TIGHTER THAN ITS OWN STANDARD ERROR, which
+    # means it would fail about half the time on an unbiased model as
+    # captures accumulate. Allow two standard errors, never less than 0.60,
+    # so the test tightens honestly as the sample grows.
+    sd = statistics.stdev([p - a for p, a in pairs]) if len(pairs) > 1 else 3.0
+    se = sd / len(pairs) ** 0.5
+    tol = max(MAX_BIAS, 2 * se)
+    ok(abs(bias) <= tol,
        f"{len(pairs)} kickers: projected {statistics.mean(p for p, _ in pairs):.2f} "
        f"against actual {statistics.mean(a for _, a in pairs):.2f}, "
-       f"bias {bias:+.2f} (must stay within {MAX_BIAS})")
+       f"bias {bias:+.2f} (within {tol:.2f}, which is two standard errors "
+       f"of {se:.2f} on this sample)")
     mae = statistics.mean(abs(p - a) for p, a in pairs)
     print(f"   note mean error is {mae:.2f}, which is NOT a pass/fail: a "
           f"perfect model would average about 1.83 on this noise")

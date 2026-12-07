@@ -121,16 +121,20 @@ So the rule is not "avoid the crowd". It is: **the crowd costs you nothing
 when it is right, and everything when it is wrong.** You are not paid for
 being different, you are paid for being correct in a place few others were.
 
-### Showdown: six contests
+### Showdown: eight contests
 
-| | 8 Nov | 9 Nov | 13 Nov | 15 Nov | 16 Nov | 19 Nov |
-|---|---|---|---|---|---|---|
-| Captain | Irving (RB) | Cook (RB) | Likely (TE) | Chase (WR) | Hampton (RB) | **Stroud (QB)** |
-| Total ownership | 169.6% | 166.1% | 151.3% | 149.6% | 175.0% | **189.4%** |
-| Duplicates | 32 | 13 | 1 | 8 | 11 | 11 |
-| Team split | 3-3 | 5-1 | 4-2 | 4-2 | 4-2 | 5-1 |
+| | 8 Nov | 9 Nov | 13 Nov | 15 Nov | 16 Nov | 19 Nov | 3 Dec | 6 Dec |
+|---|---|---|---|---|---|---|---|---|
+| Captain | Irving (RB) | Cook (RB) | Likely (TE) | Chase (WR) | Hampton (RB) | **Stroud (QB)** | Downs (WR) | **Rudolph (QB)** |
+| Captain own | 9.7% | 13.0% | 14.3% | 20.1% | 33.3% | — | **5.3%** | **3.0%** |
+| Total ownership | 169.6% | 166.1% | 151.3% | 149.6% | 175.0% | **189.4%** | 166.3% | 161.3% |
+| Duplicates | 32 | 13 | 1 | 8 | 11 | 11 | 3 | 9 |
+| Team split | 3-3 | 5-1 | 4-2 | 4-2 | 4-2 | 5-1 | 4-2 | 4-2 |
 
-1. **The quarterback usually goes in the FLEX, but not always: 5 of 6.** On
+Summed ownership has now sat between **149.6% and 189.4%** on all eight, and
+no winner has been unique. 4-2 is now five of eight.
+
+1. **The quarterback usually goes in the FLEX, but not always: 6 of 8.** On
    19 November C.J. Stroud was captained and won. The mechanism still holds
    and it explains the exception. A captain multiplies salary as well as
    score, so it buys concentration rather than value, and you want
@@ -172,12 +176,24 @@ being different, you are paid for being correct in a place few others were.
    two most expensive players, the captain to buy is the cheapest player who
    can plausibly reach their neighbourhood.
 
-   Across all seven captures with captain rows, the winning captain's
-   ownership ran 4.9%, 5.3%, 9.7%, 13.0%, 14.3%, 20.1% and 33.3%. **Six of
-   seven were under 21%.** The one time the field's most-owned captain won
-   was 16 November, Derrick Henry at 33.3%, returning 0.8x. On 3 December
-   this project captained the most-owned player on the slate, which is the
-   position that has worked once in seven.
+   Across all eight captures with captain rows, the winning captain's
+   ownership ran 3.0, 4.9, 5.3, 9.7, 13.0, 14.3, 20.1 and 33.3 percent.
+   **Seven of eight were under 21%.** The one time the field's most-owned
+   captain won was 16 November, Derrick Henry at 33.3%, returning 0.8x. On
+   3 December this project captained the most-owned player on the slate,
+   which is the position that has worked once in eight.
+
+   **6 December did NOT repeat the cheap-captain mechanism, and that matters
+   because it was written up as a mechanism rather than a rule.** Mason
+   Rudolph won it from $12,900, the fourth most expensive captain of
+   twenty-one, at 3.0% ownership. Price and ownership came apart completely:
+   the thing the winning captains share is being UNOWNED, not being cheap.
+
+   **The captain who leads the top 1% is not always the captain who wins.**
+   These two measures agreed on every capture until 6 December, when Jaylen
+   Warren took 32.4% of the top 1% from 22.6% ownership while Rudolph took
+   17.7% from 3.0% and won the contest. Where they disagree, remember the
+   contest pays one lineup, not a tier.
 3. **Winners are chalk-heavy and duplicated.** 149.6% to **189.4%** of summed
    ownership, 1 to 32 duplicates. Not one was a unique lineup.
 4. **The team split is not a rule.** 4-2 three times, 5-1 twice, 3-3 once.
@@ -252,9 +268,40 @@ captains, better than published. Split by salary it is a different story:
 | next five | 5 | 1.88 |
 | the other twelve | 12 | 0.95 |
 
-**It is accurate everywhere except where the decision is made.** The model is
-`salary ** 3.3`, so it ranks captains by price alone, and at the top of the
-board price stops carrying the information:
+**Replicated on 6 December**, HOU at PIT: 4.93 on the five most expensive,
+1.87 on the next five, 1.10 on the rest. Two slates, same shape, error at the
+top four to eight times the error anywhere else.
+
+**And the miss has a direction.** On all eight captures, the chalkiest
+captain the field actually produced has landed between **17.6% and 33.3%**,
+mean 23.9. The model's guess for that same player has ranged 9.7% to 28.9%,
+and it has UNDER-called him six times out of eight, mean **-4.3 points**. The
+further down the salary list he sits, the worse it gets: salary rank 1 or 2
+errs by -6.4 to +4.2, rank 3 by -5.3 and -11.0, rank 5 by -12.6.
+
+**TWO FIXES WERE TESTED ON ALL EIGHT SLATES AND NEITHER SHIPPED.**
+- *Lower the exponent.* The top of the real captain market is flatter than
+  `** 3.3`. In sample the best exponent is 2.6. Leave one slate out, it is
+  worth **3.653 to 3.587**, which is noise on a 3.6 point error; the eight
+  folds pick four different exponents (2.5 to 2.8); and the tier that matters
+  barely moves, 6.46 to 6.06. One fold gets clearly worse.
+- *Multiply by position.* The pooled residuals look promising, with defences
+  at 2.84x the model and quarterbacks at 0.64x, and all eight folds agree on
+  QB 0.6 and DST 1.6. Out of sample it is worth **3.653 to 3.643**, nothing,
+  and 22 November degrades from 7.81 to 9.03. The positions it fits well are
+  the ones with few captains; the error lives at the top of the salary list,
+  which is mostly backs and receivers.
+
+**So this is an ORDERING problem, not a scale one, and that is why neither
+worked.** Every monotone function of salary produces the same ranking. No
+exponent can put Jaylen Warren, fifth by price on 6 December, above Stroud
+and Collins; none can put Blake Corum, fifth by price on 3 December, first.
+Fixing it needs an input the model does not have, which is who the field
+believes will actually touch the ball. Until then, treat a captain ownership
+figure in the top five by price as a guess.
+
+The model is `salary ** 3.3`, so it ranks captains by price alone, and at the
+top of the board price stops carrying the information:
 
 | Player | Salary rank | Model rank | ACTUAL rank |
 |---|---|---|---|

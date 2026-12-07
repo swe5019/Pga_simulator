@@ -1,0 +1,99 @@
+# Actual contest ownership, DraftKings NFL showdown, HOU at PIT,
+# Sunday night 6 December 2026. Final score HOU 10, PIT 13.
+# Transcribed from the FantasyLabs Field Exposure panel, sorted by All.
+#
+# Completeness: captain column sums to 99.1% of 100, flex to 486.6% of 500.
+# Columns: all = share of entries, top20/top10/top1 = share within that tier.
+#
+# WHAT THIS CONTEST SETTLED, scored against what was written down 24 hours
+# earlier after the 3 December loss.
+#
+# 1. CONFIRMED, and this is the one that matters: the captain ownership
+#    model reads salary and nothing else, and salary does not order the top
+#    of the captain market. The five most expensive captains here, by price
+#    against what the field actually did:
+#      C.J. Stroud      $15,900  salary 1   actual ownership rank 2  (16.5%)
+#      Nico Collins     $15,600  salary 2   actual rank 3            (14.4%)
+#      Jaylen Warren    $13,800  salary 3   actual rank 1            (22.6%)
+#      Mason Rudolph    $12,900  salary 4   actual rank 5            ( 3.0%)
+#      DK Metcalf       $12,000  salary 5   actual rank 4            ( 5.0%)
+#    Mason Rudolph was the fourth most expensive player on the slate and
+#    3.0% captained. He then captained the winning lineup. A model that
+#    ranks captains by price had no way to see that.
+#
+# 2. THE "CHEAP CAPTAIN" MECHANISM FROM 3 DECEMBER DID NOT REPEAT, which is
+#    worth recording because it was written up as a mechanism and not a rule.
+#    Downs won on 3 December partly because an $8,700 captain left $41,300
+#    for five. Rudolph is $12,900, the fourth most expensive captain of 21.
+#    Captain PRICE did not decide this one; captain OWNERSHIP did.
+#
+# 3. The winning captain was 3.0% owned, the lowest of the eight captures.
+#    Across all eight the winning lineup's captain ran 3.0, 4.9, 5.3, 9.7,
+#    13.0, 14.3, 20.1 and 33.3 percent. SEVEN OF EIGHT UNDER 21%.
+#
+# 4. A QUARTERBACK WAS CAPTAINED AGAIN, the second time in eight, and this
+#    lineup held BOTH quarterbacks: Rudolph captained and Stroud flexed.
+#    Opposing quarterbacks correlate +0.16, the one cross-team pair in the
+#    measured table that is meaningfully positive.
+#
+# 5. The captain who led the TOP 1% was not the captain who won. Jaylen
+#    Warren took 32.4% of the top 1% from 22.6% ownership, a 1.43x return
+#    and much flatter than the 3.4x to 9.4x of earlier slates. Rudolph took
+#    17.7% from 3.0%, a 5.9x return, and won the thing. Those two measures
+#    have agreed on every previous capture and they disagree here.
+#
+# 6. The winner was NOT unique: 9 duplicates, ten entries held it, and
+#    161.3% summed ownership, inside the 146.5 to 189.4 band every showdown
+#    winner on file has sat in.
+slot,player,pos,team,salary,points,all,top20,top10,top1
+FLEX,C.J. Stroud,QB,HOU,10600,12.82,62.6,65.6,70.5,90.4
+FLEX,Nico Collins,WR,HOU,10400,4.50,51.9,33.3,23.3,9.0
+FLEX,Jaylen Warren,RB,PIT,9200,11.70,47.1,53.6,52.0,61.4
+FLEX,Ka'imi Fairbairn,K,HOU,5400,4.00,32.2,17.9,12.3,3.0
+FLEX,Chris Boswell,K,PIT,5200,7.00,28.9,28.3,22.6,19.2
+FLEX,Mason Rudolph,QB,PIT,8600,14.64,28.5,61.9,72.1,83.2
+FLEX,David Montgomery,RB,HOU,7800,7.90,28.0,30.0,28.7,15.8
+FLEX,Houston Defense,DST,HOU,5000,6.00,27.1,16.0,11.7,3.6
+FLEX,Rico Dowdle,RB,PIT,6200,0.30,26.5,6.5,3.9,0.0
+FLEX,Pittsburgh Defense,DST,PIT,4600,7.00,24.9,26.1,24.9,26.0
+FLEX,DK Metcalf,WR,PIT,8000,9.90,21.6,31.9,33.7,53.3
+FLEX,Dalton Schultz,TE,HOU,4000,1.50,20.8,9.1,7.3,0.0
+FLEX,Xavier Hutchinson,WR,HOU,3600,12.30,18.1,40.0,46.2,66.3
+FLEX,Woody Marks,RB,HOU,6800,7.90,15.4,15.7,14.9,11.3
+FLEX,Germie Bernard,WR,HOU,5600,1.30,15.2,8.0,7.2,0.4
+FLEX,Tank Dell,WR,HOU,7400,6.50,13.0,12.5,11.9,4.7
+FLEX,Marvin Harrison,WR,HOU,6400,8.80,9.6,12.3,13.4,7.7
+FLEX,Pat Freiermuth,TE,PIT,4400,12.80,8.9,20.6,25.1,41.4
+FLEX,Darnell Washington,TE,PIT,3200,6.40,5.6,7.6,7.5,4.9
+FLEX,Michael Pittman,WR,PIT,4200,4.90,5.1,5.5,4.9,1.9
+FLEX,Roman Wilson,WR,PIT,2800,4.10,3.5,3.0,2.4,0.0
+FLEX,Foster Moreau,TE,HOU,1600,0.00,1.5,0.5,0.1,0.0
+FLEX,Marlin Klein,TE,HOU,1200,9.20,1.5,2.7,2.4,0.8
+FLEX,Max Hurleman,WR,PIT,2000,7.60,0.7,1.1,1.2,0.0
+FLEX,Brevin Jordan,TE,HOU,200,0.00,0.2,0.0,0.0,0.0
+FLEX,Josh Kelly,WR,HOU,200,1.70,0.1,0.1,0.1,0.0
+FLEX,Robert Tonyan,TE,PIT,600,1.50,0.1,0.0,0.0,0.0
+FLEX,Cade Stover,TE,HOU,200,0.00,0.1,0.0,0.0,0.0
+FLEX,Davis Mills,QB,HOU,6000,0.00,0.0,0.0,0.0,0.0
+FLEX,Dare Ogunbowale,RB,HOU,200,0.00,0.0,0.0,0.0,0.0
+CPT,Jaylen Warren,RB,PIT,13800,17.55,22.6,30.7,33.3,32.4
+CPT,C.J. Stroud,QB,HOU,15900,19.23,16.5,19.5,16.1,10.4
+CPT,Nico Collins,WR,HOU,15600,6.75,14.4,2.1,0.9,0.0
+CPT,David Montgomery,RB,HOU,11700,11.85,7.4,5.6,5.6,0.4
+CPT,Houston Defense,DST,HOU,7500,9.00,5.6,1.8,1.4,0.2
+CPT,DK Metcalf,WR,PIT,12000,14.85,5.0,11.1,9.4,11.7
+CPT,Pittsburgh Defense,DST,PIT,6900,10.50,4.7,4.0,2.4,0.0
+CPT,Rico Dowdle,RB,PIT,9300,0.45,4.3,0.5,0.0,0.0
+CPT,Mason Rudolph,QB,PIT,12900,21.96,3.0,8.8,11.7,17.7
+CPT,Tank Dell,WR,HOU,11100,9.75,2.6,1.7,1.4,0.2
+CPT,Ka'imi Fairbairn,K,HOU,8100,6.00,2.4,0.6,0.1,0.0
+CPT,Germie Bernard,WR,HOU,8400,1.95,2.0,0.3,0.1,0.0
+CPT,Xavier Hutchinson,WR,HOU,5400,18.45,1.9,6.6,8.9,14.3
+CPT,Woody Marks,RB,HOU,10200,11.85,1.7,1.5,1.2,0.0
+CPT,Marvin Harrison,WR,HOU,9600,13.20,1.6,2.5,2.6,6.6
+CPT,Dalton Schultz,TE,HOU,6000,2.25,1.5,0.2,0.0,0.0
+CPT,Chris Boswell,K,PIT,7800,10.50,1.2,1.1,0.7,0.0
+CPT,Michael Pittman,WR,PIT,6300,7.35,0.5,0.7,0.6,0.0
+CPT,Pat Freiermuth,TE,PIT,6600,19.20,0.5,2.1,3.2,6.8
+CPT,Darnell Washington,TE,PIT,4800,9.60,0.2,0.5,0.3,0.0
+CPT,Roman Wilson,WR,PIT,4200,6.15,0.1,0.0,0.0,0.0
