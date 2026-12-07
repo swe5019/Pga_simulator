@@ -193,6 +193,23 @@
     const up = state.rows.filter((r) => r.outAhead && !r.selfOut).length;
     if (el) {
       const bits = [];
+      // SAY SO WHEN THE SLATE HAS ALREADY KICKED OFF.
+      //
+      // This board is built from CLASSIC slates. On a night whose only NFL
+      // contest is a showdown there is no new classic to build, so the page
+      // keeps serving the last one. On 7 December it showed "Sun Dec 6 Main"
+      // with "Updated Dec 7, 8:35 PM" against it, which reads as live data
+      // for a slate that had finished twenty-seven hours earlier. The build
+      // time was fresh; the games were over. Nothing on the page said so.
+      const kick = s.start ? new Date(s.start) : null;
+      if (kick && kick < new Date()) {
+        const hrs = Math.round((Date.now() - kick.getTime()) / 36e5);
+        bits.push('<b>This slate has already started.</b> It locked '
+          + `${hrs} hour${hrs === 1 ? '' : 's'} ago, so these numbers are a `
+          + 'record of it rather than a board to play. A new one appears when '
+          + 'DraftKings posts the next multi-game slate; tonight-only games '
+          + 'are showdowns and live on the showdown page.');
+      }
       if (parts.length) {
         bits.push(`<b>Score each position needs on this slate:</b> ${parts.join(', ')}. `
           + `Boom% is how often a player clears his.`);
