@@ -128,31 +128,61 @@ ok.append(passed)
 # failed the build three refreshes running, and because the commit comes after
 # this check, fresh lines for all eleven games were fetched and discarded each
 # time while the site served 35 hour old prices into a Sunday morning.
+#
+# This has to adapt to the live file rather than assume it starts clean. On
+# 7 December Atlanta was STILL short a quarterback, so stripping one more
+# team made two and the check correctly refused it — the first version of
+# this test read that as a regression when it was the rule working. Count
+# what is already short, then push the file to exactly one over and exactly
+# one under the limit.
 restore(); run()
+TOL = 1   # verify_population.MAX_THIN_TEAMS_TOLERATED
 
 
-def strip_one_team_qb(d):
-    t = sorted({p['team'] for p in d['players']})[0]
-    d['players'] = [p for p in d['players']
-                    if not (p['team'] == t and p['pos'] == 'QB')]
+def thin_teams(d):
+    """Teams already missing a position in the unmutated file."""
+    from collections import defaultdict
+    need = {'QB': 1, 'RB': 1, 'WR': 2, 'TE': 1}
+    have = defaultdict(lambda: defaultdict(int))
+    for p in d['players']:
+        have[p['team']][p['pos']] += 1
+    return [f"{t} {pos}" for t, c in have.items()
+            for pos, floor in need.items() if c.get(pos, 0) < floor]
+
+
+def strip_qbs_from(d, n):
+    """Remove quarterbacks until exactly n teams are short, if possible."""
+    already = {x.split()[0] for x in thin_teams(d) if x.endswith('QB')}
+    pool = sorted({p['team'] for p in d['players']} - already)
+    for t in pool[:max(0, n - len(already))]:
+        d['players'] = [p for p in d['players']
+                        if not (p['team'] == t and p['pos'] == 'QB')]
     d['count'] = len(d['players'])
 
 
-d = json.load(open(PR)); strip_one_team_qb(d)
-json.dump(d, open(PR, 'w'), separators=(',', ':'))
-code, fails = run()
-blocked = [f for f in fails if 'missing a position' in f.lower()]
-passed = not blocked
-print(f'{"ALLOWED" if passed else "BLOCKED"} ONE team short at one position, '
-      f'the unconfirmed starter the book has not priced')
-for f in blocked[:1]:
-    print(f'           {f[:150]}')
-ok.append(passed)
+base = thin_teams(json.load(open(PR)))
+print(f'   (the live file starts with {len(base)} team-position gap(s)'
+      + (': ' + ', '.join(base) if base else '') + ')')
+
+for n, expect_pass in ((TOL, True), (TOL + 1, False)):
+    restore()
+    d = json.load(open(PR))
+    strip_qbs_from(d, n)
+    got = len(thin_teams(d))
+    json.dump(d, open(PR, 'w'), separators=(',', ':'))
+    code, fails = run()
+    blocked = [f for f in fails if 'missing a position' in f.lower()]
+    passed = (not blocked) == expect_pass
+    verdict = 'ALLOWED' if not blocked else 'BLOCKED'
+    want = 'must publish' if expect_pass else 'must fail the build'
+    print(f'   {verdict} at {got} team-position gap(s), tolerance {TOL} '
+          f'— {want}: {"ok" if passed else "WRONG"}')
+    ok.append(passed)
 
 restore(); run()
 print()
 caught = sum(ok[:5])
-print(f'{caught} of 5 historical bug shapes caught; '
+print(f"{caught} of 5 historical bug shapes caught; "
       f'market turnover {"allowed" if ok[5] else "WRONGLY BLOCKED"}; '
-      f'one thin team {"allowed" if ok[6] else "WRONGLY BLOCKED"}')
+      f'thin-team tolerance {"correct both ways" if ok[6] and ok[7] else "WRONG"}')
 sys.exit(0 if all(ok) else 1)
