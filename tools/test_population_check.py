@@ -193,7 +193,13 @@ for n, expect_pass in ((TOL, True), (TOL + 1, False)):
           f'— {want}: {"ok" if passed else "WRONG"}')
     ok.append(passed)
 
-restore(); run()
+# Put the files back exactly as they were found, and do NOT run the check
+# again afterwards. verify_population writes a fresh baseline every time it
+# runs, so a closing run() left population_baseline.json differing from the
+# committed copy by its `built` timestamp and nothing else — an identical
+# player list with a new clock reading. That showed up as a dirty working
+# tree after every test run and invited a stream of meaningless commits.
+restore()
 print()
 caught = sum(ok[:5])
 print(f"{caught} of 5 historical bug shapes caught; "
