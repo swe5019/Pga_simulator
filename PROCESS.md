@@ -131,8 +131,46 @@ being different, you are paid for being correct in a place few others were.
 | Duplicates | 32 | 13 | 1 | 8 | 11 | 11 | 3 | 9 |
 | Team split | 3-3 | 5-1 | 4-2 | 4-2 | 4-2 | 5-1 | 4-2 | 4-2 |
 
-Summed ownership has now sat between **149.6% and 189.4%** on all eight, and
-no winner has been unique. 4-2 is now five of eight.
+Summed ownership has now sat between **149.6% and 189.4%** on all eight.
+4-2 is five of eight.
+
+**7 December broke the duplication finding.** The DAL at SEA winner was
+UNIQUE, 0 duplicates, at 156.9% summed ownership. Eight showdown winners had
+carried 1 to 32 duplicates and the file said "not one was a unique lineup".
+That now reads eight of nine. Uniqueness is not required on a showdown and
+it is not impossible either.
+
+### A showdown lineup is a SCRIPT, not six good players
+
+The 7 December winner is the cleanest example on file, and this project lost
+to it while holding the same captain.
+
+| Winner, 117.57 | | This project, 79.93 | |
+|---|---|---|---|
+| CPT Charbonnet | 44.25 | CPT Charbonnet | 44.25 |
+| CeeDee Lamb | 20.90 | Smith-Njigba | 5.20 |
+| AJ Barner | 16.60 | Darnold | 6.28 |
+| Jason Myers (K) | 13.00 | Javonte Williams | 7.60 |
+| Seattle Defense | 12.00 | Seattle Defense | 12.00 |
+| Dak Prescott | 10.82 | Spann-Ford | 4.60 |
+
+Seattle won 36-10. Every one of the winner's six pays off in that single
+world: the back is captained, the kicker turns drives into field goals, the
+defence feeds on a trailing offence, the tight end takes the short work, and
+Dallas throws from behind, which is where Lamb's 20.90 and Prescott's 10.82
+come from. **The losing team's passing game and the winning team's defence
+rise together**, because the same scoreline produces both.
+
+This project captained the same player and then filled around him with
+SEATTLE's passing game, which is exactly what a run-heavy blowout does not
+produce: 5.20 and 6.28. The enumerator ranked candidates by summing each
+player's share of winning lineups, which is a MARGINAL measure and says
+nothing about whether the six win together. Six individually good players is
+not a lineup.
+
+A late suggestion to swap the Seattle defence out for Cooper Kupp, on the
+reasoning that the defence fought the Dallas bring-back, would have cost a
+further **9.80 points**. That reasoning was backwards for a blowout.
 
 1. **The quarterback usually goes in the FLEX, but not always: 6 of 8.** On
    19 November C.J. Stroud was captained and won. The mechanism still holds
@@ -334,10 +372,24 @@ pooled over 94 captains, and on the two fullest captures 2.84 to 2.05 and
 2.13 to 1.97.
 
 **And the real defect is far worse than any of this suggested.** The chalk
-captain is UNDER-CALLED ON EIGHT SLATES OUT OF EIGHT, mean **-9.0 points**.
+captain is UNDER-CALLED ON NINE SLATES OUT OF NINE, mean **-9.4 points**.
 Not two slates, not a tendency: every single one, same direction. A mean over
 twenty captains hides it completely, because fifteen of them sit at 0 to 5%
 and are trivial to predict.
+
+**DO NOT GIVE A RANGE FOR A CAPTAIN'S OWNERSHIP OFF THIS MODEL.** On
+7 December the user asked whether Charbonnet would come in above his
+modelled 8.0%, as Corum had. The answer given was 8% to 13%, on the grounds
+that the bias lives at model ranks 2 and 3 while Charbonnet sat at rank 7,
+and that no player ranked 6th to 9th had ever exceeded 15% in 22
+observations. **He came in at 20.3%**, the field's second most-captained
+player, and the miss of -12.3 was larger than Corum's -9.9. The user's
+instinct was right and the model's defence of itself was wrong.
+
+The error at rank 7 is now **-3.6 mean and -17.3 at worst**, where before
+that slate it read -0.8 and -5.3. Twenty-two observations of a quiet rank
+said nothing about the twenty-third. Quote the number, say it has been low
+on nine of nine, and give no interval.
 
 **Replicated on 6 December**, HOU at PIT: 4.93 on the five most expensive,
 1.87 on the next five, 1.10 on the rest. Two slates, same shape, error at the

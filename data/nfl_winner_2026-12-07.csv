@@ -1,0 +1,46 @@
+# Winning lineup, DraftKings NFL Showdown, DAL at SEA, Monday night
+# 7 December 2026. omar4eva2b, first place, $250,000.
+#
+# UNIQUE: 0 duplicates. That breaks a finding that had held eight for eight,
+# that showdown winners carry 1 to 32 duplicates and are never alone.
+#
+# $46,400 of $50,000, 117.57 points, 156.9% summed ownership,
+# 2 team stacks, 1 game stack, 4-2 toward Seattle.
+# Final SEA 36, DAL 10.
+#
+# THE SHAPE IS A BLOWOUT READ, and every piece pays off in the same world.
+# Seattle runs away: the back captained (44.25), the kicker converts drives
+# into field goals (13.00), the defence feeds on a trailing offence (12.00),
+# and the tight end picks up the short work (16.60). Dallas then throws from
+# behind, which is where CeeDee Lamb's 20.90 and Prescott's 10.82 come from.
+# That is six players on ONE script rather than six good players.
+#
+# This project captained the same player and then filled around him with
+# Seattle's passing game, which is precisely what a run-heavy blowout does
+# not produce: Smith-Njigba 5.20 and Darnold 6.28.
+#
+# `own` is ownership for that SLOT: the captain line is captain ownership,
+# summing to 100% across the slate, the flex lines are flex ownership,
+# summing to 500%. Different markets; never add them together.
+slot,player,pos,team,salary,own,points
+CPT,Zach Charbonnet,RB,SEA,11400,20.3,44.25
+FLEX,CeeDee Lamb,WR,DAL,10800,42.6,20.90
+FLEX,Dak Prescott,QB,DAL,10400,42.1,10.82
+FLEX,Jason Myers,K,SEA,5400,17.0,13.00
+FLEX,AJ Barner,TE,SEA,4400,19.6,16.60
+FLEX,Seattle Defense,DST,SEA,4000,15.3,12.00
+#
+# WHAT THIS PROJECT ENTERED, for the record:
+#   CPT  Zach Charbonnet     11400  20.3   44.25
+#   FLEX Jaxon Smith-Njigba  11600  49.0    5.20
+#   FLEX Sam Darnold          9400  48.8    6.28
+#   FLEX Javonte Williams     9000  27.4    7.60
+#   FLEX Seattle Defense      4000  15.3   12.00
+#   FLEX Brevyn Spann-Ford    3000  16.8    4.60
+#   $48,400, 177.6% summed ownership, 79.93 points. Beaten by 37.64.
+#
+# A late suggestion to swap the Seattle defence for Cooper Kupp would have
+# cost a further 9.80 points. The defence was right and the reasoning given
+# for removing it, that it fought the Dallas bring-back, was wrong: in a
+# blowout the winning defence and the losing passing game rise TOGETHER,
+# because the same scoreline produces both.

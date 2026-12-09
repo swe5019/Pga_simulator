@@ -1,0 +1,67 @@
+# COVERAGE: this capture lists the players carrying meaningful ownership.
+# The rest of the slate is minimal and was deliberately not transcribed, so
+# the captain column sums to 91.1% rather than 100%. Score a model against it
+# by predicting over the WHOLE slate pool, which the FLEX rows give, and then
+# comparing only the captains listed here.
+#
+# Field exposure, DraftKings NFL Showdown, DAL at SEA, Monday night
+# 7 December 2026. Final SEA 36, DAL 10.
+#
+# WHAT THIS CONTEST SETTLED. This project built a lineup for it and told the
+# user Charbonnet's captain ownership would land between 8% and 13%, and that
+# reaching Corum's 22.3% "would require a miss nearly three times the worst
+# ever recorded at rank 7". The user said he was nervous it would come in
+# higher, like Corum. He was right and this project was wrong.
+#
+#   Zach Charbonnet captain ownership   modelled 8.0%   ACTUAL 20.3%   -12.3
+#   Jaxon Smith-Njigba captain          modelled 19.0%  ACTUAL 32.8%   -13.8
+#
+# That is the ninth consecutive slate on which the chalk captain is
+# under-called, and the second and third largest misses on record. The
+# specific defence offered for this slate, that the bias lives at model
+# ranks 2 and 3 and Charbonnet sat at rank 7, did not hold: he was the
+# field's SECOND most-captained player from the model's seventh position.
+# The claim that no player ranked 6th to 9th had ever exceeded 15% was true
+# of the eight slates then on file and is now false.
+#
+# The captain pick itself was right. Charbonnet scored 29.50, the most on the
+# slate, and the winning lineup captained him too, taking 84.5% of the top 1%.
+#
+# THE WINNER WAS UNIQUE, which breaks a finding that had held eight for
+# eight. Showdown winners had carried 1 to 32 duplicates; this one had none.
+#
+# Columns: all = share of entries, top20/top10/top1 = share within that tier.
+slot,player,pos,team,salary,points,all,top20,top10,top1
+FLEX,Jaxon Smith-Njigba,WR,SEA,11600,5.20,49.0,61.1,56.9,37.3
+FLEX,Sam Darnold,QB,SEA,9400,6.28,48.8,33.7,36.0,14.4
+FLEX,Zach Charbonnet,RB,SEA,7600,29.50,43.7,37.0,28.9,16.9
+FLEX,CeeDee Lamb,WR,DAL,10800,20.90,42.6,64.4,76.8,86.9
+FLEX,Dak Prescott,QB,DAL,10400,10.82,42.1,46.4,47.1,48.9
+FLEX,George Pickens,WR,DAL,8800,5.30,30.8,24.3,22.1,22.4
+FLEX,Javonte Williams,RB,DAL,9000,7.60,27.4,23.9,20.8,39.3
+FLEX,Brandon Aubrey,K,DAL,5000,4.00,22.8,14.1,7.9,4.9
+FLEX,Emanuel Wilson,RB,SEA,2800,11.20,21.8,30.1,37.0,53.8
+FLEX,AJ Barner,TE,SEA,4400,16.60,19.6,31.8,39.0,64.8
+FLEX,Cooper Kupp,WR,SEA,5200,2.20,18.6,9.5,7.4,0.5
+FLEX,Jason Myers,K,SEA,5400,13.00,17.0,26.3,31.9,57.8
+FLEX,Brevyn Spann-Ford,TE,DAL,3000,4.60,16.8,14.2,16.4,2.1
+FLEX,Ryan Flournoy,WR,DAL,4800,7.30,16.6,16.5,11.5,12.9
+FLEX,Seattle Defense,DST,SEA,4000,12.00,15.3,25.4,31.8,40.3
+FLEX,Rashid Shaheed,WR,SEA,4200,4.20,13.0,10.3,7.5,3.7
+FLEX,Tory Horton,WR,SEA,2000,0.00,10.1,6.4,3.5,0.0
+FLEX,Luke Schoonmaker,TE,DAL,600,2.90,8.3,7.2,5.4,0.0
+FLEX,Dallas Defense,DST,DAL,3600,-3.00,8.3,2.3,0.8,0.0
+FLEX,Kendre Miller,RB,DAL,1400,1.80,7.1,6.3,5.5,0.0
+FLEX,Camden Brown,WR,DAL,200,0.00,4.3,2.3,1.3,0.0
+FLEX,Marquez Valdes-Scantling,WR,DAL,200,0.00,3.6,1.8,1.3,0.0
+FLEX,Velus Jones,WR,SEA,200,1.80,3.0,1.7,1.2,0.0
+CPT,Jaxon Smith-Njigba,WR,SEA,17400,7.80,32.8,4.0,1.6,0.0
+CPT,Zach Charbonnet,RB,SEA,11400,44.25,20.3,62.6,71.2,84.5
+CPT,CeeDee Lamb,WR,DAL,16200,31.35,10.2,18.2,15.4,14.4
+CPT,George Pickens,WR,DAL,13200,7.95,6.5,1.5,0.5,0.0
+CPT,Sam Darnold,QB,SEA,14100,9.42,5.8,1.2,0.4,0.0
+CPT,Javonte Williams,RB,DAL,13500,11.40,5.0,1.2,0.7,0.0
+CPT,Dak Prescott,QB,DAL,15600,16.23,4.5,1.8,1.1,0.0
+CPT,Cooper Kupp,WR,SEA,7800,3.30,2.4,0.2,0.0,0.0
+CPT,Rashid Shaheed,WR,SEA,6300,6.30,1.9,0.7,0.0,0.0
+CPT,Emanuel Wilson,RB,SEA,4200,16.80,1.7,1.8,1.4,0.0
