@@ -1,19 +1,19 @@
 {
- "updatedUtc": "2026-12-09T05:49:08Z",
+ "updatedUtc": "2026-12-09T21:04:27Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 2,
-  "golfersMentioned": 2,
-  "news": 2,
+  "items": 4,
+  "golfersMentioned": 6,
+  "news": 4,
   "chatter": 0
  },
  "sources": [
   {
    "source": "RotoWire Golf",
-   "ok": true,
-   "items": 2,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "no items"
   },
   {
    "source": "RotoBaller Golf",
@@ -138,13 +138,37 @@
  ],
  "mentions": [
   {
+   "name": "John Parry",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Will Gordon",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Troy Merritt",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Blades Brown",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
    "name": "Harry Hall",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Luke List",
+   "name": "Jordan L. Smith",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -152,25 +176,49 @@
  ],
  "items": [
   {
-   "title": "The Captain\u2019s new lineup: Derek Jeter balances fatherhood, golf and giving back",
-   "link": "https://sports.yahoo.com/golf/articles/captain-lineup-derek-jeter-balances-220547821.html",
-   "summary": "Hall of Famer hosts his annual charity golf event while reflecting on family life, a growing foundation and why fatherhood has become his greatest achievement.",
-   "published": "Tue, 08 Dec 2026 22:05:47 +0000",
-   "source": "Yahoo Golf",
+   "title": "Mauritius Open Betting Tips: Course Specialist To Shine In DP World Tour Finale",
+   "link": "https://www.golfmonthly.com/betting/mauritius-open-golf-betting-tips-preview-prediction-best-bets",
+   "summary": "We've got two selections for the 2026 AfrAsia Mauritius Open, with former champion and course specialist John Parry backed to shine again along with returning former LIV man Branden Grace",
+   "published": "Wed, 09 Dec 2026 20:35:10 +0000",
+   "source": "Golf Monthly",
    "kind": "news",
    "golfers": [
+    "John Parry"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 14? Ollie Gordon II, Rashee Rice, Stefon Diggs, Jacory Croskey-Merritt, Emeka Egbuka, Pat Bryant, Khalil Shakir, Braelon Allen, RJ Harvey, Jaylen Waddle",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-ollie-gordon-ii-rashee-rice-stefon-diggs-jacory-croskey-merritt-emeka-egbuka-pat-bryant-khalil-shakir-braelon-allen-rj-harvey-jaylen-waddle-2/2016862",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Wed, 09 Dec 2026 20:33:27 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Will Gordon",
+    "Troy Merritt"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 14? Malik Nabers, Breece Hall, Jalen Coker, Jakobi Meyers, Luther Burden III, Josh Downs, Quinshon Judkins, Kyren Williams, Kyle Monangai, Chase Brown",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-malik-nabers-breece-hall-jalen-coker-jakobi-meyers-luther-burden-iii-josh-downs-quinshon-judkins-kyren-williams-kyle-monangai-chase-brown-2/2016836",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Wed, 09 Dec 2026 20:30:07 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown",
     "Harry Hall"
    ]
   },
   {
-   "title": "Grant Thornton Invitational Field 2026: Full Player List, Withdrawals",
-   "link": "https://sports.yahoo.com/golf/articles/grant-thornton-invitational-field-2026-205435569.html",
-   "summary": "The 2026 Grant Thornton Invitational features 16 star-studded teams, including several of golf\u2019s biggest rising stars. The post Grant Thornton Invitational Field 2026: Full Player List, Withdrawals appeared first on HEAVY.",
-   "published": "Tue, 08 Dec 2026 20:54:35 +0000",
-   "source": "Yahoo Golf",
+   "title": "Who Should I Start for Week 14? Brock Purdy, Jared Goff, Jordan Love, Jayden Daniels, Bo Nix, Sam Darnold, Baker Mayfield, Matthew Stafford, Geno Smith, Andy Dalton",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-brock-purdy-jared-goff-jordan-love-jayden-daniels-bo-nix-sam-darnold-baker-mayfield-matthew-stafford-geno-smith-andy-dalton-2/2016781",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Wed, 09 Dec 2026 20:26:19 +0000",
+   "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Luke List"
+    "Jordan L. Smith"
    ]
   }
  ]
