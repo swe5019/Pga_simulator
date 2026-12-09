@@ -1,151 +1,235 @@
 {
- "updatedUtc": "2026-12-06T20:57:51Z",
- "tournament": "EVENT_2026W49",
- "date": "12/5/26",
+ "updatedUtc": "2026-12-08T23:48:51Z",
+ "tournament": "EVENT_2026W50",
+ "date": "12/11/26",
  "event": "",
- "draftGroupId": "157303",
+ "draftGroupId": "157955",
  "isShowdown": false,
- "count": 20,
+ "count": 32,
  "players": [
   {
-   "name": "Scottie Scheffler",
-   "salary": 14200,
-   "status": "",
-   "out": false,
-   "dkId": 607
-  },
-  {
-   "name": "Xander Schauffele",
-   "salary": 10000,
-   "status": "",
-   "out": false,
-   "dkId": 722
-  },
-  {
-   "name": "Matt Fitzpatrick",
-   "salary": 9500,
-   "status": "",
-   "out": false,
-   "dkId": 1199
-  },
-  {
-   "name": "Cameron Young",
-   "salary": 9300,
-   "status": "",
-   "out": false,
-   "dkId": 849
-  },
-  {
-   "name": "Sam Burns",
-   "salary": 8900,
-   "status": "",
-   "out": false,
-   "dkId": 582
-  },
-  {
-   "name": "Chris Gotterup",
-   "salary": 8700,
-   "status": "",
-   "out": false,
-   "dkId": 525575
-  },
-  {
-   "name": "J.J. Spaun",
-   "salary": 8500,
-   "status": "",
-   "out": false,
-   "dkId": 611
-  },
-  {
-   "name": "Si Woo Kim",
-   "salary": 8200,
-   "status": "",
-   "out": false,
-   "dkId": 870
-  },
-  {
-   "name": "Hideki Matsuyama",
-   "salary": 8000,
-   "status": "",
-   "out": false,
-   "dkId": 1130
-  },
-  {
-   "name": "Justin Thomas",
-   "salary": 7800,
-   "status": "O",
-   "out": true,
-   "dkId": 1012
-  },
-  {
-   "name": "Jacob Bridgeman",
-   "salary": 7700,
-   "status": "",
-   "out": false,
-   "dkId": 640848
-  },
-  {
-   "name": "Tom Kim",
-   "salary": 7500,
-   "status": "",
-   "out": false,
-   "dkId": 468158
-  },
-  {
-   "name": "Ryan Gerard",
-   "salary": 7400,
-   "status": "",
-   "out": false,
-   "dkId": 645035
-  },
-  {
-   "name": "Robert MacIntyre",
-   "salary": 7300,
-   "status": "",
-   "out": false,
-   "dkId": 822
-  },
-  {
    "name": "Michael Brennan",
-   "salary": 7100,
+   "salary": 10600,
    "status": "",
    "out": false,
    "dkId": 627796
   },
   {
-   "name": "Keegan Bradley",
-   "salary": 6800,
+   "name": "Nelly Korda",
+   "salary": 10600,
    "status": "",
    "out": false,
-   "dkId": 518
+   "dkId": 525535
   },
   {
-   "name": "Sepp Straka",
-   "salary": 6500,
+   "name": "Tom Kim",
+   "salary": 10100,
    "status": "",
    "out": false,
-   "dkId": 654
+   "dkId": 468158
+  },
+  {
+   "name": "Hae-Ran Ryu",
+   "salary": 10100,
+   "status": "",
+   "out": false,
+   "dkId": 534998
+  },
+  {
+   "name": "Jacob Bridgeman",
+   "salary": 9800,
+   "status": "",
+   "out": false,
+   "dkId": 640848
+  },
+  {
+   "name": "Esther Henseleit",
+   "salary": 9800,
+   "status": "",
+   "out": false,
+   "dkId": 525968
+  },
+  {
+   "name": "Chris Gotterup",
+   "salary": 9600,
+   "status": "",
+   "out": false,
+   "dkId": 525575
+  },
+  {
+   "name": "Jennifer Kupcho",
+   "salary": 9600,
+   "status": "",
+   "out": false,
+   "dkId": 458349
+  },
+  {
+   "name": "Alex Fitzpatrick",
+   "salary": 9300,
+   "status": "",
+   "out": false,
+   "dkId": 452200
+  },
+  {
+   "name": "Lottie Woad",
+   "salary": 9300,
+   "status": "",
+   "out": false,
+   "dkId": 786199
   },
   {
    "name": "Akshay Bhatia",
-   "salary": 6400,
+   "salary": 8900,
    "status": "",
    "out": false,
    "dkId": 952
   },
   {
-   "name": "Rickie Fowler",
-   "salary": 6200,
+   "name": "Ruoning Yin",
+   "salary": 8900,
    "status": "",
    "out": false,
-   "dkId": 991
+   "dkId": 568113
   },
   {
-   "name": "Tiger Woods",
+   "name": "Corey Conners",
+   "salary": 8700,
+   "status": "",
+   "out": false,
+   "dkId": 1038
+  },
+  {
+   "name": "Brooke Henderson",
+   "salary": 8700,
+   "status": "",
+   "out": false,
+   "dkId": 451725
+  },
+  {
+   "name": "Kurt Kitayama",
+   "salary": 8400,
+   "status": "",
+   "out": false,
+   "dkId": 921
+  },
+  {
+   "name": "Alison Lee",
+   "salary": 8400,
+   "status": "",
+   "out": false,
+   "dkId": 525871
+  },
+  {
+   "name": "Andrew Novak",
+   "salary": 8000,
+   "status": "",
+   "out": false,
+   "dkId": 658
+  },
+  {
+   "name": "Lauren Coughlin",
+   "salary": 8000,
+   "status": "",
+   "out": false,
+   "dkId": 519832
+  },
+  {
+   "name": "Eugenio Chacarra",
+   "salary": 7700,
+   "status": "",
+   "out": false,
+   "dkId": 60467
+  },
+  {
+   "name": "Patty Tavatanakit",
+   "salary": 7700,
+   "status": "",
+   "out": false,
+   "dkId": 525618
+  },
+  {
+   "name": "Bud Cauley",
+   "salary": 7400,
+   "status": "",
+   "out": false,
+   "dkId": 549
+  },
+  {
+   "name": "Gaby Lopez",
+   "salary": 7400,
+   "status": "",
+   "out": false,
+   "dkId": 451747
+  },
+  {
+   "name": "Blades Brown",
+   "salary": 7000,
+   "status": "",
+   "out": false,
+   "dkId": 788867
+  },
+  {
+   "name": "Lydia Ko",
+   "salary": 7000,
+   "status": "",
+   "out": false,
+   "dkId": 451750
+  },
+  {
+   "name": "Jackson Koivun",
+   "salary": 6800,
+   "status": "",
+   "out": false,
+   "dkId": 793798
+  },
+  {
+   "name": "Kiara Romero",
+   "salary": 6800,
+   "status": "",
+   "out": false,
+   "dkId": 791327
+  },
+  {
+   "name": "Ryan Gerard",
+   "salary": 6500,
+   "status": "",
+   "out": false,
+   "dkId": 645035
+  },
+  {
+   "name": "Yealimi Noh",
+   "salary": 6500,
+   "status": "",
+   "out": false,
+   "dkId": 525754
+  },
+  {
+   "name": "Harris English",
+   "salary": 6300,
+   "status": "",
+   "out": false,
+   "dkId": 598
+  },
+  {
+   "name": "Lexi Thompson",
+   "salary": 6300,
+   "status": "",
+   "out": false,
+   "dkId": 451723
+  },
+  {
+   "name": "Michael Kim",
    "salary": 6000,
    "status": "",
    "out": false,
-   "dkId": 1135
+   "dkId": 597
+  },
+  {
+   "name": "Lilia Vu",
+   "salary": 6000,
+   "status": "",
+   "out": false,
+   "dkId": 625677
   }
  ]
 }
