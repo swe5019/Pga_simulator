@@ -1,14 +1,22 @@
 {
- "updatedUtc": "2026-12-08T23:49:18Z",
+ "updatedUtc": "2026-12-10T03:44:54Z",
  "tournament": "EVENT_2026W50",
  "event": "",
  "draftGroupId": "157955",
  "contests": [
   {
-   "id": "198639047",
+   "id": "198678967",
    "name": "PGA TOUR FREE 200-Player",
    "fee": 0,
    "entries": 200,
+   "prizePool": 1.0,
+   "tiers": null
+  },
+  {
+   "id": "198661607",
+   "name": "PGA TOUR FREE 20-Player",
+   "fee": 0,
+   "entries": 20,
    "prizePool": 1.0,
    "tiers": null
   },
@@ -45,7 +53,7 @@
    "tiers": null
   },
   {
-   "id": "198640648",
+   "id": "198660824",
    "name": "PGA TOUR $1 Double Up",
    "fee": 1,
    "entries": 23,
@@ -66,14 +74,6 @@
    "fee": 2,
    "entries": 20,
    "prizePool": 36.0,
-   "tiers": null
-  },
-  {
-   "id": "198640571",
-   "name": "Beginner PGA TOUR $2 5-Player",
-   "fee": 2,
-   "entries": 5,
-   "prizePool": 9.0,
    "tiers": null
   },
   {
@@ -141,7 +141,7 @@
    "tiers": null
   },
   {
-   "id": "198640650",
+   "id": "198662026",
    "name": "PGA TOUR $10 Double Up",
    "fee": 10,
    "entries": 11,
@@ -149,27 +149,11 @@
    "tiers": null
   },
   {
-   "id": "198640550",
-   "name": "PGA TOUR $10 50-50",
-   "fee": 10,
-   "entries": 10,
-   "prizePool": 90.0,
-   "tiers": null
-  },
-  {
-   "id": "198640553",
-   "name": "Beginner PGA TOUR $10 5-Player",
-   "fee": 10,
-   "entries": 5,
-   "prizePool": 45.0,
-   "tiers": null
-  },
-  {
-   "id": "198612151",
-   "name": "PGA TOUR $500 Albatross [Single Entry]",
+   "id": "198678942",
+   "name": "PGA TOUR $400 Albatross [Single Entry]",
    "fee": 12,
-   "entries": 49,
-   "prizePool": 500.0,
+   "entries": 39,
+   "prizePool": 400.0,
    "tiers": null
   },
   {
@@ -189,6 +173,14 @@
    "tiers": null
   },
   {
+   "id": "198640547",
+   "name": "PGA TOUR $20 5-Player",
+   "fee": 20,
+   "entries": 5,
+   "prizePool": 90.0,
+   "tiers": null
+  },
+  {
    "id": "198640610",
    "name": "Beginner PGA TOUR $20 5-Player",
    "fee": 20,
@@ -199,14 +191,6 @@
   {
    "id": "198640602",
    "name": "Casual PGA TOUR $20 5-Player",
-   "fee": 20,
-   "entries": 5,
-   "prizePool": 90.0,
-   "tiers": null
-  },
-  {
-   "id": "198640546",
-   "name": "PGA TOUR $20 5-Player",
    "fee": 20,
    "entries": 5,
    "prizePool": 90.0,
@@ -277,8 +261,8 @@
    "tiers": null
   },
   {
-   "id": "198640598",
-   "name": "Casual PGA TOUR $50 3-Player",
+   "id": "198640542",
+   "name": "PGA TOUR $50 3-Player",
    "fee": 50,
    "entries": 3,
    "prizePool": 135.0,
@@ -325,16 +309,16 @@
    "tiers": null
   },
   {
-   "id": "198640597",
-   "name": "Casual PGA TOUR $109 3-Player",
+   "id": "198640539",
+   "name": "PGA TOUR $109 3-Player",
    "fee": 109,
    "entries": 3,
    "prizePool": 300.0,
    "tiers": null
   },
   {
-   "id": "198640539",
-   "name": "PGA TOUR $109 3-Player",
+   "id": "198640597",
+   "name": "Casual PGA TOUR $109 3-Player",
    "fee": 109,
    "entries": 3,
    "prizePool": 300.0,
@@ -365,7 +349,7 @@
    "tiers": null
   },
   {
-   "id": "198640651",
+   "id": "198640652",
    "name": "PGA TOUR $267 Winner Take All [$1K to 1st]",
    "fee": 267,
    "entries": 4,
@@ -405,19 +389,11 @@
    "tiers": null
   },
   {
-   "id": "198640660",
+   "id": "198656983",
    "name": "PGA TOUR $555 Winner Take All [$2K to 1st]",
    "fee": 555,
    "entries": 4,
    "prizePool": 2000.0,
-   "tiers": null
-  },
-  {
-   "id": "198612141",
-   "name": "PGA TOUR $4K Clubhouse [Single Entry]",
-   "fee": 1060,
-   "entries": 4,
-   "prizePool": 4000.0,
    "tiers": null
   },
   {
