@@ -97,6 +97,12 @@ def main():
     ap.add_argument("--own-lo", type=float, default=150.0)
     ap.add_argument("--own-hi", type=float, default=190.0)
     ap.add_argument("--cpt-own-max", type=float, default=21.0)
+    ap.add_argument("--avoid-cpt", default="",
+                    help="comma separated names never to captain. Use it when "
+                         "a captain's MODELLED ownership is not trusted, not "
+                         "to fade chalk on principle: the two most-owned "
+                         "captains per slate have returned 1.54x over eight "
+                         "slates and 7 of 8 beat their ownership in the top 1%")
     ap.add_argument("--target-q", type=float, default=50.0,
                     help="which quantile of the simulation's winning-score "
                          "distribution to aim at; 50 is its median")
@@ -154,9 +160,14 @@ def main():
     log(f"ranking every lineup on P(score >= {target:.1f})")
 
     # ---- pass two: score each legal lineup against that target ----
+    avoid = {a.strip().lower() for a in args.avoid_cpt.split(",") if a.strip()}
+    if avoid:
+        log(f"not captaining: {args.avoid_cpt}")
     rows = []
     for c in range(n):
         if (cpt_own.get(names[c]) or 0) > args.cpt_own_max:
+            continue
+        if any(a in names[c].lower() for a in avoid):
             continue
         budget = CAP - int(round(sal[c] * CPT_MULT))
         ok = (combos != c).all(axis=1) & (sal[combos].sum(axis=1) <= budget)
