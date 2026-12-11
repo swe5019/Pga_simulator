@@ -59,6 +59,7 @@ from collections import defaultdict
 
 import numpy as np
 
+import kicker_model as kick
 from enrich_props import (
     FULL, build_role_context, current_role, game_logs, load_injuries,
     load_pbp, load_seasons, nrm,
@@ -820,7 +821,15 @@ def simulate_slate(trials=None):
             tds = np.zeros(TRIALS)
             for p in foes:
                 tds = tds + p["lines"]["rtd"] + p["lines"]["utd"]
-            opp_points = 7.0 * tds + 3.0 * FG_PER_GAME
+            # Field goals were a flat 1.7 here, identical in every trial, so
+            # a defense that held an offence to zero touchdowns still gave
+            # up 5.1 points and one that was carved up gave up the same 5.1.
+            # Drives that stall in range become field goals, so the count
+            # moves OPPOSITE the touchdowns it is added to, around the same
+            # league mean. Same correction as kicker_model.fg_rates, same
+            # constant, so the two models cannot disagree about one game.
+            opp_fg = kick.fg_rates(FG_PER_GAME, tds)
+            opp_points = 7.0 * tds + 3.0 * opp_fg
             fp = dst_projection(rng, team, opp_points, rates.get(team, (2.2, 0.7)),
                                 TRIALS)
             dsts.append({
@@ -835,6 +844,25 @@ def simulate_slate(trials=None):
     return {"built": built, "dsts": dsts, "by_game": by_game,
             "seasons": seasons, "current": current, "logs": logs,
             "rng": rng, "anchored": anchored, "skipped": skipped}
+
+
+def team_touchdowns(res):
+    """team -> its offence's simulated touchdowns, trial by trial.
+
+    The defense model already builds this for the offence it faces. Exposing
+    it lets the showdown pool couple a KICKER to his own offence, which is
+    the one thing the kicker model could not do on its own: his field goals
+    and his team's touchdowns come out of the same drives.
+    """
+    out = {}
+    for players in res["by_game"].values():
+        for p in players:
+            if p.get("lines") is None:
+                continue
+            td = p["lines"]["rtd"] + p["lines"]["utd"]
+            prev = out.get(p["team"])
+            out[p["team"]] = td if prev is None else prev + td
+    return out
 
 
 def player_scores(trials=None, system="dk"):

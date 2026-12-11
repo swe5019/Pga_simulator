@@ -306,7 +306,7 @@ def kicker_markets():
 
 
 def build_pool(slate, sims, anchors=None, kickers=None, trials=None,
-               volume=None):
+               volume=None, team_tds=None):
     """Join the showdown's priced players onto the correlated simulation.
 
     The DK rows carry their own team code, so a defence is keyed straight to
@@ -314,15 +314,23 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None,
     which never had to be a name-matching problem at all.
 
     Kickers are joined from their OWN markets rather than from the simulation,
-    because no kicker history exists to simulate from. They are therefore
-    uncorrelated with everything else in the pool, which is wrong and is
-    stated in the log rather than hidden: a kicker's points come from drives
-    that stall, so he is positively correlated with his offence getting the
-    ball and negatively with it reaching the end zone.
+    because no kicker history exists to simulate from. Pass `team_tds`, a
+    team to per-trial touchdown map from build_projections.team_touchdowns,
+    and they are nonetheless COUPLED to the game through those touchdowns:
+    a kicker's points come from drives that stall, so he rises when his
+    offence moves the ball without finishing and falls when it scores.
+
+    Without `team_tds` they are drawn independently. That was the only
+    behaviour available until 10 December 2026, and it had the sign
+    backwards: the New England kicker sat at +0.03 against total skill
+    points and DOWN 0.52 in the simulation's worst 5% of games. MIN beat NE
+    10-9, Borregales scored 12.00, and the entry that won the contest took
+    him and both defences for 53% of its points from $12,800.
     """
     anchors = {} if anchors is None else anchors
     volume = {} if volume is None else volume
     kickers = {} if kickers is None else kickers
+    team_tds = {} if team_tds is None else team_tds
     rng_k = np.random.default_rng(90210)
 
     # ONCE THE BOOK HAS PRICED THE GAME, NO MARKET MEANS NOT PLAYING.
@@ -360,6 +368,7 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None,
     other = {teams[0]: teams[1], teams[1]: teams[0]}
 
     pool, missing, n_kick, n_unpriced, n_token = [], [], 0, [], []
+    n_kick_tied = 0
     for p in slate["players"]:
         key = f"dst_{p['tm']}" if p["pos"] == "DST" else nrm(p["n"])
         # Defences never carry player props, so their silence says nothing.
@@ -401,9 +410,12 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None,
             continue
         fp = sims.get(key)
         if fp is None and p["pos"] == "K" and trials:
-            fp = kick.sample_points(rng_k, kickers.get(key, {}), trials)
+            fp = kick.sample_points(rng_k, kickers.get(key, {}), trials,
+                                    tds=team_tds.get(p["tm"]))
             if fp is not None:
                 n_kick += 1
+                if team_tds.get(p["tm"]) is not None:
+                    n_kick_tied += 1
         if fp is None:
             missing.append(p)
             continue
@@ -435,9 +447,17 @@ def build_pool(slate, sims, anchors=None, kickers=None, trials=None,
             f"lacking one")
     if n_kick:
         log(f"   {n_kick} of those are kickers priced from their own markets "
-            f"({kick.describe()}); they are UNCORRELATED with the rest of the "
-            f"pool, which understates both their upside in a field-goal game "
-            f"and their downside in a shootout")
+            f"({kick.describe()})")
+        if n_kick_tied == n_kick:
+            log(f"   all {n_kick} are COUPLED to their own offence's simulated "
+                f"touchdowns: field goals rise when it stalls in range, extra "
+                f"points track the touchdowns it scores. Direction is "
+                f"structural, size is kicker_model.TD_FG_TRADE and is a "
+                f"judgement no data here can settle")
+        else:
+            log(f"   {n_kick - n_kick_tied} of them are UNCORRELATED with the "
+                f"rest of the pool for want of a touchdown series, which "
+                f"understates their upside in a field-goal game")
     if missing:
         by_pos = Counter(m["pos"] for m in missing)
         log(f"   excluded {len(missing)}: {dict(by_pos)}")
@@ -546,7 +566,7 @@ def script_of(total, margin, t_lo, t_hi, m_hi):
 
 
 def solve_slate(slate, sims, args, anchors=None, kickers=None,
-                volume=None):
+                volume=None, team_tds=None):
     """Everything for ONE showdown slate. Returns its result dict, or None.
 
     Separated from main so the joint simulation, which is the expensive part
@@ -561,7 +581,7 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None,
     pool, teams = build_pool(
         slate, sims, anchors, kickers,
         trials=len(next(iter(sims.values()))) if sims else None,
-        volume=volume)
+        volume=volume, team_tds=team_tds)
     if not pool or len(pool) < ROSTER:
         log("not enough projectable players to fill a lineup")
         return None
@@ -611,6 +631,7 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None,
     partners = defaultdict(Counter)
     flex_wins = Counter()
     own_sums = []
+    win_scores = []
     solved = 0
     illegal = 0
 
@@ -641,6 +662,7 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None,
         if cpt is None:
             continue
         solved += 1
+        win_scores.append(_tot)
 
         ids = [cpt] + [int(x) for x in flex]
         # Cheap insurance on live data. The solver is proven against a brute
@@ -701,8 +723,21 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None,
         hi = own_sums[int(0.9 * len(own_sums))]
         log(f"\nfield share of the solved winners: median {mid:.0f}%, "
             f"10th to 90th percentile {lo:.0f}% to {hi:.0f}%")
-        log("   the five scored contests were won at 149.6%, 151.3%, 166.1%, "
-            "169.6% and 175.0%")
+        log("   the six scored contests were won at 148.9%, 149.6%, 151.3%, "
+            "166.1%, 169.6% and 175.0%")
+
+    if win_scores:
+        ws = np.asarray(win_scores, dtype=float)
+        log(f"\nwinning SCORE in the solved games: median {np.median(ws):.1f}, "
+            f"10th to 90th percentile {np.percentile(ws, 10):.1f} to "
+            f"{np.percentile(ws, 90):.1f}")
+        log("   the four scored showdowns were won with 77.30, 81.48, 96.70 "
+            "and 117.57, a mean of 93.3")
+        hits = [a for a in (77.30, 81.48, 96.70, 117.57)
+                if np.percentile(ws, 10) <= a <= np.percentile(ws, 90)]
+        log(f"   {len(hits)} of those 4 sit inside this slate's 10th-to-90th "
+            f"band. On 10 December the simulation's median was 124.1 and the "
+            f"contest was won with 77.30, its own 1.8th percentile")
 
     log("\n" + "=" * 76)
     log("CAPTAINS — share of simulated games whose best lineup captained him")
@@ -776,8 +811,25 @@ def solve_slate(slate, sims, args, anchors=None, kickers=None,
         "ownSum": ({"p10": round(own_sums[int(0.1 * len(own_sums))], 1),
                     "median": round(own_sums[len(own_sums) // 2], 1),
                     "p90": round(own_sums[int(0.9 * len(own_sums))], 1),
-                    "scoredWinners": [149.6, 151.3, 166.1, 169.6, 175.0]}
+                    "scoredWinners": [148.9, 149.6, 151.3, 166.1, 169.6,
+                                      175.0]}
                    if own_sums else None),
+        # THE PREDICTED WINNING SCORE, recorded so it can finally be scored.
+        #
+        # On 10 December this was never stored, so the miss was only found by
+        # rebuilding the slate after the fact: the simulation put the median
+        # winning score at 124.1 and the contest was won with 77.30, which
+        # its own distribution rated at the 1.8th percentile. Four showdown
+        # winners are now on file at 77.30, 81.48, 96.70 and 117.57, a mean
+        # of 93.3. One rebuilt slate cannot say whether the simulation runs
+        # high in general. Storing the prediction every week can, and costs
+        # nothing because the solver already computes it per trial and threw
+        # it away.
+        "winScore": ({"p10": round(float(np.percentile(win_scores, 10)), 1),
+                      "median": round(float(np.median(win_scores)), 1),
+                      "p90": round(float(np.percentile(win_scores, 90)), 1),
+                      "scoredWinners": [77.30, 81.48, 96.70, 117.57]}
+                     if win_scores else None),
         "shapes": [{"shape": s, "wins": w, "pWin": w / solved}
                    for s, w in shape_wins.most_common()],
         "splits": [{"split": s, "wins": w, "pWin": w / solved}
@@ -821,11 +873,12 @@ def main():
     anchors = anchor_counts()
     volume = volume_counts()
     kickers = kicker_markets()
+    team_tds = bp.team_touchdowns(_res)
     log(f"kicker markets found for {len(kickers)} kicker(s)")
 
     results = []
     for slate in slates:
-        r = solve_slate(slate, sims, args, anchors, kickers, volume)
+        r = solve_slate(slate, sims, args, anchors, kickers, volume, team_tds)
         if r:
             results.append(r)
     if not results:

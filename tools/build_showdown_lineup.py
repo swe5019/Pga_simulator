@@ -119,7 +119,8 @@ def main():
     sims, _res = bp.player_scores(args.trials, "dk")
     pool, teams = ds.build_pool(slate, sims, ds.anchor_counts(),
                                 ds.kicker_markets(), trials=args.trials,
-                                volume=ds.volume_counts())
+                                volume=ds.volume_counts(),
+                                team_tds=bp.team_touchdowns(_res))
     if not pool or len(pool) < ds.ROSTER:
         log("not enough projectable players")
         return 1

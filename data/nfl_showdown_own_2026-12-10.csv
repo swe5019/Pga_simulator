@@ -1,0 +1,88 @@
+# COVERAGE: this capture lists the players carrying meaningful ownership.
+# The rest of the slate is minimal and was deliberately not transcribed, so
+# the captain column sums to 50.5% rather than 100% and the flex column to
+# 438.6% rather than 500%. Score a model against it by predicting over the
+# WHOLE slate pool, which the FLEX rows give, and then comparing only the
+# players listed here. Tommy DeVito and Cody White are not in the capture,
+# so their scores are unknown.
+#
+# Field exposure, DraftKings NFL Showdown, MIN at NE, Wednesday night
+# 10 December 2026. 625,329 entries. Final MIN 10, NE 9.
+#
+# A 19-POINT GAME. This is the lowest-scoring slate on file by a wide margin:
+# the contest was won with 77.30 points, against 117.57, 96.70 and 81.48 on
+# the three showdowns before it.
+#
+# WHAT THIS CONTEST SETTLED, and it is the clearest result this project has
+# produced. Three separate failures, each measurable.
+#
+# 1. THE CHALK CAPTAIN WAS UNDER-CALLED FOR THE TENTH TIME IN TEN.
+#
+#       Justin Jefferson captain     modelled 17.8%   ACTUAL 30.3%   -12.5
+#       Rhamondre Stevenson captain  modelled 12.2%   ACTUAL 14.1%    -1.9
+#       Jordan Mason captain         modelled  6.8%   ACTUAL  4.3%    +2.5
+#       Patriots captain             modelled  0.9%   ACTUAL  1.3%    -0.4
+#
+#    Jefferson is the model's own number one captain, which is exactly where
+#    every one of these misses has lived. 30.3% is the second highest captain
+#    ownership on file. The user declined to captain him on the grounds that
+#    the modelled figure could not be trusted at rank 1, and the user was
+#    right by 12.5 points.
+#
+# 2. CAPTAINING HIM WAS STILL CORRECT. Jefferson scored 22.95 as captain, the
+#    most of any captain on the board, and took 99.8% of the top 1%. Every
+#    one of the twelve lineups that beat the winner captained him. Avoiding a
+#    player because his ownership is misprojected is not the same as avoiding
+#    him because he will not score, and this slate separates the two.
+#
+# 3. THE WINNING STRUCTURE WAS TWO DEFENCES AND A KICKER. The winner put
+#    41.00 of its 77.30 points, 53%, into NE DST, MIN DST and Andy Borregales,
+#    costing $12,800 of $50,000 between them. All five of the best lineups in
+#    hindsight hold all three of those players. In a 10-9 game the drives that
+#    would be touchdowns become field goals, so the kicker and both defences
+#    are paid by the same event.
+#
+#    The simulation half knows this. Its two defences do rise together in its
+#    lowest-scoring games, +4.00 and +3.33 above their means, and both carry
+#    about -0.35 against total skill points. Its KICKERS do not: the New
+#    England kicker correlates +0.03 with total skill points and goes DOWN
+#    0.52 in the worst 5% of games. The sign is wrong. Borregales scored
+#    12.00. This is the defect that cost the slate and it is recorded in
+#    PROCESS.md.
+#
+# Columns: all = share of entries, top20/top10/top1 = share within that tier.
+slot,player,pos,team,salary,points,all,top20,top10,top1
+FLEX,Kirk Cousins,QB,MIN,9600,7.54,64.0,63.0,67.7,69.8
+FLEX,Justin Jefferson,WR,MIN,11000,15.30,51.4,58.9,51.0,7.5
+FLEX,Rhamondre Stevenson,RB,NE,9400,7.50,49.0,46.7,48.6,33.3
+FLEX,Minnesota Defense,DST,MIN,4200,11.00,37.5,61.1,69.1,93.7
+FLEX,Will Reichard,K,MIN,5000,6.00,31.2,32.5,25.6,0.3
+FLEX,T.J. Hockenson,TE,MIN,7000,9.80,30.5,35.9,34.0,59.2
+FLEX,Aaron Jones,RB,MIN,8400,9.70,23.5,27.1,31.2,43.5
+FLEX,Jordan Addison,WR,MIN,6600,10.00,20.3,24.0,24.4,31.7
+FLEX,Jordan Mason,RB,MIN,7400,11.00,19.8,30.2,35.5,67.2
+FLEX,Mack Hollins,WR,NE,6200,3.40,19.4,6.3,1.7,0.0
+FLEX,Eli Raridon,TE,NE,4400,0.00,18.7,0.3,0.0,0.0
+FLEX,Andy Borregales,K,NE,4800,12.00,18.7,37.6,56.0,64.3
+FLEX,Hunter Henry,TE,NE,5400,7.30,16.5,21.5,16.6,0.3
+FLEX,New England Defense,DST,NE,3800,12.00,14.3,23.6,30.8,58.4
+FLEX,DeMario Douglas,WR,NE,6800,8.10,13.5,14.9,12.0,1.4
+FLEX,Romeo Doubs,WR,NE,5800,9.40,10.3,14.3,15.3,6.0
+CPT,Justin Jefferson,WR,MIN,16500,22.95,30.3,40.1,52.9,99.8
+CPT,Rhamondre Stevenson,RB,NE,14100,11.25,14.1,8.3,8.3,0.0
+CPT,Jordan Mason,RB,MIN,11100,16.50,4.3,6.3,6.4,1.4
+CPT,New England Defense,DST,NE,5700,18.00,1.3,2.0,2.9,5.0
+CPT,Andy Borregales,K,NE,7200,18.00,0.5,1.1,1.0,0.8
+#
+# THE TOP OF THE BOARD IN HINDSIGHT, over the 16 players whose scores this
+# capture records. A floor on the true optimum, since DeVito and Cody White
+# are missing.
+#
+#   78.95  $43,300  CPT Jefferson | MIN DST, Addison, Mason, Borregales, NE DST
+#   78.75  $43,700  CPT Jefferson | MIN DST, Hockenson, Mason, Borregales, NE DST
+#   78.65  $45,100  CPT Jefferson | MIN DST, Jones, Mason, Borregales, NE DST
+#   78.35  $42,500  CPT Jefferson | MIN DST, Mason, Borregales, NE DST, Doubs
+#   77.75  $46,100  CPT Jefferson | Hockenson, Addison, Mason, Borregales, NE DST
+#
+# Every one captains Jefferson. Every one holds Borregales and NE DST. None
+# spends more than $46,100 of the $50,000 cap.

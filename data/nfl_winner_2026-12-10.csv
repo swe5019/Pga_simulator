@@ -1,0 +1,60 @@
+# Winning lineup, DraftKings NFL Showdown, MIN at NE, Wednesday night
+# 10 December 2026. gundabear, first place, $250,000. 625,329 entries.
+#
+# UNIQUE: 0 duplicates. That is now twice in a row, after eight straight
+# showdowns whose winners carried 1 to 32 duplicates.
+#
+# $39,700 of $50,000, 77.30 points, 148.9% summed ownership,
+# 2 team stacks, 1 game stack, 4-2 toward Minnesota.
+# Final MIN 10, NE 9.
+#
+# $10,300 LEFT UNSPENT, 20.6% of the cap. The three showdown winners before
+# this one left $1,100, $1,300 and $3,600. Summed ownership across the same
+# four runs 166.3%, 161.3%, 156.9%, 148.9%. Four points is not a trend, but
+# this project's builder pushes toward the cap by construction and its
+# ownership band starts at 150%, so this winner was outside the band and
+# would never have been shown.
+#
+# THE SHAPE IS A 19-POINT GAME, and three of the six roster spots are not
+# skill players. NE DST captained (18.00), MIN DST (11.00) and Borregales
+# (12.00) are 41.00 of the 77.30, 53% of the lineup's points, from $12,800.
+# In a game decided 10-9 the drives that would be touchdowns become field
+# goals, so the kicker and both defences are paid by one event. The two
+# Vikings skill players, Mason 11.00 and Addison 10.00, are the cheap end of
+# the offence that did score; Jefferson at 15.30 is the one expensive piece.
+#
+# `own` is ownership for that SLOT: the captain line is captain ownership,
+# summing to 100% across the slate, the flex lines are flex ownership,
+# summing to 500%. Different markets; never add them together.
+slot,player,pos,team,salary,own,points
+CPT,New England Defense,DST,NE,5700,1.3,18.00
+FLEX,Justin Jefferson,WR,MIN,11000,51.4,15.30
+FLEX,Jordan Mason,RB,MIN,7400,19.8,11.00
+FLEX,Jordan Addison,WR,MIN,6600,20.3,10.00
+FLEX,Andy Borregales,K,NE,4800,18.7,12.00
+FLEX,Minnesota Defense,DST,MIN,4200,37.5,11.00
+#
+# WHAT THIS PROJECT ENTERED, for the record:
+#   CPT  Kirk Cousins        14400  not captured   11.31
+#   FLEX Justin Jefferson    11000  51.4           15.30
+#   FLEX Rhamondre Stevenson  9400  49.0            7.50
+#   FLEX T.J. Hockenson       7000  30.5            9.80
+#   FLEX Jordan Addison       6600  20.3           10.00
+#   FLEX Cody White           1200  not captured   unknown
+#   $49,600, 157.2% modelled ownership, 53.91 points plus Cody White.
+#   Even a ten-point White leaves it 13.39 short of the winner.
+#
+# HOW THE JOINT SCORER RATED THE TWO. Our entry ranked 7th of 433,408 legal
+# lineups. The winner ranked 164,836th. That gap is not a miscalibrated
+# target: sweeping the target from 124.1 down through 65 never lifts the
+# winner above 71,587th, while the contest was won at 77.30. The simulation
+# simply gives those six players a mean of 67.2 against our 89.3, and it is
+# the mean that carries the ordering.
+#
+# THE SIMULATION NEVER SAW THE GAME. It put its median winning score at
+# 124.1 and the 10th percentile at 94.0. The contest was won at 77.30, which
+# its own distribution rates at the 1.8th percentile. Four showdown winners
+# are now on file at 96.70, 81.48, 117.57 and 77.30, a mean of 93.3, and the
+# simulation's median for this one alone was 124.1. Predicted winning scores
+# are not currently stored, so this cannot yet be tested across slates. It
+# should be, and that is logged in PROCESS.md.

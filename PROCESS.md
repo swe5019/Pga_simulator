@@ -121,24 +121,57 @@ So the rule is not "avoid the crowd". It is: **the crowd costs you nothing
 when it is right, and everything when it is wrong.** You are not paid for
 being different, you are paid for being correct in a place few others were.
 
-### Showdown: eight contests
+### Showdown: ten contests
 
-| | 8 Nov | 9 Nov | 13 Nov | 15 Nov | 16 Nov | 19 Nov | 3 Dec | 6 Dec |
-|---|---|---|---|---|---|---|---|---|
-| Captain | Irving (RB) | Cook (RB) | Likely (TE) | Chase (WR) | Hampton (RB) | **Stroud (QB)** | Downs (WR) | **Rudolph (QB)** |
-| Captain own | 9.7% | 13.0% | 14.3% | 20.1% | 33.3% | — | **5.3%** | **3.0%** |
-| Total ownership | 169.6% | 166.1% | 151.3% | 149.6% | 175.0% | **189.4%** | 166.3% | 161.3% |
-| Duplicates | 32 | 13 | 1 | 8 | 11 | 11 | 3 | 9 |
-| Team split | 3-3 | 5-1 | 4-2 | 4-2 | 4-2 | 5-1 | 4-2 | 4-2 |
+| | 8 Nov | 9 Nov | 13 Nov | 15 Nov | 16 Nov | 19 Nov | 3 Dec | 6 Dec | 7 Dec | 10 Dec |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Captain | Irving (RB) | Cook (RB) | Likely (TE) | Chase (WR) | Hampton (RB) | **Stroud (QB)** | Downs (WR) | **Rudolph (QB)** | Charbonnet (RB) | **NE DST** |
+| Captain own | 9.7% | 13.0% | 14.3% | 20.1% | 33.3% | — | **5.3%** | **3.0%** | 20.3% | **1.3%** |
+| Total ownership | 169.6% | 166.1% | 151.3% | 149.6% | 175.0% | **189.4%** | 166.3% | 161.3% | 156.9% | **148.9%** |
+| Duplicates | 32 | 13 | 1 | 8 | 11 | 11 | 3 | 9 | **0** | **0** |
+| Team split | 3-3 | 5-1 | 4-2 | 4-2 | 4-2 | 5-1 | 4-2 | 4-2 | 4-2 | 4-2 |
 
-Summed ownership has now sat between **149.6% and 189.4%** on all eight.
-4-2 is five of eight.
+4-2 is seven of ten.
 
-**7 December broke the duplication finding.** The DAL at SEA winner was
-UNIQUE, 0 duplicates, at 156.9% summed ownership. Eight showdown winners had
-carried 1 to 32 duplicates and the file said "not one was a unique lineup".
-That now reads eight of nine. Uniqueness is not required on a showdown and
-it is not impossible either.
+**The ownership floor has moved and the builder has not.** Summed ownership
+read "149.6% to 189.4% on all eight"; the 10 December winner came in at
+**148.9%**, below it. `build_showdown_lineup.py` defaults to a 150% to 190%
+band, so that lineup was excluded before it was ever scored. The band is a
+description of nine contests being used as a constraint on the tenth, and it
+has now been wrong once. Widen it or justify it.
+
+**Both December Monday-and-after winners were UNIQUE.** 0 duplicates on
+7 and 10 December, after eight straight winners carrying 1 to 32. The file
+once said "not one was a unique lineup". That now reads eight of ten.
+
+**Winners are spending less of the cap, and the builder spends all of it.**
+$48,900, $48,700, $46,400, $39,700 over the four showdowns with full lineups
+on file. The 10 December winner left **$10,300 unspent, 20.6% of the cap**;
+this project's entry left $400. Four points in one direction is suggestive
+and not a finding, but the mechanism is real: a 19-point game has no use for
+an expensive skill player, and the solver's only pressure is to fill the cap.
+
+### Winning SCORES, and a calibration the simulation has never been scored on
+
+| | 3 Dec | 6 Dec | 7 Dec | 10 Dec |
+|---|---|---|---|---|
+| Won with | 96.70 | 81.48 | **117.57** | **77.30** |
+
+Mean 93.3. On 10 December the simulation put the median winning score at
+**124.1** with a 10th percentile of 94.0, and the contest was won with
+**77.30** — its own **1.8th percentile**.
+
+One rebuilt slate cannot establish that the simulation runs high in general,
+because the predicted winning score was never stored and the other three
+cannot be reconstructed. It is stored now, as `winScore` in
+`nfl_showdown_scenarios.json`, and printed every run. It costs nothing: the
+solver already computes the winning score in every trial and was throwing it
+away. Score it at eight slates.
+
+This matters beyond bookkeeping. `build_showdown_lineup.py` ranks lineups on
+P(score >= target) where target is the median of that distribution. If the
+distribution is centred 30 points high, every lineup is being ranked on the
+wrong question.
 
 ### A showdown lineup is a SCRIPT, not six good players
 
@@ -171,6 +204,56 @@ not a lineup.
 A late suggestion to swap the Seattle defence out for Cooper Kupp, on the
 reasoning that the defence fought the Dallas bring-back, would have cost a
 further **9.80 points**. That reasoning was backwards for a blowout.
+
+**10 December is the same lesson at the other extreme of the scoreboard.**
+MIN beat NE **10-9** and the contest was won with 77.30, the lowest on file.
+
+| Winner, 77.30 | | This project, 53.91 + White | |
+|---|---|---|---|
+| **CPT New England Defense** | **18.00** | CPT Kirk Cousins | 11.31 |
+| Justin Jefferson | 15.30 | Justin Jefferson | 15.30 |
+| **Andy Borregales (K)** | **12.00** | Rhamondre Stevenson | 7.50 |
+| **Minnesota Defense** | **11.00** | T.J. Hockenson | 9.80 |
+| Jordan Mason | 11.00 | Jordan Addison | 10.00 |
+| Jordan Addison | 10.00 | Cody White | unknown |
+
+**Two defences and a kicker: 41.00 of 77.30, 53% of the lineup, from
+$12,800.** All five of the best lineups in hindsight hold the kicker and a
+defence. In a 19-point game the drives that would be touchdowns become field
+goals, so **the kicker and BOTH defences are paid by one event.** That is the
+same structural claim as the blowout case, pointed the other way: in a
+shootout you want the two passing games, in a grind you want the two
+defences and whoever kicks.
+
+**The simulation could not see that lineup at any threshold, and the reason
+was a sign error.** Our entry ranked 7th of 433,408 legal lineups; the winner
+ranked 164,836th. Sweeping the target from 124.1 down through 65 never lifted
+the winner above 71,587th, so a miscalibrated target was not the cause.
+Kickers were drawn from an independent generator, so the New England kicker
+correlated **+0.03** with total skill points in the game and went **DOWN
+0.52** in the simulation's worst 5% of games. Borregales scored 12.00.
+
+Fixed on 10 December in `kicker_model.fg_rates`. A kicker's field goals and
+his own offence's touchdowns come out of the same drives, so they must move
+against each other; his extra points track the touchdowns. That is close to
+an identity and needs no history to assert. After the fix, measured on this
+slate's own pool:
+
+| | before | after |
+|---|---|---|
+| NE kicker vs total skill points | +0.03 | **−0.20** |
+| MIN kicker vs total skill points | — | **−0.24** |
+| NE kicker vs MIN defence | — | **+0.18** |
+| NE kicker in the worst 5% of games | −0.52 | **+1.16** |
+| MIN kicker in the worst 5% of games | +0.19 | **+2.52** |
+
+The same constant-field-goal bug was in the defence model:
+`opp_points = 7.0 * tds + 3.0 * FG_PER_GAME` gave every trial exactly 1.7
+field goals, so a defence that held an offence scoreless still conceded 5.1
+points. Both now call `fg_rates`, so the two models cannot disagree about one
+game. **The direction is structural; the size is `TD_FG_TRADE = 0.5`, a
+judgement no data in this repository can settle, and setting it to 0.0
+restores the old behaviour exactly.** Pinned by `test_kicker_coupling.py`.
 
 1. **The quarterback usually goes in the FLEX, but not always: 6 of 8.** On
    19 November C.J. Stroud was captained and won. The mechanism still holds
@@ -372,10 +455,28 @@ pooled over 94 captains, and on the two fullest captures 2.84 to 2.05 and
 2.13 to 1.97.
 
 **And the real defect is far worse than any of this suggested.** The chalk
-captain is UNDER-CALLED ON NINE SLATES OUT OF NINE, mean **-9.4 points**.
-Not two slates, not a tendency: every single one, same direction. A mean over
-twenty captains hides it completely, because fifteen of them sit at 0 to 5%
-and are trivial to predict.
+captain is UNDER-CALLED ON TEN SLATES OUT OF TEN. Not two slates, not a
+tendency: every single one, same direction. A mean over twenty captains hides
+it completely, because fifteen of them sit at 0 to 5% and are trivial to
+predict.
+
+**10 December made it ten.** Justin Jefferson, the model's own number one
+captain: modelled **17.8%**, actual **30.3%**, a miss of **-12.5** and the
+second highest captain ownership on file. The user declined to captain him
+on the grounds that a figure at rank 1 could not be trusted, and was right by
+12.5 points.
+
+**But that slate also draws the distinction this section had been blurring.**
+Captaining Jefferson was CORRECT. He scored 22.95, the most of any captain on
+the board, and took **99.8% of the top 1%**; every one of the twelve lineups
+that beat the winner captained him. The winner reached first place from the
+remaining 0.2%, on a 10-9 game nobody could have required.
+
+So: **a misprojected ownership figure is a reason to distrust the number, not
+a reason to avoid the player.** Those are different decisions and only the
+first is supported. Fading the model's top captain on principle would have
+given up the best captain on the board. What the bias justifies is refusing
+to *price* a lineup off that figure, nothing more.
 
 **DO NOT GIVE A RANGE FOR A CAPTAIN'S OWNERSHIP OFF THIS MODEL.** On
 7 December the user asked whether Charbonnet would come in above his
@@ -389,7 +490,7 @@ instinct was right and the model's defence of itself was wrong.
 The error at rank 7 is now **-3.6 mean and -17.3 at worst**, where before
 that slate it read -0.8 and -5.3. Twenty-two observations of a quiet rank
 said nothing about the twenty-third. Quote the number, say it has been low
-on nine of nine, and give no interval.
+on ten of ten, and give no interval.
 
 **Replicated on 6 December**, HOU at PIT: 4.93 on the five most expensive,
 1.87 on the next five, 1.10 on the rest. Two slates, same shape, error at the
@@ -803,12 +904,24 @@ score.
 
 Add up every slot's modelled ownership.
 
-- **Showdown**: the five winners landed between 149.6% and 175.0%. Outside
-  that band, ask why. On 19 November a build whose captain was owned 0.5%
+- **Showdown**: ten winners have landed between **148.9% and 189.4%**.
+  Outside that, ask why. On 19 November a build whose captain was owned 0.5%
   priced out at 198.3% once the flex was counted, because its five other slots
   were the most crowded in the game. It looked contrarian and was the opposite.
+  The floor moved on 10 December, so treat the band as a description that has
+  already been broken once rather than as a rule. `build_showdown_lineup.py`
+  enforces 150% to 190% by default and would have excluded that winner.
 - **Main slate**: two winners at 90.6% and 161.4%. No band yet. Use the number
   to catch an accident, not to hit a target.
+
+**Then price the SCRIPT, not just the ownership.** Four showdowns on file
+were won at 96.70, 81.48, 117.57 and 77.30, and the two extremes wanted
+opposite rosters: the 36-10 blowout paid the winning team's back and defence
+plus the losing team's passing game, the 10-9 grind paid both defences and a
+kicker. Read the simulation's own winning-score distribution, now printed on
+every run and stored as `winScore`, and check your six against the end of it
+you are actually targeting. **On 10 December that distribution was itself
+30 points high**, so treat its median as a number under test, not a given.
 
 ### Step 6. Capture the result
 
@@ -833,3 +946,9 @@ it: +0.41 at game level against +0.13 for the best player-level number anyone
 here has found. Go three deep with real correlation. Take whoever those games
 hand you, chalk included. Be different in one place, not six. Add up the
 ownership before you lock.
+
+On a showdown, pick the SCRIPT first and the players second. A blowout pays
+the winning team's runner and defence plus the losing team's passing game; a
+grind pays both defences and whoever kicks. Six good players is not a lineup.
+And when a model's number has been wrong ten times in the same direction,
+distrust the number — that is not the same as avoiding the player.

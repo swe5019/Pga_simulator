@@ -88,9 +88,19 @@ same guard the ownership models use applies: see flex_ownership.is_rostered.
 """
 import math
 
+import numpy as np
+
 # DraftKings showdown kicker scoring.
 FG_BASE = 3.0
 XP_VALUE = 1.0
+
+# Share of a marginal touchdown that comes out of a drive which would
+# otherwise have ended in a field goal. See fg_rates: this is what couples a
+# kicker to his own offence, so that a grind pays him and a touchdown binge
+# does not. The sign is structural, the size is a judgement, and nothing in
+# this repository can fit it because no kicker history has ever been
+# ingested. Setting it to 0.0 restores the independent kicker exactly.
+TD_FG_TRADE = 0.5
 
 # Expected DraftKings bonus per field goal made, above the book's flat 3.
 # Set so the projection is unbiased over the nine captured kickers. See the
@@ -203,17 +213,59 @@ def projected_points(markets):
     return (FG_BASE + BONUS_PER_FG) * fg + XP_VALUE * xp, src
 
 
-def sample_points(rng, markets, trials):
+def fg_rates(fg, tds, trade=TD_FG_TRADE):
+    """Per-trial field goal rates for a kicker whose offence scored `tds`.
+
+    A kicker's field goals and his own offence's touchdowns come out of the
+    SAME drives. A drive that reaches scoring range ends as a touchdown, a
+    field goal, or nothing, so a trial in which the offence finishes more
+    drives in the end zone is a trial with fewer field goals, and the other
+    way round. That is close to an identity and needs no history to assert.
+
+    `trade` is the share of a marginal touchdown taken from a drive that
+    would otherwise have been a field goal. It is the one judgement here:
+    0.5 says half. The DIRECTION is structural, the MAGNITUDE is a guess,
+    and it is a named constant so it can be fitted the day kicker history
+    exists. Returns a rate per trial whose mean is exactly `fg`, so the
+    book's own expectation survives untouched.
+    """
+    tds = np.asarray(tds, dtype=float)
+    rate = np.maximum(fg - trade * (tds - tds.mean()), 0.0)
+    m = rate.mean()
+    return rate * (fg / m) if m > 0 else np.full(len(tds), fg)
+
+
+def sample_points(rng, markets, trials, tds=None):
     """A simulated DK score per trial, for the showdown solver.
 
     Returns None when the kicker is unpriced, so a caller can leave him out
     rather than invent a distribution for him.
+
+    `tds` is his own offence's simulated touchdowns per trial. Pass it and
+    the kicker is COUPLED to the game: field goals rise when the offence
+    stalls, extra points track the touchdowns it does score. Leave it out
+    and he is drawn independently, which is what this model did until
+    10 December 2026 and which got the sign backwards. On that night MIN
+    beat NE 10-9, Andy Borregales scored 12.00, and the winning entry took
+    both defences and him for 53% of its points. The simulation had the New
+    England kicker at +0.03 against total skill points and DOWN 0.52 in its
+    worst 5% of games, so it could not see that lineup at any threshold.
     """
     fg, xp, _src = expectations(markets)
     if fg is None:
         return None
-    n_fg = rng.poisson(fg, trials)
-    n_xp = rng.poisson(xp, trials)
+    if tds is None:
+        n_fg = rng.poisson(fg, trials)
+        n_xp = rng.poisson(xp, trials)
+    else:
+        tds = np.asarray(tds, dtype=float)[:trials]
+        n_fg = rng.poisson(fg_rates(fg, tds))
+        # Extra points ARE touchdowns, one for one, bar two-point tries and
+        # the scores a kicker's own offence did not produce. Scale the
+        # offence's touchdowns onto the market's expected XP count so the
+        # book still sets the mean and the simulation sets the shape.
+        m = tds.mean()
+        n_xp = rng.poisson(tds * (xp / m) if m > 0 else np.full(trials, xp))
     out = n_xp * XP_VALUE
     probs = [p for p, _v in DIST_MIX]
     vals = [v for _p, v in DIST_MIX]
