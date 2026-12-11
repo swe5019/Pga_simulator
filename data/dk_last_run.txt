@@ -1,5 +1,5 @@
-DK run at 2026-12-07T20:34:53Z — failure
-run: 47913003111  event: workflow_dispatch
+DK run at 2026-12-11T00:17:24Z — failure
+run: 48680205156  event: workflow_dispatch
 inputs: tournament='' date='' dg='' contest='' auto='' list=''
 ---- output (tail 400) ----
 DK_TOURNAMENT and DK_DATE are required (or set DK_AUTO=1)
