@@ -146,6 +146,45 @@ MIN_PRICED_PER_TEAM = 8
 # The relative spacing between the three contest types is unchanged, because
 # nothing has been measured about how they differ from each other: only their
 # common scale was wrong. Refit the multiplier as more contests land.
+#
+# A FURTHER x1.60 WAS FITTED ON 12 DECEMBER AND REVERTED THE SAME DAY. The
+# measurement was confounded and the reasoning is kept here so it is not
+# repeated.
+#
+# Five main slates have both a pre-lock projection in data/ownership_history
+# and a transcribed capture. Pooling all five, the regression of actual
+# ownership on projected has slope 0.519 and leave-one-slate-out picks
+# 1.51, 1.62, 1.62, 1.66, 1.62, which looks exactly like the independent
+# agreement the x1.40 shipped on, pooled error 4.605 to 3.804.
+#
+# IT IS AN ARTEFACT OF WHEN THE ARCHIVES WERE WRITTEN. The 8, 15 and 22
+# November files were built BEFORE the x1.40 went in, so they hold the old
+# cold softmax: Emmett Johnson at 75.0%, Joe Milton at 74.2%. They are 270
+# of the 409 matched players, so a fit pooled over all five mostly
+# re-derives a rise that has already shipped. Split by era:
+#
+#     pre-change  (08, 15, 22 Nov)   best multiplier 1.66
+#     post-change (29 Nov, 06 Dec)   best multiplier 1.18
+#
+# and the two post-change slates disagree with each other, 1.18 and 1.48.
+# Applying the pooled 1.60 to them is worth only 4.632 to 4.466, not the
+# 0.801 the pooled figure advertised, and test_ownership_calibration, which
+# REBUILDS the model from archived boards rather than transforming archived
+# percentages, gets worse under it: 3.25 to 3.65.
+#
+# So the shipped temperature may still be slightly cold, somewhere around
+# x1.2, but two slates that disagree is not a measurement. What is needed is
+# boards archived for 29 November and 6 December, which do not exist:
+# data/boards stops at 22 November, which is why the calibration test can
+# only ever see the pre-change era. Fix the archiving, collect three
+# post-change slates, then refit.
+#
+# One thing IS settled, and it is a trap worth naming. Binning the error by
+# ACTUAL ownership says the model under-calls chalk; binning by PROJECTED
+# ownership says it over-calls. Conditioning on the outcome makes any noisy
+# predictor look low at the top purely through regression to the mean, so
+# only the projected direction answers "when the model says 40%, what
+# happens". The same objection applies to the showdown captain finding.
 CONTESTS = {
     # Casual, one lineup, picks the obvious plays.
     "se": {"temp": 1.09, "ceil": 0.20,
@@ -659,6 +698,25 @@ def main():
     with open(sp, "w", encoding="utf-8") as f:
         json.dump(snap, f, separators=(",", ":"))
     log(f"archived projected ownership to {os.path.relpath(sp, ROOT)}")
+
+    # AND THE BOARD ITSELF, which is the input the ownership model actually
+    # consumes. Archiving the OUTPUT percentages is not enough to test a
+    # change to the model, because a percentage already has the old
+    # temperature baked into it. test_ownership_calibration rebuilds the
+    # model from a board and so measures the model as it stands today.
+    #
+    # Only three boards existed before 12 December, all written by hand for
+    # 8, 15 and 22 November, and all from BEFORE the temperature was raised
+    # x1.40 on 23 November. That froze the calibration test on an era the
+    # model has already left, and it is why a x1.60 rise fitted on the
+    # archived percentages looked like a 0.8 point win on five slates when
+    # it was mostly re-deriving the x1.40: see the note above CONTESTS.
+    bdir = os.path.join(DATA, "boards")
+    os.makedirs(bdir, exist_ok=True)
+    bp = os.path.join(bdir, f"board_{built[:10]}.json")
+    with open(bp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, separators=(",", ":"))
+    log(f"archived the board to {os.path.relpath(bp, ROOT)}")
 
     # Does the constraint hold. If quarterback ownership does not sum to 100
     # the normalisation is broken and every number on the page is wrong.

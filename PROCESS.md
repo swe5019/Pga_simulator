@@ -368,27 +368,65 @@ neutral, so there is no positional edge in that slot — only a player one.
 
 ### Main-slate winners are NOT reliably chalky, unlike showdown winners
 
-Do not carry finding 3 across formats. The three main-slate winners on file:
+Do not carry finding 3 across formats. The four main-slate winners on file:
 
 | | Total ownership | Points | Deepest game | Duplicates |
 |---|---|---|---|---|
 | 8 Nov | **90.6%** | 221.38 | GB/NE x4 | 0 |
 | 22 Nov | **161.4%** | 219.30 | DAL/TEN x3 | 0 |
 | 29 Nov | **109.5%** | 217.64 | BAL/HOU x3 | 0 |
+| 6 Dec | **96.4%** | 213.30 | **WAS/TEN x2** | 0 |
 
 Across nine roster slots, 90.6% is an average of 10% per player: genuinely
-contrarian. 161.4% is about 18%: moderately chalky. 109.5% is back to 12%.
-Three observations spread over a 70-point range are not a band, and the
-showdown band does not transfer. **Stop looking for a target ownership
-number on main slates.**
+contrarian. 161.4% is about 18%: moderately chalky. Four observations spread
+over a 70-point range are not a band, and the showdown band does not
+transfer. **Stop looking for a target ownership number on main slates.**
 
-The other two columns are the ones that repeat. Three for three, the winner
-was **unique** and went **three or more deep in a single game**. Those are
-what to build toward; summed ownership is an output, not a target.
+**6 December broke the depth finding.** Three for three the winner had gone
+three or more deep in one game. The $1,000,000 winner on 6 December went
+**two**, Cam Ward with Carnell Tate, and spread the other seven slots across
+seven more games. That is now three of four, and the exception took the
+largest prize on file. Depth is a way to win, not a requirement.
 
-Note also how little the winning score moved: 221.38, 219.30, 217.64, across
-slates of 9 to 11 games. That is a far tighter number than the ownership, and
-it is the one worth treating as a target when pricing a lineup (Step 5).
+What it did instead was buy two cheap receivers who massively beat their
+price: Pat Bryant at $3,900 scored 34.50 on 1.4% ownership, Carnell Tate at
+$6,000 scored 33.70 on 3.8%. The game-stack panel agrees that depth was not
+the route: the best field share for any three-plus stack on the slate was
+0.7%, and it took 0.3% of the top 1%.
+
+Uniqueness is now **four for four** and is the one column that has never
+broken.
+
+Note also how little the winning score moved: 221.38, 219.30, 217.64, 213.30,
+across slates of 9 to 11 games. **An eight point range against a 70 point
+ownership range.** That is the number worth treating as a target when pricing
+a lineup (Step 5).
+
+### Bin by what the MODEL said, never by what happened
+
+This is a methodology rule and it is here because this project got it wrong
+on 12 December and nearly shipped a change off it.
+
+Five main slates now have both a pre-lock projection in
+`data/ownership_history` and a transcribed capture, 409 matched players.
+Grouping the error by **actual** ownership says the model under-calls chalk,
+a clean monotone gradient from −5.4 at 30%+ to +0.8 below 5%. Grouping the
+same 409 rows by **projected** ownership says the opposite: +21.8 at 30%+,
+−2.3 below 5%.
+
+Both tables are arithmetically correct. Only the second one answers a
+question you can act on. **Conditioning on the outcome makes any noisy
+predictor look low at the top**, because a player who actually came in at 40%
+was partly lucky to get there, so this is regression to the mean and not a
+bias. Before reporting that a model is biased somewhere, check which variable
+the bin was cut on.
+
+**This objection applies to the showdown captain finding too.** "The chalk
+captain is under-called on ten of ten" selects the captain by his ACTUAL
+ownership, which is the contaminated direction. The finding may survive,
+because ten of ten in one direction is a lot to explain by regression alone
+and the misses are large, but it has not been tested the clean way. Do that
+before building anything else on it.
 
 ### The edge has two halves and they fail independently
 
@@ -790,12 +828,24 @@ part that inverted.
 ### Step 2. Go three deep in it, minimum
 
 Two is not enough: 2-man stacks return 1.5x to 3.2x and that is before the
-selection bias is taken out. Three is the threshold in every dataset, and both
-main-slate winners went three or four.
+selection bias is taken out. Three is the threshold in every dataset, and
+three of the four main-slate winners went three or four.
 
 Get the correlation right, not just the count: quarterback plus his own pass
 catchers plus a bring-back from the other side. Prescott + Lamb + Pickens
 returned 9.4x; Prescott + Spann-Ford + Lamb returned 3.7x. Same depth.
+
+**But it is a default, not a law, and 6 December is the counterexample.**
+That $1,000,000 winner went two deep and spread the rest over seven games.
+The slate is the reason: no deep stack worked on it at all, the best field
+share for any three-plus combination being 0.7% for 0.3% of the top 1%.
+What won instead was two sub-4%-owned receivers at $3,900 and $6,000 who
+each scored over 33.
+
+So the rule behind the rule is **correlated upside per dollar**, and depth is
+the usual way to buy it. When the slate offers cheap players with real roles
+and the stacks are all expensive, take the cheap players. Check the
+game-stack panel before assuming depth is available.
 
 ### Step 3. Do not try to out-pick the field one player at a time
 

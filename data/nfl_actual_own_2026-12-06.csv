@@ -1,0 +1,142 @@
+# Field exposure, DraftKings NFL main slate, Sunday 6 December 2026
+# (week 13 in the stats feed, DK draft group 157298, "Sun Dec 6 Main · 11 games").
+# $20 Fantasy Football Millionaire, $1,000,000 to first.
+#
+# COVERAGE: QB, RB, WR and TE panels are transcribed. There is no DST panel,
+# so the only defense here is the one the winner used. Ownership sums to
+# roughly 610% rather than 900%; score a model by predicting over the whole
+# slate and comparing only the players listed.
+#
+# TRANSCRIPTION VALIDATED against data/nfl_2026.json week 13: every score
+# rebuilds exactly from the box score under DraftKings scoring.
+#
+# WATCH OUT when you do that yourself. The feed's own `fp` column is NOT
+# DraftKings. tools/fetch_nfl.py:ppr_points charges -2 per interception and
+# -2 per fumble lost, where DK charges -1, and it omits the 100 rushing,
+# 100 receiving and 300 passing yard bonuses, which DK pays at 3 apiece. A
+# screenshot will therefore read up to 5 points ABOVE the feed for a
+# quarterback and 3 above for a receiver, and both numbers are right. The
+# projection pipeline is unaffected: it scores from its own SCORING table in
+# build_projections.py, never from this column. The only consumer of the
+# feed's `fp` is study_backup_qb.py, which uses it as a deviation from a
+# player's own mean, so a constant scoring difference largely cancels.
+#
+# WHAT THIS SLATE SETTLED
+#
+# 1. THE OWNERSHIP MODEL IS ROUGHLY TWICE AS SPREAD OUT AS REALITY, and this
+#    is the first slate where that could be measured properly, because five
+#    main slates now have both a pre-lock projection in data/ownership_history
+#    and a transcribed capture. Regressing actual on projected over 374
+#    player-slates gives a slope of 0.519. Binned by PROJECTED ownership:
+#
+#      projected 30%+        n=19   mean projected 46.8   actual 25.1
+#      projected 20 to 30%   n=14                  24.3          18.9
+#      projected 10 to 20%   n=37                  14.2          14.0
+#      projected 5 to 10%    n=65                   7.2           8.3
+#      projected under 5%    n=239                  2.1           4.4
+#
+#    18 of the 19 players projected at 30% or more were over-called. Dropping
+#    the three worst still leaves a bias of +17.3, and dropping that entire
+#    bin still leaves a slope of 0.715. This is a global miscalibration, not
+#    a few broken projections.
+#
+#    BIN BY ACTUAL OWNERSHIP INSTEAD AND THE SIGN FLIPS, which is a trap this
+#    project walked into before writing it down. Conditioning on the outcome
+#    makes any noisy predictor look low at the top, purely by regression to
+#    the mean. The projected-ownership direction is the one that is not
+#    confounded. The same objection applies to the showdown captain finding
+#    and is recorded in PROCESS.md.
+#
+# 2. JUSTIN JEFFERSON IS THE CLEANEST LEVERAGE HIT ON FILE. 9.7% owned, 43.90
+#    points, and 72.7% OF THE TOP 1%, a 7.5x ratio. The model projected him
+#    at 24.3%, so it was wrong by 14.6 points in the direction that would have
+#    talked a builder OUT of the best play on the board. Being wrong about
+#    ownership costs money even when the player is correctly projected.
+#
+# Columns: all = share of entries, top20/top10/top1 = share within that tier.
+player,pos,team,salary,points,all,top20,top10,top1
+Joe Milton,QB,PHI,5100,11.80,18.8,8.4,6.0,2.1
+Jared Goff,QB,DET,6100,15.32,16.4,4.5,2.8,1.3
+Jordan Love,QB,GB,6000,27.76,9.1,19.6,21.1,20.6
+Josh Allen,QB,BUF,7200,22.68,6.7,6.9,6.2,4.9
+Brock Purdy,QB,SF,6900,32.32,6.7,11.4,11.4,8.7
+Spencer Rattler,QB,NO,4000,14.06,6.3,4.0,3.2,1.9
+Kirk Cousins,QB,MIN,5800,25.68,5.7,18.2,23.6,35.7
+Michael Penix,QB,ATL,5100,0.00,5.5,1.1,0.5,0.3
+Jayden Daniels,QB,WAS,6300,0.40,4.6,0.4,0.3,0.0
+Baker Mayfield,QB,TB,5000,20.36,3.8,4.5,4.2,3.1
+Cam Ward,QB,TEN,5700,26.10,3.4,6.7,7.0,8.5
+J.J. McCarthy,QB,NYG,5300,16.02,2.3,1.4,1.0,0.2
+Kedon Slovis,QB,ARI,4100,26.36,1.9,4.4,4.9,6.3
+Caleb Williams,QB,CHI,6600,21.16,1.6,1.8,1.5,1.3
+Bo Nix,QB,DEN,5500,22.42,1.4,2.2,2.3,2.5
+Shedeur Sanders,QB,CLE,4900,22.86,1.4,1.9,1.9,1.7
+Trevor Lawrence,QB,JAX,6500,13.56,1.2,0.3,0.2,0.0
+Joe Burrow,QB,CIN,7400,14.24,0.9,0.5,0.3,0.0
+Bryce Young,QB,CAR,5600,20.20,0.7,1.0,1.1,1.2
+Justin Herbert,QB,LAC,5200,6.96,0.6,0.3,0.3,0.1
+Andy Dalton,QB,ATL,4000,12.42,0.5,0.2,0.2,0.0
+Kyle McCord,QB,MIA,4400,10.78,0.1,0.1,0.0,0.0
+Jahmyr Gibbs,RB,DET,10000,23.50,36.0,30.7,27.5,23.9
+Bucky Irving,RB,TB,7600,20.80,35.6,39.8,38.8,38.1
+Bijan Robinson,RB,ATL,8000,15.20,27.0,21.7,19.2,13.8
+Tony Pollard,RB,TEN,6500,14.70,14.5,17.8,16.9,14.0
+Jonah Coleman,RB,DEN,7500,16.30,11.0,12.9,11.8,11.1
+Tyler Allgeier,RB,ARI,5200,24.80,8.9,28.6,33.6,43.3
+Devin Singletary,RB,NYG,4600,11.20,8.5,15.7,16.2,15.0
+Josh Jacobs,RB,GB,6000,10.70,8.4,9.3,8.8,6.0
+Christian McCaffrey,RB,SF,8800,24.80,5.9,8.5,8.9,8.4
+James Cook,RB,BUF,7700,14.30,5.8,6.3,6.0,5.3
+Chuba Hubbard,RB,CAR,7000,13.20,5.3,9.6,10.1,10.0
+Jacory Croskey-Merritt,RB,WAS,5600,11.90,4.7,5.7,5.8,5.2
+Rhamondre Stevenson,RB,NE,6200,15.60,4.5,7.7,7.8,8.4
+Travis Etienne,RB,NO,5400,16.40,2.8,5.3,5.8,7.1
+Saquon Barkley,RB,PHI,5600,26.80,2.8,8.8,10.6,18.3
+Omarion Hampton,RB,LAC,5800,4.90,2.6,2.0,1.6,1.1
+Chris Rodriguez,RB,JAX,6300,3.20,2.6,1.3,0.9,0.7
+D'Andre Swift,RB,CHI,6400,3.50,2.3,1.4,1.2,0.6
+Aaron Jones,RB,MIN,5700,16.80,2.0,2.8,2.7,2.9
+Jordan Mason,RB,MIN,5200,11.50,1.8,2.5,2.5,2.5
+Samaje Perine,RB,CIN,4600,6.70,1.1,1.4,1.3,0.9
+Ollie Gordon,RB,MIA,5900,5.60,1.1,0.9,0.8,0.7
+Drake London,WR,ATL,6500,22.80,26.5,27.7,27.7,23.9
+Amon-Ra St. Brown,WR,DET,7900,12.10,21.0,9.6,7.4,3.6
+Malachi Fields,WR,NYG,4100,4.40,19.6,14.3,11.5,6.4
+Mike Evans,WR,SF,5800,9.40,16.9,15.6,13.3,7.2
+Jameson Williams,WR,DET,5900,3.40,15.6,5.8,4.2,1.5
+Makai Lemon,WR,PHI,4300,5.10,14.4,8.9,7.0,2.5
+Emeka Egbuka,WR,TB,4900,10.70,13.3,12.7,11.7,8.4
+DeVonta Smith,WR,PHI,6600,16.00,12.5,9.9,8.7,6.1
+D.J. Moore,WR,BUF,5600,7.50,11.2,7.9,6.7,3.7
+Justin Jefferson,WR,MIN,8100,43.90,9.7,37.0,48.0,72.7
+Josh Cameron,WR,JAX,4400,3.50,9.4,5.5,4.4,1.9
+Matthew Golden,WR,GB,7000,28.60,7.8,18.2,20.0,21.4
+Stefon Diggs,WR,WAS,6100,6.00,7.1,2.6,2.1,1.2
+Khalil Shakir,WR,BUF,4600,20.00,7.1,12.5,13.0,13.0
+Christian Watson,WR,GB,7500,23.30,6.5,12.7,13.4,12.8
+Simi Fehoko,WR,ARI,3400,1.60,6.5,4.9,4.3,2.5
+Rome Odunze,WR,CHI,5200,32.90,5.9,13.7,15.0,21.7
+Ladd McConkey,WR,LAC,5000,20.20,5.5,8.5,8.9,10.8
+Jakobi Meyers,WR,JAX,5700,17.30,5.1,5.9,6.0,4.0
+Jordyn Tyson,WR,NO,4900,5.80,5.0,4.4,3.8,2.0
+Harrison Wallace,WR,ARI,3300,24.40,5.0,13.3,15.7,21.3
+Chris Olave,WR,NO,7200,1.90,4.9,1.4,0.9,0.3
+Keenan Allen,WR,SF,4300,22.90,4.5,10.1,11.1,13.9
+Carnell Tate,WR,TEN,6000,33.70,3.8,9.0,10.0,14.4
+Jordan Addison,WR,MIN,4600,6.10,3.8,6.7,6.9,5.3
+Ja'Marr Chase,WR,CIN,8600,32.20,2.8,4.6,4.7,5.7
+KC Concepcion,WR,CLE,5100,17.40,2.7,3.9,3.8,4.3
+Tetairoa McMillan,WR,CAR,6400,22.40,1.9,4.2,5.3,9.8
+Pat Bryant,WR,DEN,3900,34.50,1.4,5.4,6.9,16.2
+T.J. Hockenson,TE,MIN,4800,10.80,12.3,20.0,21.8,25.5
+Kyle Pitts,TE,ATL,4000,7.40,11.9,9.7,8.8,7.1
+Sam LaPorta,TE,DET,4500,5.30,10.9,7.7,6.7,4.8
+Cade Otton,TE,TB,3000,9.80,9.5,15.1,15.9,17.3
+Tucker Kraft,TE,GB,4700,3.70,5.2,5.9,5.4,3.9
+Greg Dulcich,TE,MIA,3400,4.00,5.0,4.5,4.1,3.9
+George Kittle,TE,SF,6300,14.80,4.1,6.4,6.3,4.8
+Isaiah Likely,TE,NYG,5600,18.70,3.4,5.3,5.2,4.4
+Eli Raridon,TE,NE,2800,14.10,2.6,5.5,6.4,8.3
+Dalton Kincaid,TE,BUF,4400,14.10,2.0,3.7,3.7,4.1
+Tommy Tremble,TE,CAR,2700,8.00,1.6,4.3,5.3,6.1
+New Orleans Defense,DST,NO,2300,3.00,1.9,,,

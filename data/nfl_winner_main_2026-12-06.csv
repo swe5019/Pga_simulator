@@ -1,0 +1,48 @@
+# Winning lineup, $20 NFL Fantasy Football Millionaire, Sunday 6 December
+# 2026 main slate (week 13, DK draft group 157298, 11 games).
+# jslade731, first place, $1,000,000.
+#
+# $50,000 of $50,000 spent exactly, 213.30 points, 96.4% summed ownership,
+# 0 duplicates, 1 team stack, 1 game stack.
+#
+# THIS BREAKS THE DEPTH FINDING, which had held three for three. Every main
+# slate winner on file had gone THREE OR MORE deep in a single game. This one
+# goes two: Cam Ward and Carnell Tate from WAS at TEN, and nothing else
+# doubles up except Tucker Kraft with the New Orleans defense, which is two
+# sides of GB at NO rather than a stack. Read as four slates, "three or more
+# deep" is now three of four, and the one exception won the largest prize on
+# file. Depth is a way to win, not a requirement.
+#
+# WHAT IT IS INSTEAD: eight different games in nine slots, and six players
+# who each beat their salary badly. Four of the nine were owned under 4%.
+#
+# THE WINNING SCORE BARELY MOVES. Four main slates: 221.38, 219.30, 217.64,
+# 213.30. An eight point range across slates of 9 to 11 games, against a
+# summed ownership range of 90.6% to 161.4%. The score is the number worth
+# treating as a target; the ownership is an output.
+#
+# `own` is the share of all entries holding that player.
+slot,player,pos,team,salary,own,points
+QB,Cam Ward,QB,TEN,5700,3.4,26.10
+RB,Bucky Irving,RB,TB,7600,35.6,20.80
+RB,Tyler Allgeier,RB,ARI,5200,8.9,24.80
+WR,Justin Jefferson,WR,MIN,8100,9.7,43.90
+WR,Drake London,WR,ATL,6500,26.5,22.80
+WR,Carnell Tate,WR,TEN,6000,3.8,33.70
+TE,Tucker Kraft,TE,GB,4700,5.2,3.70
+FLEX,Pat Bryant,WR,DEN,3900,1.4,34.50
+DST,New Orleans Defense,DST,NO,2300,1.9,3.00
+#
+# THE TWO SLOTS THAT DID THE WORK, both near the salary floor:
+#   Pat Bryant   $3,900   1.4% owned   34.50   16.2% of the top 1%
+#   Carnell Tate $6,000   3.8% owned   33.70   14.4% of the top 1%
+# Neither is a leverage play the project could have found from ownership
+# alone; both are cheap players who outscored their price by a factor of
+# five or more, which is the same thing the depth rule is a proxy for.
+#
+# AND THE BEST PLAY ON THE SLATE WAS MISPRICED BY OUR OWN MODEL. Justin
+# Jefferson went 9.7% owned to 72.7% of the top 1%, a 7.5x ratio and the
+# cleanest leverage hit on file. The pre-lock projection had him at 24.3%.
+# Had a builder trusted that figure he would have read Jefferson as chalk
+# and looked elsewhere. See the capture header for the calibration work this
+# slate made possible.
