@@ -454,13 +454,72 @@ steep and winner-take-most; the other is nearly flat. The field captains
 expensive skill players and flexes everybody else — a flexed quarterback
 averages 50.8% against 16 to 23% for every other position at comparable money.
 
+### Main-slate ownership RMSE, week by week
+
+**This is the number to watch.** Regenerate it with
+`python3 tools/score_ownership.py --markdown` after every capture and paste
+the result over the table below. Do not hand-edit the figures.
+
+| Slate | Source | n | **RMSE** | MSE | MAE | Bias |
+|---|---|---|---|---|---|---|
+| 2026-11-08 | board | 89 | **4.73** | 22.4 | 3.04 | -0.41 |
+| 2026-11-15 | board | 100 | **5.50** | 30.3 | 2.95 | -0.59 |
+| 2026-11-22 | board | 81 | **6.42** | 41.3 | 3.87 | -1.04 |
+| 2026-11-29 | archive | 57 | **7.24** | 52.5 | 4.91 | -1.96 |
+| 2026-12-06 | archive | 82 | **6.06** | 36.7 | 4.13 | -0.10 |
+| **Pooled** | | **409** | **5.93** | 35.1 | 3.66 | -0.73 |
+
+Predicting the slate average for everybody gives RMSE 8.35, so the model
+explains **49.7% of the variance** in ownership. RMSE is in ownership
+points, so 5.93 reads as "typically about six points off".
+
+**Why RMSE rather than the mean absolute error this file used to quote.**
+The error is not spread evenly, and the part that decides a lineup is the
+part a mean absolute error hides:
+
+| Actual ownership | n | RMSE | share of squared error |
+|---|---|---|---|
+| 30%+ | 12 | **18.14** | 27.5% |
+| 20 to 30% | 23 | 9.35 | 14.0% |
+| 10 to 20% | 64 | 7.28 | 23.6% |
+| 5 to 10% | 112 | 4.28 | 14.3% |
+| under 5% | 198 | 3.86 | 20.6% |
+
+Twelve players carry 27.5% of the squared error; the 310 owned under 10% are
+76% of the rows and 34.9% of it. Blow a call on the chalk and MAE barely
+moves. **Both are printed, but track RMSE.**
+
+**The Source column is not decoration.**
+- `board` re-scores `data/boards/board_<date>.json`, the model's INPUT as it
+  stood before lock, through today's `ownership()`. That row moves when the
+  model changes, which is what makes it a test of the model.
+- `archive` uses stored OUTPUT percentages, frozen at whatever model made
+  them. Those rows cannot answer "how would today's model do".
+
+On 12 December a temperature rise fitted on archived percentages looked
+worth 0.8 points across five slates and was reverted: three of the archives
+predated the 23 November temperature change, so the fit was largely
+re-deriving a rise that had already shipped. `build_nfl_slate.py` archives
+the board on every run from 12 December, so the archive rows should
+disappear over time. **Do not compare an archive row to a board row and call
+the difference a trend.**
+
+A rise from 4.73 to 7.24 across the five looks like drift and may not be:
+the first three are board rows and the last two are archive rows, and that
+confound cannot be separated until boards exist for 29 November and
+6 December, which they never will.
+
 ### How much to trust each model
 
 | Model | Mean error | Against baseline | Notes |
 |---|---|---|---|
-| Main-slate ownership | **3.25 pts** | 5.48 | 270 players, 3 contests, +0.75 correlation |
+| Main-slate ownership | **3.66 pts** MAE, **5.93** RMSE | 8.35 RMSE | 409 players, 5 contests; see the table above |
 | Showdown captain ownership | **3.4 pts** | 5.7 | 45 captains, 5 contests |
 | Showdown flex ownership | **7.5 pts** | 12.2 | 98 players, about a third of a typical value |
+
+The 3.25 main-slate figure quoted here before was MAE over the three board
+slates only, and `test_ownership_calibration.py` still pins that number on
+those three. Adding 29 November and 6 December takes MAE to 3.66.
 
 **The captain figure is an average over a board, and the board is mostly
 players nobody captains.** Scored on 3 December it came in at 2.85 over 22
@@ -976,8 +1035,9 @@ you are actually targeting. **On 10 December that distribution was itself
 ### Step 6. Capture the result
 
 Every contest you transcribe makes the next week's models measurably better.
-Three slates took the ownership model from 3.97 to 3.25 mean error. The
-highest-value things to capture, in order:
+Three slates took the ownership model from 3.97 to 3.25 mean absolute error,
+and five now put it at 5.93 RMSE. The highest-value things to capture, in
+order:
 
 1. Main-slate field exposure by position, with the top 20/10/1% columns.
 2. The winning lineup with per-player ownership.
@@ -985,6 +1045,21 @@ highest-value things to capture, in order:
 4. For showdowns, the captain market all the way down the tail — the low-owned
    rows are exactly the ones every capture so far has been missing, and the
    captain model's weakest point is how concentrated a market gets.
+
+**Then score it, in this order.** Both steps, every week.
+
+1. Check the transcription against the box scores before trusting a number
+   off it. Every score should rebuild exactly from `data/nfl_<season>.json`
+   under DraftKings scoring. Note that the feed's own `fp` column is NOT
+   DraftKings: `fetch_nfl.ppr_points` charges 2 per interception and per
+   fumble lost where DK charges 1, and omits the 100 and 300 yard bonuses,
+   so a screenshot legitimately reads up to 5 points above the feed for a
+   quarterback. A difference that is not 0, 3 or 6, or explained by a two
+   point conversion, is a transcription error.
+2. Run `python3 tools/score_ownership.py --markdown` and paste the result
+   over the RMSE table in Part 1. That table is the record of whether any of
+   this is working, and it is worthless if it is updated by hand or updated
+   late.
 
 ---
 

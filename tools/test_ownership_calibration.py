@@ -114,6 +114,31 @@ if allp:
        f"mean error {pooled:.2f} against {base:.2f} for predicting the "
        f"average, a {100 * (1 - pooled / base):.0f}% reduction")
 
+print("\nthe RMSE table in PROCESS.md is current")
+# PROCESS.md tracks RMSE week to week and the figures come from
+# tools/score_ownership.py. A table edited by hand, or left behind after a
+# model change, is worse than no table, so the pooled figure is checked
+# against a fresh run rather than trusted.
+try:
+    import subprocess
+    out = subprocess.run(
+        [sys.executable, os.path.join(HERE, "score_ownership.py"),
+         "--markdown"], capture_output=True, text=True, timeout=300)
+    live = [l for l in out.stdout.splitlines() if l.startswith("| **Pooled**")]
+    doc = open(os.path.join(os.path.dirname(HERE), "PROCESS.md"),
+               encoding="utf-8").read()
+    if not live:
+        ok(False, f"score_ownership.py produced no pooled row "
+                  f"(exit {out.returncode})")
+    else:
+        ok(live[0].strip() in doc,
+           f"the pooled row in PROCESS.md matches a fresh run. If this "
+           f"fails, run 'python3 tools/score_ownership.py --markdown' and "
+           f"paste the table over the one in Part 1.\n        live: "
+           f"{live[0].strip()}")
+except Exception as exc:                                  # noqa: BLE001
+    ok(False, f"could not check the PROCESS.md RMSE table: {exc}")
+
 print("\nthe temperatures are the fitted ones and keep their ordering")
 t = {k: v["temp"] for k, v in B.CONTESTS.items()}
 ok(t["se"] < t["hs"] < t["mme"],
