@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-11T05:53:38Z",
+ "updatedUtc": "2026-12-11T23:33:52Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 10,
-  "golfersMentioned": 8,
-  "news": 10,
+  "items": 8,
+  "golfersMentioned": 9,
+  "news": 8,
   "chatter": 0
  },
  "sources": [
@@ -138,43 +138,49 @@
  ],
  "mentions": [
   {
-   "name": "Michael Johnson",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
-   "name": "Chris Kirk",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
-   "name": "Harris English",
+   "name": "Troy Merritt",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Keith Mitchell",
+   "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Denny McCarthy",
+   "name": "Harry Hall",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Shad Tuten",
+   "name": "Taylor Moore",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Carson Young",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
    "name": "Justin Lower",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Sam Stevens",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Harris English",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -188,6 +194,73 @@
  ],
  "items": [
   {
+   "title": "Who Should I Start for Week 14? RJ Harvey, Nico Collins, Braelon Allen, Jaylen Waddle, Saquon Barkley, Jacory Croskey-Merritt, Khalil Shakir, Mike Evans, Raheim Sanders",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-rj-harvey-nico-collins-braelon-allen-jaylen-waddle-saquon-barkley-jacory-croskey-merritt-khalil-shakir-mike-evans-raheim-sanders/2018674",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 11 Dec 2026 22:31:16 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Troy Merritt"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 14? Rome Odunze, Chase Brown, Drake London, Kyren Williams, Rashee Rice, Pat Bryant, Garrett Wilson, Kyle Monangai, Emeka Egbuka, Josh Downs",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-rome-odunze-chase-brown-drake-london-kyren-williams-rashee-rice-pat-bryant-garrett-wilson-kyle-monangai-emeka-egbuka-josh-downs-2/2018643",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 11 Dec 2026 19:58:37 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 14? Ladd McConkey, Derrick Henry, Jalen Coker, DJ Moore, Travis Etienne Jr., Tetairoa McMillan, Breece Hall, Luther Burden III, Jakobi Meyers, Malik Nabers",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-ladd-mcconkey-derrick-henry-jalen-coker-dj-moore-travis-etienne-jr-tetairoa-mcmillan-breece-hall-luther-burden-iii-jakobi-meyers-malik-nabers-2/2018537",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 11 Dec 2026 19:56:57 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Harry Hall",
+    "Taylor Moore"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 14? Jayden Daniels, Cam Ward, Bryce Young, Brock Purdy, Malik Willis, Caleb Williams, Trevor Lawrence, Jordan Love, Joe Milton III, C.J. Stroud",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-jayden-daniels-cam-ward-bryce-young-brock-purdy-malik-willis-caleb-williams-trevor-lawrence-jordan-love-joe-milton-iii-c-j-stroud/2017633",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 11 Dec 2026 18:31:12 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Carson Young"
+   ]
+  },
+  {
+   "title": "Justin Thomas Announces Career News Days After Back Injury Scare",
+   "link": "https://sports.yahoo.com/golf/articles/justin-thomas-announces-career-news-135945236.html",
+   "summary": "Justin Thomas put together a competitive 2026 PGA Tour season despite working his way back from lower-back surgery. The American recorded 17 cuts in 18 starts, with two top-10 finishes and more than $4 million in earnings.Thomas tied for fourth at the PGA Championship after closing with a five-under-par 65. He also finished tied for [\u2026] The post Justin Thomas Announces Career News Days After Back ",
+   "published": "Fri, 11 Dec 2026 13:59:45 +0000",
+   "source": "Yahoo Golf",
+   "kind": "news",
+   "golfers": [
+    "Justin Lower"
+   ]
+  },
+  {
+   "title": "Spurs vs. Celtics Prediction: NBA Cup Odds, Picks and Best Bets",
+   "link": "https://vsin.com/nba/spurs-vs-celtics-prediction-nba-cup-odds-picks-and-best-bets/",
+   "summary": "The San Antonio Spurs and Boston Celtics meet at Hinkle Fieldhouse on Friday, December 11, for the Emirates NBA Cup final. There\u2019s no true home team in this matchup, but Brad Stevens, the Celtics\u2019 president of basketball operations, is a Butler legend who should get a warm welcome. It\u2019ll be interesting to see if the [&#8230;] The post Spurs vs. Celtics Prediction: NBA Cup Odds, Picks and Best Bets",
+   "published": "Fri, 11 Dec 2026 06:19:23 +0000",
+   "source": "VSiN",
+   "kind": "news",
+   "golfers": [
+    "Sam Stevens"
+   ]
+  },
+  {
    "title": "EPL Best Bets and Predictions December 12-13",
    "link": "https://vsin.com/soccer/epl-best-bets-and-predictions-december-12-13/",
    "summary": "EPL Best Bets and Predictions December 12-13 Here are my EPL best bets for this weekend&#8217;s matches. Arsenal vs. Bournemouth Sunday, 9:00 a.m. ET The sprint to the packed festive schedule continues to gather pace as we head into the 15th round of fixtures in the English Premier League. Despite four successive ties, Arsenal remains [&#8230;] The post EPL Best Bets and Predictions December 12-13",
@@ -196,94 +269,6 @@
    "kind": "news",
    "golfers": [
     "Harris English"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 14? DeVaughn Vele, Emmett Johnson, Tank Dell, Rico Dowdle, Omar Cooper Jr., Tre' Harris, Germie Bernard, Mike Washington Jr.",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-devaughn-vele-emmett-johnson-tank-dell-rico-dowdle-omar-cooper-jr-tre-harris-germie-bernard-mike-washington-jr/2017880",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Thu, 10 Dec 2026 21:16:14 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Michael Johnson"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 14? Makai Lemon, Adonai Mitchell, Tre Tucker, Sione Vaki, Jordyn Tyson, Xavier Hutchinson, Cam Skattebo, Emanuel Wilson, Treylon Burks, Josh Cameron",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-makai-lemon-adonai-mitchell-tre-tucker-sione-vaki-jordyn-tyson-xavier-hutchinson-cam-skattebo-emanuel-wilson-treylon-burks-josh-cameron/2017860",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Thu, 10 Dec 2026 21:10:30 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Keith Mitchell"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 14? Josh Allen, Joe Burrow, Patrick Mahomes II, Fernando Mendoza, Jacoby Brissett, Spencer Rattler, J.J. McCarthy, Mason Rudolph, Kyle McCord",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-josh-allen-joe-burrow-patrick-mahomes-ii-fernando-mendoza-jacoby-brissett-spencer-rattler-j-j-mccarthy-mason-rudolph-kyle-mccord/2017434",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Thu, 10 Dec 2026 21:04:54 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Denny McCarthy"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 14? Sam Roush, Juwan Johnson, Dallas Goedert, Colston Loveland, Brock Bowers, Mason Taylor, Michael Mayer, Gunnar Helm, Max Klare, Eli Raridon",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-sam-roush-juwan-johnson-dallas-goedert-colston-loveland-brock-bowers-mason-taylor-michael-mayer-gunnar-helm-max-klare-eli-raridon/2017472",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Thu, 10 Dec 2026 21:04:30 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Michael Johnson"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 14? Parker Washington, Bhayshul Tuten, Keenan Allen, Dylan Sampson, Deebo Samuel Sr., Denzel Boston, DK Metcalf, Konata Mumpfield, Justice Hill",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-14-parker-washington-bhayshul-tuten-keenan-allen-dylan-sampson-deebo-samuel-sr-denzel-boston-dk-metcalf-konata-mumpfield-justice-hill-2/2017625",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 14 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Thu, 10 Dec 2026 21:03:50 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Shad Tuten"
-   ]
-  },
-  {
-   "title": "QB Strength of Schedule Analysis - Fantasy Football Quarterback Matchups (2026)",
-   "link": "https://www.rotoballer.com/qb-strength-of-schedule-analysis-fantasy-football-quarterback-matchups-2026-3/2016433",
-   "summary": "The return of Kirk Cousins to the Minnesota Vikings has gone well so far, and he's in a good position [&#8230;]",
-   "published": "Thu, 10 Dec 2026 17:40:28 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Chris Kirk"
-   ]
-  },
-  {
-   "title": "College Basketball Picks for Thursday, December 10 from Adam Burke",
-   "link": "https://vsin.com/college-basketball/college-basketball-picks-for-thursday-december-10-from-adam-burke/",
-   "summary": "College Basketball Picks With exam weeks and a massive Saturday card, it\u2019s no surprise that both Thursday and Friday carry on the pattern that we\u2019ve seen this week with a limited number of games. There are only 15 lined games on the docket for today and four other Division I teams are playing lower-division opponents [&#8230;] The post College Basketball Picks for Thursday, December 10 from Adam B",
-   "published": "Thu, 10 Dec 2026 17:30:27 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Justin Lower"
-   ]
-  },
-  {
-   "title": "Vikings vs. Patriots TNF Best Bets: Kirk Cousins and Tommy DeVito Props",
-   "link": "https://vsin.com/the-vsin-daily/vikings-vs-patriots-tnf-best-bets-kirk-cousins-and-tommy-devito-props/",
-   "summary": "Will Mr. Dog or Pass take the Patriots? Dave Tuley isn\u2019t ready to call this the \u201cYear of the Favorite.\u201d Yes, NFL favorites went 35-18-1 ATS (66%) in Weeks 7\u201310. But Mr. Dog or Pass points out they\u2019re 96-85-9 ATS (53%) overall. \u201cEven though it seems like it\u2019s been a bloodbath it\u2019s not too out [&#8230;] The post Vikings vs. Patriots TNF Best Bets: Kirk Cousins and Tommy DeVito Props appeared first o",
-   "published": "Thu, 10 Dec 2026 03:52:57 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Chris Kirk"
    ]
   },
   {
