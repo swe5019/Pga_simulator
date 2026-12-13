@@ -463,15 +463,20 @@ the result over the table below. Do not hand-edit the figures.
 | Slate | Source | n | **RMSE** | MSE | MAE | Bias |
 |---|---|---|---|---|---|---|
 | 2026-11-08 | board | 89 | **4.73** | 22.4 | 3.04 | -0.41 |
-| 2026-11-15 | board | 100 | **5.50** | 30.3 | 2.95 | -0.59 |
+| 2026-11-15 | board | 100 | **5.44** | 29.6 | 2.94 | -0.45 |
 | 2026-11-22 | board | 81 | **6.42** | 41.3 | 3.87 | -1.04 |
 | 2026-11-29 | archive | 57 | **7.24** | 52.5 | 4.91 | -1.96 |
 | 2026-12-06 | archive | 82 | **6.06** | 36.7 | 4.13 | -0.10 |
-| **Pooled** | | **409** | **5.93** | 35.1 | 3.66 | -0.73 |
+| **Pooled** | | **409** | **5.91** | 35.0 | 3.66 | -0.70 |
 
 Predicting the slate average for everybody gives RMSE 8.35, so the model
-explains **49.7% of the variance** in ownership. RMSE is in ownership
-points, so 5.93 reads as "typically about six points off".
+explains **49.9% of the variance** in ownership. RMSE is in ownership
+points, so 5.91 reads as "typically about six points off".
+
+The 13 December ownership-cap fix moved only 15 November, 5.50 to 5.44,
+because that is the only archived board where anybody reached the cap. Its
+real effect is on live boards, where one blown projection used to deflate
+an entire position.
 
 **Why RMSE rather than the mean absolute error this file used to quote.**
 The error is not spread evenly, and the part that decides a lineup is the

@@ -213,11 +213,33 @@ else:
     ok(share >= 0.9,
        f"{len(kept)} of {len(hi)} players priced $7,000 or more keep a "
        f"projection ({share:.0%}, must stay at or above 90%)")
+    # An expensive player losing his market is normally a bug. It is NOT a
+    # bug when the injury report already says he may not play: the book
+    # pulling his lines is then the market agreeing, and dropping him is
+    # exactly what the gate is for. On 13 December Jahmyr Gibbs was $9,700,
+    # doubtful with an ankle, and unpriced, and this check failed on a
+    # correct removal. A test that goes red every time a star is a late
+    # scratch teaches people to ignore it.
+    try:
+        with open(os.path.join(os.path.dirname(HERE), "data",
+                               "nfl_injuries.json"),
+                  encoding="utf-8") as fh:
+            hurt = {ds.nrm(p["n"]) for p in json.load(fh)["players"]
+                    if p.get("status") in ("out", "doubt")}
+    except Exception:                                      # noqa: BLE001
+        hurt = set()
     gated_hi = [r for r in hi if r.get("proj") is None and r.get("noMarket")]
-    ok(not gated_hi,
-       f"the gate itself removed {len(gated_hi)} expensive player(s)"
-       + ("" if not gated_hi else ": "
-          + ", ".join(r["player"] for r in gated_hi[:4])))
+    unexplained = [r for r in gated_hi if ds.nrm(r["player"]) not in hurt]
+    excused = [r for r in gated_hi if ds.nrm(r["player"]) in hurt]
+    if excused:
+        print(f"   note  the gate dropped {len(excused)} expensive player(s) "
+              f"the injury report already flags, which is correct: "
+              + ", ".join(r["player"] for r in excused[:4]))
+    ok(not unexplained,
+       f"the gate removed {len(unexplained)} expensive player(s) with "
+       f"NOTHING on the injury report to explain it"
+       + ("" if not unexplained else ": "
+          + ", ".join(r["player"] for r in unexplained[:4])))
 
 print()
 if fails:

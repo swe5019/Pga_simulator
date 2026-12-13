@@ -96,6 +96,18 @@ def dk_team(code):
 # DraftKings NFL classic: QB, RB, RB, WR, WR, WR, TE, FLEX, DST.
 # The flex is shared out roughly as it is used in practice, which is mostly
 # receivers, then backs, then the occasional tight end.
+# The most of a position's ownership any single player may be given. The
+# cap is a statement about lineups, not about the player: nobody is in every
+# entry. Mass clipped off one player is redistributed across the rest, so
+# the position still sums to its roster slots. See ownership().
+OWN_CAP = 75.0
+
+# How far a projection may run above the book's own Fantasy Points line
+# before the board says so out loud. Generous on purpose: the line is a
+# median and a projection is a mean, so a genuinely skewed player sits above
+# it, and the point is to catch a blow-up and not to argue with the market.
+FP_LINE_SLACK = 1.6
+
 FLEX_SPLIT = {"RB": 0.30, "WR": 0.55, "TE": 0.15}
 BASE_SLOTS = {"QB": 1.0, "RB": 2.0, "WR": 3.0, "TE": 1.0, "DST": 1.0}
 
@@ -438,11 +450,43 @@ def ownership(players, scoring):
             mx = max(appeal)
             ex = [math.exp((a - mx) / t) for a in appeal]
             s = sum(ex) or 1.0
+            shares = [total * e / s for e in ex]
+
+            # Nobody is in every lineup, so one player is capped at OWN_CAP.
+            # THE MASS HE LOSES GOES BACK TO THE OTHERS rather than
+            # disappearing, because this normalisation is an identity and not
+            # a preference: two running back slots plus the flex share mean
+            # every running back on the slate shares 230% between them.
+            #
+            # Clipping without redistributing silently broke that. On
+            # 13 December Sione Vaki was projected 35.63 against a book
+            # fantasy line of 16.65, the softmax gave him about 148% of the
+            # position, the cap clipped him to 75, and the other 73 points
+            # evaporated: RB ownership summed to 156.5% instead of 230% and
+            # EVERY other back on the board read about a third too low. One
+            # bad projection is one bad player, and it must not be allowed to
+            # deflate the whole position.
+            #
+            # Looped because handing the spill back can push the next player
+            # over the cap in turn. It converges in a couple of passes; the
+            # bound is there so a degenerate slate cannot spin.
+            for _ in range(16):
+                over = [i for i, v in enumerate(shares) if v > OWN_CAP + 1e-9]
+                if not over:
+                    break
+                spill = sum(shares[i] - OWN_CAP for i in over)
+                for i in over:
+                    shares[i] = OWN_CAP
+                rest = [i for i in range(len(shares))
+                        if shares[i] < OWN_CAP - 1e-9]
+                base = sum(shares[i] for i in rest)
+                if not rest or base <= 1e-9:
+                    break           # everyone is at the cap; nothing to do
+                for i in rest:
+                    shares[i] += spill * shares[i] / base
+
             for i, p in enumerate(group):
-                own = total * ex[i] / s
-                # Nobody is in every lineup, and the cap stops a softmax from
-                # claiming so on a thin slate.
-                p.setdefault("own", {})[key] = round(min(own, 75.0), 1)
+                p.setdefault("own", {})[key] = round(shares[i], 1)
 
 
 def main():
@@ -676,6 +720,46 @@ def main():
             log(f"      {p['pos']:4}{p['player'][:22]:24}${p['sal']:<6} "
                 f"proj {p['proj']:>5.1f}  own {own if own is None else f'{own:.1f}%':>6}"
                 f"{'  (also thin on games)' if p.get('thin') else ''}")
+
+    # THE BOOK PRICES FANTASY POINTS DIRECTLY. Compare against it.
+    #
+    # Anchoring fits each prop's PROBABILITY and never looks at the mean, so
+    # a distribution can hit every target and still have a runaway mean if it
+    # is skewed enough. On 13 December Sione Vaki matched all six of his
+    # anchors to within a point of the book's own fair odds while simulating
+    # 32.4 rush attempts against a 15.5 line and 11.4 targets against 3.5.
+    # His projection came out 35.63 against the book's fantasy line of 16.65.
+    # Nothing caught it: he was not thin, he had six anchors and 14.8
+    # effective games, and the board shipped with him at the ownership cap.
+    #
+    # This is only a warning. The fantasy line is the single best external
+    # check available and disagreeing with it is not automatically wrong, so
+    # it is not allowed to silently rewrite a projection.
+    try:
+        import discover_showdown as _ds
+        fl = _ds.fantasy_lines()
+    except Exception:                                      # noqa: BLE001
+        fl = {}
+    off = []
+    for p in players:
+        if p.get("proj") is None or not p.get("sal"):
+            continue
+        line = fl.get(nrm(p["player"]))
+        if not line or line < 4.0:
+            continue
+        if p["proj"] >= max(FP_LINE_SLACK * line, line + 6.0):
+            off.append((p["proj"] / line, p, line))
+    if off:
+        off.sort(key=lambda t: -t[0])
+        log(f"\n   WARNING: {len(off)} projection(s) exceed the book's own "
+            f"Fantasy Points line by more than {FP_LINE_SLACK:g}x. The book "
+            f"prices this quantity directly, so treat these as suspect and "
+            f"check the anchors before trusting the ownership beside them:")
+        for ratio, p, line in off:
+            own = (p.get("own") or {}).get("mme")
+            log(f"      {p['pos']:4}{p['player'][:22]:24}${p['sal']:<6} "
+                f"proj {p['proj']:>5.1f} vs book {line:>5.1f}  ({ratio:.2f}x)"
+                f"  own {own if own is None else f'{own:.1f}%':>6}")
 
     out = os.path.join(DATA, "nfl_slate_board.json")
     with open(out, "w", encoding="utf-8") as f:
