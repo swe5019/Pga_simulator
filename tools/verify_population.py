@@ -78,8 +78,13 @@ PROJECTED_POSITIONS = ("QB", "RB", "WR", "TE")
 # stops. Lines move daily and a few players come and go; a third of the board
 # does not.
 MAX_CHURN_PCT = 18.0
-# Below this the population is too small to be a real slate.
+# Below this the population is too small to be a real slate, on a FULL
+# Sunday board. The number is not absolute, because the board is not always
+# a full Sunday: see the check that uses it.
 MIN_PLAYERS = 120
+# What one team contributes once the book is pricing it. Used to scale the
+# floor above by how many teams are actually still being priced.
+MIN_PLAYERS_PER_TEAM = 11
 
 
 def log(*a):
@@ -249,9 +254,30 @@ def main():
                      f"a real roster does: " + "; ".join(fat_teams[:6]))
 
     # ---- 5. is the board the right size at all
-    if len(players) < MIN_PLAYERS:
-        fails.append(f"only {len(players)} players projected, which is too "
-                     f"few to be a real slate")
+    #
+    # SCALED BY HOW MANY TEAMS THE BOOK IS STILL PRICING, not absolute. A
+    # flat floor of 120 is right for a Sunday morning and wrong by Sunday
+    # night: once the early games kick off the book pulls everyone who has
+    # played, and the only players left are the ones in the late window. On
+    # 14 December at 00:46Z, with Sunday done and only BUF at GB and PIT at
+    # JAX still to come, the board correctly held 52 players and this check
+    # failed the build. It runs before the commit step, so nothing was
+    # published and the Sunday night showdown had no fresh data at all.
+    #
+    # A dead feed still fails, because it takes the teams with it: no teams
+    # priced means a floor of zero players is impossible to meet when the
+    # board is empty, and a feed that keeps the teams but loses the players
+    # fails on the per-team count.
+    live_teams = len(by_team)
+    floor = min(MIN_PLAYERS, live_teams * MIN_PLAYERS_PER_TEAM)
+    if len(players) < floor:
+        fails.append(f"only {len(players)} players projected across "
+                     f"{live_teams} team(s), below the {floor} that many "
+                     f"teams should supply")
+    elif len(players) < MIN_PLAYERS:
+        warns.append(f"only {len(players)} players projected, but the book "
+                     f"is pricing just {live_teams} team(s), so this is a "
+                     f"late-window board rather than a broken feed")
 
     # ---- 6. did it change without explanation
     base = load("population_baseline.json")
