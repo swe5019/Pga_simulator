@@ -1,19 +1,19 @@
 {
- "updatedUtc": "2026-12-16T05:58:05Z",
+ "updatedUtc": "2026-12-16T17:16:28Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 7,
-  "golfersMentioned": 6,
-  "news": 7,
+  "items": 5,
+  "golfersMentioned": 5,
+  "news": 5,
   "chatter": 0
  },
  "sources": [
   {
    "source": "RotoWire Golf",
-   "ok": false,
-   "items": 0,
-   "error": "no items"
+   "ok": true,
+   "items": 2,
+   "error": null
   },
   {
    "source": "RotoBaller Golf",
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -138,19 +138,13 @@
  ],
  "mentions": [
   {
-   "name": "Luke List",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
-   "name": "Keith Mitchell",
+   "name": "Matt Wallace",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Blades Brown",
+   "name": "Keith Mitchell",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -176,6 +170,17 @@
  ],
  "items": [
   {
+   "title": "Mid-Week Waiver Wire Rankings for Week 15 (2026): Fantasy Football Pickups for Sean Tucker, Josh Williams, Cade Otton, Harrison Wallace III, Ted Hurst III, Anthony Richardson Sr., more",
+   "link": "https://www.rotoballer.com/mid-week-waiver-wire-rankings-fantasy-football-week-15-2026/2022552",
+   "summary": "Hey RotoBallers! Fantasy playoffs begin this week! Most fantasy football leagues have already run their waiver-wire pickups, but there is [&#8230;]",
+   "published": "Wed, 16 Dec 2026 15:22:59 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace"
+   ]
+  },
+  {
    "title": "Pack Buys Promo Code FANTASYLABS: Score a Free Pack Before the Opening Tip",
    "link": "https://www.fantasylabs.com/articles/pack-buys-promo-code-fantasylabs-score-a-free-pack-before-the-opening-tip/",
    "summary": "Want a Wembanyama, Mitchell, Allen or Castle card before Spurs-Cavaliers tonight? The PackBuys promo code FANTASYLABS adds a free pack when... The post Pack Buys Promo Code FANTASYLABS: Score a Free Pack Before the Opening Tip appeared first on FantasyLabs .",
@@ -187,28 +192,6 @@
    ]
   },
   {
-   "title": "The Cut List - Time to Let Go? Who to Drop for Fantasy Football Week 15",
-   "link": "https://www.rotoballer.com/who-to-drop-for-fantasy-football-week-15-2026/2021642",
-   "summary": "It's been a long season, but we've finally made it: the fantasy football playoffs! There are just three more games [&#8230;]",
-   "published": "Tue, 15 Dec 2026 19:10:59 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Luke List"
-   ]
-  },
-  {
-   "title": "Wide Receiver (WR) Fantasy Football Start 'Em, Sit 'Em Picks for Week 15 (2026)",
-   "link": "https://www.rotoballer.com/wide-receiver-wr-fantasy-football-start-em-sit-em-picks-for-week-15-2026/2021181",
-   "summary": "It\u2019s hard to believe, but the fantasy playoffs are here, and if you've got Ja'Marr Chase, Amon-Ra St. Brown, Jaxon [&#8230;]",
-   "published": "Tue, 15 Dec 2026 18:30:29 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Blades Brown"
-   ]
-  },
-  {
    "title": "College Basketball Picks for Tuesday, December 15 from Adam Burke",
    "link": "https://vsin.com/college-basketball/college-basketball-picks-for-tuesday-december-15-from-adam-burke/",
    "summary": "College Basketball Picks Tuesday\u2019s college basketball card brings us 35 lined games and there are 10 other Division I teams attempting to stay sharp by playing against lower-division opponents. With exam weeks going on at quite a few schools and others just having finished up the semester, it\u2019s not surprising to see a bit of [&#8230;] The post College Basketball Picks for Tuesday, December 15 from",
@@ -217,17 +200,6 @@
    "kind": "news",
    "golfers": [
     "Justin Lower"
-   ]
-  },
-  {
-   "title": "Best Prediction Market Promos This Week: 5 Offers, Expiry Dates and Where Credit Caps Bite in Week 15",
-   "link": "https://www.fantasylabs.com/articles/best-prediction-market-promos/",
-   "summary": "Five prediction market apps list welcome offers below, and every expiry date is counted for a sign-up today, . Our top... The post Best Prediction Market Promos This Week: 5 Offers, Expiry Dates and Where Credit Caps Bite in Week 15 appeared first on FantasyLabs .",
-   "published": "Tue, 15 Dec 2026 13:33:35 +0000",
-   "source": "FantasyLabs",
-   "kind": "news",
-   "golfers": [
-    "Luke List"
    ]
   },
   {
