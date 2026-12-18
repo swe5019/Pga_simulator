@@ -1,5 +1,5 @@
 {
- "updatedUtc": "2026-12-18T09:39:25Z",
+ "updatedUtc": "2026-12-18T17:43:48Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
@@ -11,9 +11,9 @@
  "sources": [
   {
    "source": "RotoWire Golf",
-   "ok": true,
-   "items": 2,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "no items"
   },
   {
    "source": "RotoBaller Golf",
@@ -95,9 +95,9 @@
   },
   {
    "source": "Golf.com",
-   "ok": true,
-   "items": 10,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "no items"
   },
   {
    "source": "GolfWRX",
@@ -138,7 +138,7 @@
  ],
  "mentions": [
   {
-   "name": "Justin Lower",
+   "name": "Matt Wallace",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -152,14 +152,14 @@
  ],
  "items": [
   {
-   "title": "College Basketball Picks for Thursday, December 17 from Adam Burke",
-   "link": "https://vsin.com/college-basketball/college-basketball-picks-for-thursday-december-17-from-adam-burke/",
-   "summary": "College Basketball Picks Just over 30 Division I college basketball teams are in action tonight and only 28 of them will participate in lined games. Four teams are playing lower-division opponents and 14 games are on the betting board for us to consider. Illinois State vs. Murray State is a game I already considered and [&#8230;] The post College Basketball Picks for Thursday, December 17 from Ada",
-   "published": "Thu, 17 Dec 2026 15:49:03 +0000",
-   "source": "VSiN",
+   "title": "Mid-Week Waiver Wire Rankings for Week 15 (2026): Fantasy Football Pickups for Sean Tucker, Josh Williams, Cade Otton, Harrison Wallace III, Ted Hurst III, Anthony Richardson Sr., more",
+   "link": "https://www.rotoballer.com/mid-week-waiver-wire-rankings-fantasy-football-week-15-2026/2022552",
+   "summary": "Hey RotoBallers! Fantasy playoffs begin this week! Most fantasy football leagues have already run their waiver-wire pickups, but there is [&#8230;]",
+   "published": "Fri, 18 Dec 2026 14:40:59 +0000",
+   "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Justin Lower"
+    "Matt Wallace"
    ]
   },
   {
