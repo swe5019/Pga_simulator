@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-18T17:43:48Z",
+ "updatedUtc": "2026-12-18T22:01:01Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 2,
-  "golfersMentioned": 2,
-  "news": 2,
+  "items": 5,
+  "golfersMentioned": 9,
+  "news": 5,
   "chatter": 0
  },
  "sources": [
@@ -95,9 +95,9 @@
   },
   {
    "source": "Golf.com",
-   "ok": false,
-   "items": 0,
-   "error": "no items"
+   "ok": true,
+   "items": 10,
+   "error": null
   },
   {
    "source": "GolfWRX",
@@ -138,13 +138,55 @@
  ],
  "mentions": [
   {
-   "name": "Matt Wallace",
+   "name": "Chris Kirk",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Chris Kirk",
+   "name": "Denny McCarthy",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Carson Young",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Michael Johnson",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Will Gordon",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Keith Mitchell",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Harry Hall",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Troy Merritt",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -152,14 +194,52 @@
  ],
  "items": [
   {
-   "title": "Mid-Week Waiver Wire Rankings for Week 15 (2026): Fantasy Football Pickups for Sean Tucker, Josh Williams, Cade Otton, Harrison Wallace III, Ted Hurst III, Anthony Richardson Sr., more",
-   "link": "https://www.rotoballer.com/mid-week-waiver-wire-rankings-fantasy-football-week-15-2026/2022552",
-   "summary": "Hey RotoBallers! Fantasy playoffs begin this week! Most fantasy football leagues have already run their waiver-wire pickups, but there is [&#8230;]",
-   "published": "Fri, 18 Dec 2026 14:40:59 +0000",
+   "title": "Who Should I Start for Week 15? Tyrone Tracy Jr., DeMario Douglas, Chase Brown, Chris Bell, George Pickens, Marvin Harrison Jr., Xavier Restrepo, KC Concepcion Jr., Ryan Flournoy",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-josh-williams-chris-godwin-jr-rashod-bateman-emeka-egbuka-jacory-croskey-merritt-ashton-jeanty-raheim-sanders-adonai-mitchell-breece-hall/2025145",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 18 Dec 2026 21:57:15 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Matt Wallace"
+    "Blades Brown"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Kirk Cousins, Spencer Rattler, Baker Mayfield, Jayden Daniels, Tommy DeVito, Bryce Young, J.J. McCarthy, Fernando Mendoza, Quinn Ewers, Kedon Slovis",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-kirk-cousins-spencer-rattler-baker-mayfield-jayden-daniels-tommy-devito-bryce-young-j-j-mccarthy-fernando-mendoza-quinn-ewers-kedon-slovis/2023846",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 18 Dec 2026 21:56:36 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Chris Kirk",
+    "Denny McCarthy",
+    "Carson Young"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Emmett Johnson, Zay Flowers, Chris Olave, Nico Collins, Sean Tucker, Stefon Diggs, Samaje Perine, Braelon Allen, J.K. Dobbins, Ollie Gordon II",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-emmett-johnson-zay-flowers-chris-olave-nico-collins-sean-tucker-stefon-diggs-samaje-perine-braelon-allen-j-k-dobbins-ollie-gordon-ii/2025089",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 18 Dec 2026 19:52:02 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Michael Johnson",
+    "Will Gordon"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Josh Williams, Chris Godwin Jr., Rashod Bateman, Emeka Egbuka, Jacory Croskey-Merritt, Ashton Jeanty, Raheim Sanders, Adonai Mitchell, Breece Hall",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-josh-williams-chris-godwin-jr-rashod-bateman-emeka-egbuka-jacory-croskey-merritt-ashton-jeanty-raheim-sanders-adonai-mitchell-breece-hall-2/2025113",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Fri, 18 Dec 2026 19:49:13 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Keith Mitchell",
+    "Harry Hall",
+    "Troy Merritt"
    ]
   },
   {
