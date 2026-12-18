@@ -503,6 +503,58 @@ def build_stats(season):
 # --------------------------------------------------------------------------
 # DraftKings
 # --------------------------------------------------------------------------
+# How old the salary file may get before a skipped fetch stops being routine.
+# DraftKings posts the weekend's draft groups on Thursday, so a file older
+# than this has certainly missed slates that are now open.
+DK_STALE_HOURS = 30
+
+
+def dk_staleness():
+    """What a skipped DraftKings fetch actually costs, said out loud.
+
+    A failed lobby call used to print one quiet line and exit 0, because the
+    stats half of this script had succeeded. The salary file then sat
+    unchanged and the only downstream symptom was showdown scenarios
+    quietly having nothing to solve.
+
+    That is exactly what happened in December 2026. DraftKings began
+    answering the runner with HTTP 403 some time after the 14th; the fetch
+    logged its one line on the 16th, 17th and 18th, every run went green,
+    and the staleness was only found four days later by someone wondering
+    where the showdowns had gone. Age is the thing worth shouting about,
+    not the individual failure.
+    """
+    path = os.path.join(DATA, "nfl_dk.json")
+    if not os.path.exists(path):
+        return "   and there is NO data/nfl_dk.json at all: no slate data exists"
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        built = doc.get("built") or ""
+        when = datetime.datetime.strptime(
+            built, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+    except Exception:                                      # noqa: BLE001
+        return "   and the existing data/nfl_dk.json has no readable build time"
+    now = datetime.datetime.now(datetime.timezone.utc)
+    hours = (now - when).total_seconds() / 3600.0
+    slates = doc.get("slates") or []
+    stamp = now.isoformat().replace("+00:00", "Z")
+    upcoming = [s for s in slates if (s.get("start") or "") > stamp]
+    head = (f"   the salary file is {hours:.0f} hours old ({built}), "
+            f"{len(slates)} slate(s), {len(upcoming)} still upcoming")
+    if hours < DK_STALE_HOURS:
+        return head + " — still fresh enough to use"
+    warn = (f"the DraftKings salary file is {hours:.0f}h old and the lobby "
+            f"is not answering: slates that are open now are missing, "
+            f"salaries may have moved, and showdown scenarios will find "
+            f"nothing to solve")
+    # ::warning:: puts it on the run summary rather than 400 lines down a log
+    # nobody opens. The run still goes green, because the stats half of this
+    # script succeeded and failing it would throw those away too.
+    lead = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "   WARNING: "
+    return head + "\n" + lead + warn
+
+
 def dk_json(url, optional=True):
     blob = fetch(url, attempts=3, optional=optional)
     if blob is None:
@@ -803,6 +855,7 @@ def main():
         write("nfl_dk.json", dk)
     else:
         log("no dk salaries — leaving data/nfl_dk.json alone")
+        log(dk_staleness())
 
     return 0 if built_any else 1
 
