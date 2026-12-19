@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-18T22:01:01Z",
+ "updatedUtc": "2026-12-19T05:16:21Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
-  "golfersMentioned": 9,
-  "news": 5,
+  "items": 7,
+  "golfersMentioned": 11,
+  "news": 7,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -144,6 +144,18 @@
    "total": 2
   },
   {
+   "name": "Harris English",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Luke List",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
    "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
@@ -194,8 +206,30 @@
  ],
  "items": [
   {
+   "title": "EPL DFS Lineup Picks for DraftKings And FanDuel (12/19/26) - English Premier League Soccer Matchweek 16",
+   "link": "https://www.rotoballer.com/epl-dfs-lineup-picks-for-draftkings-and-fanduel-matchweek-16-english-premier-league-soccer-2/2025506",
+   "summary": "Welcome back to \"The Kick-Off!\" and welcome to the 2026-27 season! 'Hallelujah! Where's the Tylenol?' Surely many of us could [&#8230;]",
+   "published": "Sat, 19 Dec 2026 00:52:39 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Harris English"
+   ]
+  },
+  {
+   "title": "Last-minute holiday gift guide: Shop our editors' top picks",
+   "link": "https://golf.com/gear/last-minute-holiday-gift-guide-shop-editor-top-picks/",
+   "summary": "Need a last-minute gift? You still have time! These editor-approved items are sure to please the golfers on your list. The post Last-minute holiday gift guide: Shop our editors&#8217; top picks appeared first on Golf .",
+   "published": "Fri, 18 Dec 2026 23:15:36 +0000",
+   "source": "Golf.com",
+   "kind": "news",
+   "golfers": [
+    "Luke List"
+   ]
+  },
+  {
    "title": "Who Should I Start for Week 15? Tyrone Tracy Jr., DeMario Douglas, Chase Brown, Chris Bell, George Pickens, Marvin Harrison Jr., Xavier Restrepo, KC Concepcion Jr., Ryan Flournoy",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-josh-williams-chris-godwin-jr-rashod-bateman-emeka-egbuka-jacory-croskey-merritt-ashton-jeanty-raheim-sanders-adonai-mitchell-breece-hall/2025145",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-tyrone-tracy-jr-demario-douglas-chase-brown-chris-bell-george-pickens-marvin-harrison-jr-xavier-restrepo-kc-concepcion-jr-ryan-flournoy-2/2025145",
    "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
    "published": "Fri, 18 Dec 2026 21:57:15 +0000",
    "source": "RotoBaller",
