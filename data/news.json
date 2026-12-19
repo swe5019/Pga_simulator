@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-19T17:07:59Z",
+ "updatedUtc": "2026-12-19T21:21:36Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
-  "golfersMentioned": 5,
-  "news": 5,
+  "items": 7,
+  "golfersMentioned": 6,
+  "news": 7,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -139,15 +139,27 @@
  "mentions": [
   {
    "name": "Jordan L. Smith",
-   "news": 2,
+   "news": 3,
    "chatter": 0,
-   "total": 2
+   "total": 3
   },
   {
    "name": "Taylor Moore",
    "news": 2,
    "chatter": 0,
    "total": 2
+  },
+  {
+   "name": "Matt Wallace",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Michael Johnson",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
   },
   {
    "name": "Benjamin James",
@@ -160,15 +172,54 @@
    "news": 1,
    "chatter": 0,
    "total": 1
-  },
-  {
-   "name": "Chris Kirk",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 15) - DeVonta Smith, Saquon Barkley, Zach Charbonnet, DJ Moore, D'Andre Swift, Rome Odunze, Luther Burden III, Dalton Kincaid",
+   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-15-2026/2023754",
+   "summary": "Hey RotoBallers! For the first time in the 2026 season, the NFL will begin its end-of-season Saturday slates. The tradition [&#8230;]",
+   "published": "Sat, 19 Dec 2026 20:18:42 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith",
+    "Taylor Moore"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Harrison Wallace III, Omar Cooper Jr., Kaytron Allen, Jonah Coleman, Elic Ayomanor, Rico Dowdle, Jameson Williams, Jaylen Wright, RJ Harvey",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-harrison-wallace-iii-omar-cooper-jr-kaytron-allen-jonah-coleman-elic-ayomanor-rico-dowdle-jameson-williams-jaylen-wright-rj-harvey/2026145",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sat, 19 Dec 2026 18:27:44 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Sam LaPorta, Travis Kelce, Juwan Johnson, Brock Bowers, Michael Mayer, Mike Gesicki, Mason Taylor, Gunnar Helm, Cade Otton, Trey McBride",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-sam-laporta-travis-kelce-juwan-johnson-brock-bowers-michael-mayer-mike-gesicki-mason-taylor-gunnar-helm-cade-otton-trey-mcbride-2/2026177",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sat, 19 Dec 2026 18:24:52 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Michael Johnson"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Joe Milton III, Sam Darnold, Josh Allen, Caleb Williams, Geno Smith, Shedeur Sanders, Matthew Stafford, Cam Ward, Joe Burrow, Bo Nix",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-joe-milton-iii-sam-darnold-josh-allen-caleb-williams-geno-smith-shedeur-sanders-matthew-stafford-cam-ward-joe-burrow-bo-nix-2/2026057",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sat, 19 Dec 2026 17:08:25 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith"
+   ]
+  },
   {
    "title": "Who Should I Start for Week 15? Zach Charbonnet, Saquon Barkley, Emanuel Wilson, DeVonta Smith, Cooper Kupp, Makai Lemon, Jaxon Smith-Njigba, Rashid Shaheed, Tank Bigsby",
    "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-zach-charbonnet-saquon-barkley-emanuel-wilson-devonta-smith-cooper-kupp-makai-lemon-jaxon-smith-njigba-rashid-shaheed-tank-bigsby/2025345",
@@ -193,18 +244,6 @@
    ]
   },
   {
-   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 15) - DeVonta Smith, Saquon Barkley, Zach Charbonnet, DJ Moore, D'Andre Swift, Rome Odunze, Luther Burden III, Dalton Kincaid",
-   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-15-2026/2023754",
-   "summary": "Hey RotoBallers! For the first time in the 2026 season, the NFL will begin its end-of-season Saturday slates. The tradition [&#8230;]",
-   "published": "Sat, 19 Dec 2026 15:18:42 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Jordan L. Smith",
-    "Taylor Moore"
-   ]
-  },
-  {
    "title": "Last-minute holiday gift guide: Shop our editors' top picks",
    "link": "https://golf.com/gear/last-minute-holiday-gift-guide-shop-editor-top-picks/",
    "summary": "Need a last-minute gift? You still have time! These editor-approved items are sure to please the golfers on your list. The post Last-minute holiday gift guide: Shop our editors&#8217; top picks appeared first on Golf .",
@@ -213,17 +252,6 @@
    "kind": "news",
    "golfers": [
     "Luke List"
-   ]
-  },
-  {
-   "title": "Six-Time PGA Tour Winner Among High-Profile Withdrawals From Q-School",
-   "link": "https://www.golfmonthly.com/news/six-time-pga-tour-winner-among-high-profile-withdrawals-from-q-school",
-   "summary": "Chris Kirk is one of several PGA Tour winners to withdraw from Q-School",
-   "published": "Sat, 12 Dec 2026 13:28:33 +0000",
-   "source": "Golf Monthly",
-   "kind": "news",
-   "golfers": [
-    "Chris Kirk"
    ]
   }
  ]
