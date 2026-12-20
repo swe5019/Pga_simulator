@@ -732,6 +732,52 @@ win.
 
 Be honest about these; several have already cost real money.
 
+- **The anchor fitter can produce internally incoherent players, and it has
+  wrecked the board three weeks running.** Every prop is fitted to its own
+  PROBABILITY with nothing tying the stats to each other, so a low-sample
+  player can match all four of his lines and still come out impossible.
+  Anthony Gould on 20 December: 32.6 simulated targets against a 4.5 line,
+  0.53 receptions, 90.3 receiving yards. Thirty-two targets and half a
+  reception cannot both be true. He projected 18.3 against the book's own
+  fantasy line of 5.2, a **3.55x** overshoot, and landed at the 75%
+  ownership cap. Same player, same failure on 6 and 13 December; Sione Vaki
+  on 13 December was the same shape at 2.14x.
+
+  The board now warns at 1.6x (`FP_LINE_SLACK`) and the cap redistributes,
+  so one blown player no longer deflates a whole position. Neither fixes the
+  projection. **A consistency constraint between a player's own stats is the
+  real fix and has not been built.** Until it is, read the warning list
+  before trusting any build.
+
+- **The book's fantasy line beats our projection, and a blend beats both.**
+  Measured 20 December over 480 player-slates across six main slates that
+  have our archived projection, the book's Fantasy Points line and an actual
+  DraftKings score. The book alone is better than us on MAE at EVERY ratio
+  band, including where the two broadly agree.
+
+  Blending survives leaving a slate out, but the two error measures want
+  very different weights:
+
+  | fitted on | weight on OUR projection | pooled, out of sample | folds better |
+  |---|---|---|---|
+  | MAE | 0.30 | 6.414 → **6.088** | 5 of 6 |
+  | RMSE | 0.65 to 0.75 | 8.056 → **7.955** | **6 of 6** |
+
+  That split is informative rather than contradictory: the book is better
+  through the middle of the distribution, where MAE lives, and our
+  simulation carries the tail better, where RMSE lives. **A tournament pays
+  the tail, so RMSE is the metric that matters here**, and it wants roughly
+  two thirds ours. The gain at that weight is real but small, 1.3%.
+
+  NOT SHIPPED, deliberately. It was found hours before a lock, it touches
+  the core projection, and only **29% of projected players have a book
+  fantasy line at all**, so it would make the board inconsistent between
+  players who have one and players who do not. It also would NOT have
+  fixed Gould: at 0.65 he still reads 13.7 against the book's 5.2. Evaluate
+  it properly, decide what to do about the uncovered 71%, and only then
+  ship. The x1.60 temperature in `build_nfl_slate.py` is the cautionary
+  tale for fitting something like this in a hurry.
+
 - **Kickers are now modelled, but only to the extent of being unbiased.**
   This gap cost 19 November, when Ka'imi Fairbairn was 35.1% owned and in
   **100% of the top 1%** while the project could not see the slot at all.
