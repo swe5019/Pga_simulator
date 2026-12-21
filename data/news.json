@@ -1,10 +1,10 @@
 {
- "updatedUtc": "2026-12-21T10:39:18Z",
+ "updatedUtc": "2026-12-21T21:04:55Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
   "items": 6,
-  "golfersMentioned": 8,
+  "golfersMentioned": 4,
   "news": 6,
   "chatter": 0
  },
@@ -113,9 +113,9 @@
   },
   {
    "source": "Google News: PGA WD",
-   "ok": false,
-   "items": 0,
-   "error": "HTTP 429"
+   "ok": true,
+   "items": 100,
+   "error": null
   },
   {
    "source": "r/dfsports",
@@ -138,19 +138,19 @@
  ],
  "mentions": [
   {
-   "name": "Carson Young",
-   "news": 2,
+   "name": "Matt Wallace",
+   "news": 3,
    "chatter": 0,
-   "total": 2
+   "total": 3
   },
   {
-   "name": "Matt Wallace",
+   "name": "Luke List",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Luke List",
+   "name": "Michael Johnson",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -160,33 +160,53 @@
    "news": 1,
    "chatter": 0,
    "total": 1
-  },
-  {
-   "name": "Chris Kirk",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Denny McCarthy",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Keith Mitchell",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Harry Hall",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Players To Cut Before Week 16 Fantasy Football? Jordyn Tyson, Woody Marks, Caleb Douglas, Tyler Higbee, Jordan Mason, Baker Mayfield",
+   "link": "https://www.rotoballer.com/cut-list-rankings-fantasy-football-drops-before-week-16-2026/2027229",
+   "summary": "Welcome back, RotoBallers, to our Cut List Rankings for fantasy football Week 16 of the 2026 NFL season. The fantasy [&#8230;]",
+   "published": "Mon, 21 Dec 2026 19:00:07 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Luke List"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 15? Rhamondre Stevenson, Rashee Rice, Josh Downs, Travis Kelce, Hunter Henry, Emmett Johnson, Romeo Doubs, Mack Hollins, DeMario Douglas",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-rhamondre-stevenson-rashee-rice-josh-downs-travis-kelce-hunter-henry-emmett-johnson-romeo-doubs-mack-hollins-demario-douglas-2/2026469",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Mon, 21 Dec 2026 15:54:51 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Michael Johnson"
+   ]
+  },
+  {
+   "title": "Who Should I Pickup for Fantasy Football Week 16? Samaje Perine, Keenan Allen, Emanuel Wilson, Kaelon Black, Brian Robinson Jr., Fernando Mendoza, Harrison Wallace III, Tank Bigsby",
+   "link": "https://www.rotoballer.com/who-should-i-pickup-for-week-16-samaje-perine-keenan-allen-emanuel-wilson-kaelon-black-brian-robinson-jr-fernando-mendoza-harrison-wallace-iii-tank-bigsby/2027615",
+   "summary": "Who Should I Pickup? Some of the most common Week 16 fantasy football waiver wire decisions involve players like Samaje [&#8230;]",
+   "published": "Mon, 21 Dec 2026 15:19:56 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace"
+   ]
+  },
+  {
+   "title": "Week 16 Waiver Wire Rankings - Fantasy Football Pickups Include Brian Robinson Jr., Emanuel Wilson, TreVeyon Henderson, Harrison Wallace III, Elic Ayomanor, Fernando Mendoza, more",
+   "link": "https://www.rotoballer.com/waiver-wire-rankings-fantasy-football-week-16-2026/2027433",
+   "summary": "Amazingly, Week 16 is here! Congratulations to all the managers who advanced in the fantasy playoffs! At RotoBaller HQ, we [&#8230;]",
+   "published": "Mon, 21 Dec 2026 10:56:54 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace"
+   ]
+  },
   {
    "title": "Waiver Wire Express - Week 16 Lightning Round for Samaje Perine, Emanuel Wilson, Brian Robinson Jr., Harrison Wallace III, Elic Ayomanor, Antonio Williams, Tre Tucker, Fernando Mendoza",
    "link": "https://www.rotoballer.com/waiver-wire-express-week-16-fantasy-football-pickups-adds-2026/2027191",
@@ -199,61 +219,14 @@
    ]
   },
   {
-   "title": "Bryce Young Player Props | ProphetX Promo Code LABSMAX: Best NFL Prop Bets Today for Bengals vs. Panthers Prediction (Dec 20)",
-   "link": "https://www.fantasylabs.com/articles/bryce-young-player-props-prophetx-promo-code-labsmax-best-nfl-prop-bets-today-for-bengals-vs-panthers-prediction/",
-   "summary": "The ProphetX promo code LABSMAX is perfect for Sunday&#8217;s NFL showdown in Charlotte, and this Bengals vs. Panthers prediction rounds up... The post Bryce Young Player Props | ProphetX Promo Code LABSMAX: Best NFL Prop Bets Today for Bengals vs. Panthers Prediction (Dec 20) appeared first on FantasyLabs .",
-   "published": "Sun, 20 Dec 2026 15:15:00 +0000",
-   "source": "FantasyLabs",
-   "kind": "news",
-   "golfers": [
-    "Carson Young"
-   ]
-  },
-  {
-   "title": "The Cut List - Time To Let Go? Who To Consider Dropping For Fantasy Hockey (Week 13)",
-   "link": "https://www.rotoballer.com/the-cut-list-fantasy-hockey-busts-drops-for-week-13-2026/2025047",
-   "summary": "Hey RotoBallers! We are quickly nearing the halfway point of the hockey season. As a result, we now have ample [&#8230;]",
-   "published": "Sun, 20 Dec 2026 14:42:17 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Luke List"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 15? Jordan Mason, Aaron Jones Sr., Jordan Addison, Jahmyr Gibbs, Myles Price, Amon-Ra St. Brown, Justin Jefferson, Isaac TeSlaa, Tai Felton, Jacob Saylors",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-jordan-mason-aaron-jones-sr-jordan-addison-jahmyr-gibbs-myles-price-amon-ra-st-brown-justin-jefferson-isaac-teslaa-tai-felton-jacob-saylors/2026454",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Sun, 20 Dec 2026 12:51:02 +0000",
-   "source": "RotoBaller",
+   "title": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks - DP World Tour",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHBvbkFuZDlfbkw4STV6TUp3ejg3b194bE43Ui1ZTWFUR1RrNzdYdEVfbjI3d1JlVzhvN0Vhb00xN0I5d2JlWlRCODZBZjltTmt4YW9aenFybVpnUHVIM0NkN1ROUVkzSWRFVGROQVFUazNzekk1dEZEM0RzLUtQczd4dGJ4RW5mUDlWVGpTZUY5UnNETFlmYkliUlBUdk9vaVhnOU4tMWw5bmEzcVFFdHNNQkdMRE9CWk52a0FGd2R5Wnc?oc=5",
+   "summary": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks DP World Tour",
+   "published": "Tue, 15 Dec 2026 13:29:18 GMT",
+   "source": "Google News: PGA WD",
    "kind": "news",
    "golfers": [
     "Blades Brown"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 15? Kirk Cousins, Spencer Rattler, Baker Mayfield, Jayden Daniels, Bryce Young, J.J. McCarthy, Malik Willis, Fernando Mendoza, Jacoby Brissett, Quinn Ewers",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-kirk-cousins-spencer-rattler-baker-mayfield-jayden-daniels-bryce-young-j-j-mccarthy-malik-willis-fernando-mendoza-jacoby-brissett-quinn-ewers/2026189",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Sun, 20 Dec 2026 12:46:59 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Chris Kirk",
-    "Denny McCarthy",
-    "Carson Young"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 15? Braelon Allen, Ashton Jeanty, Adonai Mitchell, Breece Hall, George Pickens, Konata Mumpfield, Jaylen Waddle, Tre Tucker, Courtland Sutton",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-15-braelon-allen-ashton-jeanty-adonai-mitchell-breece-hall-george-pickens-konata-mumpfield-jaylen-waddle-tre-tucker-courtland-sutton-2/2026445",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 15 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Sun, 20 Dec 2026 12:44:46 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Keith Mitchell",
-    "Harry Hall"
    ]
   }
  ]
