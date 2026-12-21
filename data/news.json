@@ -1,10 +1,10 @@
 {
- "updatedUtc": "2026-12-21T00:24:38Z",
+ "updatedUtc": "2026-12-21T10:39:18Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
   "items": 6,
-  "golfersMentioned": 7,
+  "golfersMentioned": 8,
   "news": 6,
   "chatter": 0
  },
@@ -113,9 +113,9 @@
   },
   {
    "source": "Google News: PGA WD",
-   "ok": true,
-   "items": 100,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP 429"
   },
   {
    "source": "r/dfsports",
@@ -144,13 +144,19 @@
    "total": 2
   },
   {
-   "name": "Blades Brown",
-   "news": 2,
+   "name": "Matt Wallace",
+   "news": 1,
    "chatter": 0,
-   "total": 2
+   "total": 1
   },
   {
    "name": "Luke List",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -181,6 +187,17 @@
   }
  ],
  "items": [
+  {
+   "title": "Waiver Wire Express - Week 16 Lightning Round for Samaje Perine, Emanuel Wilson, Brian Robinson Jr., Harrison Wallace III, Elic Ayomanor, Antonio Williams, Tre Tucker, Fernando Mendoza",
+   "link": "https://www.rotoballer.com/waiver-wire-express-week-16-fantasy-football-pickups-adds-2026/2027191",
+   "summary": "The holiday season marches further into fantasy football playoff madness, which gives us a chance to take our first peek [&#8230;]",
+   "published": "Mon, 21 Dec 2026 02:15:45 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace"
+   ]
+  },
   {
    "title": "Bryce Young Player Props | ProphetX Promo Code LABSMAX: Best NFL Prop Bets Today for Bengals vs. Panthers Prediction (Dec 20)",
    "link": "https://www.fantasylabs.com/articles/bryce-young-player-props-prophetx-promo-code-labsmax-best-nfl-prop-bets-today-for-bengals-vs-panthers-prediction/",
@@ -237,17 +254,6 @@
    "golfers": [
     "Keith Mitchell",
     "Harry Hall"
-   ]
-  },
-  {
-   "title": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks - DP World Tour",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHBvbkFuZDlfbkw4STV6TUp3ejg3b194bE43Ui1ZTWFUR1RrNzdYdEVfbjI3d1JlVzhvN0Vhb00xN0I5d2JlWlRCODZBZjltTmt4YW9aenFybVpnUHVIM0NkN1ROUVkzSWRFVGROQVFUazNzekk1dEZEM0RzLUtQczd4dGJ4RW5mUDlWVGpTZUY5UnNETFlmYkliUlBUdk9vaVhnOU4tMWw5bmEzcVFFdHNNQkdMRE9CWk52a0FGd2R5Wnc?oc=5",
-   "summary": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks DP World Tour",
-   "published": "Tue, 15 Dec 2026 13:29:18 GMT",
-   "source": "Google News: PGA WD",
-   "kind": "news",
-   "golfers": [
-    "Blades Brown"
    ]
   }
  ]
