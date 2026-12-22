@@ -1,5 +1,5 @@
 {
- "updatedUtc": "2026-12-21T21:04:55Z",
+ "updatedUtc": "2026-12-22T02:41:34Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -107,15 +107,15 @@
   },
   {
    "source": "Google News: PGA DFS",
-   "ok": true,
-   "items": 100,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP 503"
   },
   {
    "source": "Google News: PGA WD",
-   "ok": true,
-   "items": 100,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP 503"
   },
   {
    "source": "r/dfsports",
@@ -144,6 +144,12 @@
    "total": 3
   },
   {
+   "name": "Danny Walker",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
    "name": "Luke List",
    "news": 1,
    "chatter": 0,
@@ -154,15 +160,31 @@
    "news": 1,
    "chatter": 0,
    "total": 1
-  },
-  {
-   "name": "Blades Brown",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Kenneth Walker Player Props | Patriots vs. Chiefs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets)",
+   "link": "https://www.fantasylabs.com/articles/kenneth-walker-player-props-patriots-vs-chiefs-prediction-best-nfl-prop-bets-today-best-nfl-player-props-anytime-td-scorer-mnf-best-bets/",
+   "summary": "The ProphetX promo code LABSMAX is perfect to use on Monday Night Football, and these Kenneth Walker player props round up... The post Kenneth Walker Player Props | Patriots vs. Chiefs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets) appeared first on FantasyLabs .",
+   "published": "Mon, 21 Dec 2026 22:59:43 +0000",
+   "source": "FantasyLabs",
+   "kind": "news",
+   "golfers": [
+    "Danny Walker"
+   ]
+  },
+  {
+   "title": "Wide Receiver Waiver Wire Pickups - Top Fantasy Football WR Adds for Week 16 Include Harrison Wallace III, Tank Dell & Zacariah Branch",
+   "link": "https://www.rotoballer.com/wr-waiver-wire-pickups-fantasy-football-week-16-2026/2027412",
+   "summary": "We're back with another edition of Waiver Wire Wide Receivers, this time getting you ready for Week 16. This is [&#8230;]",
+   "published": "Mon, 21 Dec 2026 21:22:21 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Matt Wallace"
+   ]
+  },
   {
    "title": "Players To Cut Before Week 16 Fantasy Football? Jordyn Tyson, Woody Marks, Caleb Douglas, Tyler Higbee, Jordan Mason, Baker Mayfield",
    "link": "https://www.rotoballer.com/cut-list-rankings-fantasy-football-drops-before-week-16-2026/2027229",
@@ -205,28 +227,6 @@
    "kind": "news",
    "golfers": [
     "Matt Wallace"
-   ]
-  },
-  {
-   "title": "Waiver Wire Express - Week 16 Lightning Round for Samaje Perine, Emanuel Wilson, Brian Robinson Jr., Harrison Wallace III, Elic Ayomanor, Antonio Williams, Tre Tucker, Fernando Mendoza",
-   "link": "https://www.rotoballer.com/waiver-wire-express-week-16-fantasy-football-pickups-adds-2026/2027191",
-   "summary": "The holiday season marches further into fantasy football playoff madness, which gives us a chance to take our first peek [&#8230;]",
-   "published": "Mon, 21 Dec 2026 02:15:45 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Matt Wallace"
-   ]
-  },
-  {
-   "title": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks - DP World Tour",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHBvbkFuZDlfbkw4STV6TUp3ejg3b194bE43Ui1ZTWFUR1RrNzdYdEVfbjI3d1JlVzhvN0Vhb00xN0I5d2JlWlRCODZBZjltTmt4YW9aenFybVpnUHVIM0NkN1ROUVkzSWRFVGROQVFUazNzekk1dEZEM0RzLUtQczd4dGJ4RW5mUDlWVGpTZUY5UnNETFlmYkliUlBUdk9vaVhnOU4tMWw5bmEzcVFFdHNNQkdMRE9CWk52a0FGd2R5Wnc?oc=5",
-   "summary": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks DP World Tour",
-   "published": "Tue, 15 Dec 2026 13:29:18 GMT",
-   "source": "Google News: PGA WD",
-   "kind": "news",
-   "golfers": [
-    "Blades Brown"
    ]
   }
  ]
