@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-22T02:41:34Z",
+ "updatedUtc": "2026-12-22T10:17:30Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 6,
-  "golfersMentioned": 4,
-  "news": 6,
+  "items": 8,
+  "golfersMentioned": 5,
+  "news": 8,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "HTTP 404"
+   "error": "no items"
   },
   {
    "source": "VSiN",
@@ -107,15 +107,15 @@
   },
   {
    "source": "Google News: PGA DFS",
-   "ok": false,
-   "items": 0,
-   "error": "HTTP 503"
+   "ok": true,
+   "items": 100,
+   "error": null
   },
   {
    "source": "Google News: PGA WD",
-   "ok": false,
-   "items": 0,
-   "error": "HTTP 503"
+   "ok": true,
+   "items": 100,
+   "error": null
   },
   {
    "source": "r/dfsports",
@@ -144,13 +144,13 @@
    "total": 3
   },
   {
-   "name": "Danny Walker",
-   "news": 1,
+   "name": "Luke List",
+   "news": 2,
    "chatter": 0,
-   "total": 1
+   "total": 2
   },
   {
-   "name": "Luke List",
+   "name": "Danny Walker",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -160,9 +160,26 @@
    "news": 1,
    "chatter": 0,
    "total": 1
+  },
+  {
+   "name": "Blades Brown",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Draper set to return in Australian Open qualifying",
+   "link": "https://www.skysports.com/tennis/news/12040/13626692/jack-draper-enters-australian-open-qualifying-as-former-british-no-1-eyes-return-from-long-injury-layoff-in-2027s-first-grand-slam",
+   "summary": "Jack Draper has been included in the qualifying entry list for the Australian Open with the British player set to make his return after injury.",
+   "published": "Tue, 22 Dec 2026 08:06:00 GMT",
+   "source": "Sky Sports Golf",
+   "kind": "news",
+   "golfers": [
+    "Luke List"
+   ]
+  },
   {
    "title": "Kenneth Walker Player Props | Patriots vs. Chiefs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets)",
    "link": "https://www.fantasylabs.com/articles/kenneth-walker-player-props-patriots-vs-chiefs-prediction-best-nfl-prop-bets-today-best-nfl-player-props-anytime-td-scorer-mnf-best-bets/",
@@ -227,6 +244,17 @@
    "kind": "news",
    "golfers": [
     "Matt Wallace"
+   ]
+  },
+  {
+   "title": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks - DP World Tour",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHBvbkFuZDlfbkw4STV6TUp3ejg3b194bE43Ui1ZTWFUR1RrNzdYdEVfbjI3d1JlVzhvN0Vhb00xN0I5d2JlWlRCODZBZjltTmt4YW9aenFybVpnUHVIM0NkN1ROUVkzSWRFVGROQVFUazNzekk1dEZEM0RzLUtQczd4dGJ4RW5mUDlWVGpTZUY5UnNETFlmYkliUlBUdk9vaVhnOU4tMWw5bmEzcVFFdHNNQkdMRE9CWk52a0FGd2R5Wnc?oc=5",
+   "summary": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks DP World Tour",
+   "published": "Tue, 15 Dec 2026 13:29:18 GMT",
+   "source": "Google News: PGA WD",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown"
    ]
   }
  ]
