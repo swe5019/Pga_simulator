@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-22T19:21:21Z",
+ "updatedUtc": "2026-12-23T01:25:35Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 6,
-  "golfersMentioned": 4,
-  "news": 6,
+  "items": 3,
+  "golfersMentioned": 3,
+  "news": 3,
   "chatter": 0
  },
  "sources": [
@@ -107,9 +107,9 @@
   },
   {
    "source": "Google News: PGA DFS",
-   "ok": false,
-   "items": 0,
-   "error": "HTTP 429"
+   "ok": true,
+   "items": 100,
+   "error": null
   },
   {
    "source": "Google News: PGA WD",
@@ -139,18 +139,12 @@
  "mentions": [
   {
    "name": "Matt Wallace",
-   "news": 2,
+   "news": 1,
    "chatter": 0,
-   "total": 2
+   "total": 1
   },
   {
    "name": "Luke List",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
-   "name": "Danny Walker",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -167,7 +161,7 @@
    "title": "Week 16 Waiver Wire Rankings - Fantasy Football Pickups Include Brian Robinson Jr., Emanuel Wilson, TreVeyon Henderson, Harrison Wallace III, Elic Ayomanor, Fernando Mendoza, more",
    "link": "https://www.rotoballer.com/waiver-wire-rankings-fantasy-football-week-16-2026/2027433",
    "summary": "Amazingly, Week 16 is here! Congratulations to all the managers who advanced in the fantasy playoffs! At RotoBaller HQ, we [&#8230;]",
-   "published": "Tue, 22 Dec 2026 15:48:54 +0000",
+   "published": "Tue, 22 Dec 2026 17:35:54 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
@@ -178,44 +172,11 @@
    "title": "The Cut List - Time to Let Go? Who to Drop for Fantasy Football Week 16",
    "link": "https://www.rotoballer.com/who-to-drop-for-fantasy-football-week-16-2026/2028157",
    "summary": "There are just two weeks left. Two waiver wire sessions. That's all that stands between you and fantasy football immortality. [&#8230;]",
-   "published": "Tue, 22 Dec 2026 15:45:46 +0000",
+   "published": "Tue, 22 Dec 2026 17:25:46 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
     "Luke List"
-   ]
-  },
-  {
-   "title": "Wide Receiver Waiver Wire Pickups - Top Fantasy Football WR Adds for Week 16 Include Harrison Wallace III, Tank Dell & Zacariah Branch",
-   "link": "https://www.rotoballer.com/wr-waiver-wire-pickups-fantasy-football-week-16-2026/2027412",
-   "summary": "We're back with another edition of Waiver Wire Wide Receivers, this time getting you ready for Week 16. This is [&#8230;]",
-   "published": "Tue, 22 Dec 2026 15:30:21 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Matt Wallace"
-   ]
-  },
-  {
-   "title": "Draper set to return in Australian Open qualifying",
-   "link": "https://www.skysports.com/tennis/news/12040/13626692/jack-draper-enters-australian-open-qualifying-as-former-british-no-1-eyes-return-from-long-injury-layoff-in-2027s-first-grand-slam",
-   "summary": "Jack Draper has been included in the qualifying entry list for the Australian Open with the British player set to make his return after injury.",
-   "published": "Tue, 22 Dec 2026 08:06:00 GMT",
-   "source": "Sky Sports Golf",
-   "kind": "news",
-   "golfers": [
-    "Luke List"
-   ]
-  },
-  {
-   "title": "Kenneth Walker Player Props | Patriots vs. Chiefs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets)",
-   "link": "https://www.fantasylabs.com/articles/kenneth-walker-player-props-patriots-vs-chiefs-prediction-best-nfl-prop-bets-today-best-nfl-player-props-anytime-td-scorer-mnf-best-bets/",
-   "summary": "You don&#8217;t have access to this content. The post Kenneth Walker Player Props | Patriots vs. Chiefs Prediction: Best NFL Prop Bets Today, Best NFL Player Props, Anytime TD Scorer (MNF Best Bets) appeared first on FantasyLabs .",
-   "published": "Mon, 21 Dec 2026 22:59:43 +0000",
-   "source": "FantasyLabs",
-   "kind": "news",
-   "golfers": [
-    "Danny Walker"
    ]
   },
   {
