@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-23T19:01:00Z",
+ "updatedUtc": "2026-12-24T01:29:45Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 3,
-  "golfersMentioned": 6,
-  "news": 3,
+  "items": 5,
+  "golfersMentioned": 8,
+  "news": 5,
   "chatter": 0
  },
  "sources": [
@@ -113,9 +113,9 @@
   },
   {
    "source": "Google News: PGA WD",
-   "ok": false,
-   "items": 0,
-   "error": "HTTP 429"
+   "ok": true,
+   "items": 100,
+   "error": null
   },
   {
    "source": "r/dfsports",
@@ -137,6 +137,12 @@
   }
  ],
  "mentions": [
+  {
+   "name": "Ben Martin",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
   {
    "name": "Michael Johnson",
    "news": 1,
@@ -172,9 +178,26 @@
    "news": 1,
    "chatter": 0,
    "total": 1
+  },
+  {
+   "name": "Blades Brown",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
   }
  ],
  "items": [
+  {
+   "title": "UTSA vs. Air Force Prediction: Best NCAAF Picks Today, CFB Best Bets for Prediction Markets (Dec. 23)",
+   "link": "https://www.fantasylabs.com/articles/utsa-vs-air-force-prediction-best-ncaaf-picks-today-cfb-best-bets-for-prediction-markets-dec-23/",
+   "summary": "The Polymarket promo code LABS is perfect to use on the Lockheed Martin Armed Forces Bowl, and this UTSA vs. Air... The post UTSA vs. Air Force Prediction: Best NCAAF Picks Today, CFB Best Bets for Prediction Markets (Dec. 23) appeared first on FantasyLabs .",
+   "published": "Wed, 23 Dec 2026 20:05:23 +0000",
+   "source": "FantasyLabs",
+   "kind": "news",
+   "golfers": [
+    "Ben Martin"
+   ]
+  },
   {
    "title": "Who Should I Start for Week 16? Tyler Warren, Pat Freiermuth, Kyle Pitts Sr., Harold Fannin Jr., Hunter Henry, Gunnar Helm, Juwan Johnson, Cade Otton, Colston Loveland, Travis Kelce",
    "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-tyler-warren-pat-freiermuth-kyle-pitts-sr-harold-fannin-jr-hunter-henry-gunnar-helm-juwan-johnson-cade-otton-colston-loveland-travis-kelce/2029289",
@@ -209,6 +232,17 @@
     "Benjamin James",
     "Jordan L. Smith",
     "Taylor Moore"
+   ]
+  },
+  {
+   "title": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks - DP World Tour",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHBvbkFuZDlfbkw4STV6TUp3ejg3b194bE43Ui1ZTWFUR1RrNzdYdEVfbjI3d1JlVzhvN0Vhb00xN0I5d2JlWlRCODZBZjltTmt4YW9aenFybVpnUHVIM0NkN1ROUVkzSWRFVGROQVFUazNzekk1dEZEM0RzLUtQczd4dGJ4RW5mUDlWVGpTZUY5UnNETFlmYkliUlBUdk9vaVhnOU4tMWw5bmEzcVFFdHNNQkdMRE9CWk52a0FGd2R5Wnc?oc=5",
+   "summary": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks DP World Tour",
+   "published": "Tue, 15 Dec 2026 13:29:18 GMT",
+   "source": "Google News: PGA WD",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown"
    ]
   }
  ]
