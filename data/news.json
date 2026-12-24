@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-24T10:26:31Z",
+ "updatedUtc": "2026-12-24T18:46:04Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
-  "golfersMentioned": 8,
-  "news": 5,
+  "items": 4,
+  "golfersMentioned": 4,
+  "news": 4,
   "chatter": 0
  },
  "sources": [
@@ -107,9 +107,9 @@
   },
   {
    "source": "Google News: PGA DFS",
-   "ok": true,
-   "items": 100,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP 429"
   },
   {
    "source": "Google News: PGA WD",
@@ -138,43 +138,19 @@
  ],
  "mentions": [
   {
-   "name": "Benjamin James",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
    "name": "Jordan L. Smith",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Taylor Moore",
+   "name": "Harris English",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
    "name": "Ben Martin",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Michael Johnson",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Chris Kirk",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Carson Young",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -188,16 +164,25 @@
  ],
  "items": [
   {
-   "title": "Christmas Day Fantasy Football Start 'Em, Sit 'Em - Jordan Love, Josh Jacobs, Matthew Golden, Christian Watson, Caleb Williams, Rome Odunze, Josh Allen, James Cook III, DJ Moore, Bo Nix, Jonah Coleman, Pat Bryant, Blake Corum, Davante Adams, Sam Darnold, Jaxon Smith-Njigba, Zach Charbonnet",
-   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-christmas-friday-week-16-2026/2028498",
-   "summary": "Happy Holidays, and welcome to the RotoBaller Christmas Day start 'em, sit 'em picks for Week 16! The NFL has [&#8230;]",
-   "published": "Thu, 24 Dec 2026 01:35:21 +0000",
+   "title": "Who Should I Start for Week 16? DeVonta Smith, Tank Dell, Tank Bigsby, Woody Marks, Jawhar Jordan, Marvin Harrison Jr., Xavier Hutchinson, Makai Lemon, Nico Collins",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-devonta-smith-tank-dell-tank-bigsby-woody-marks-jawhar-jordan-marvin-harrison-jr-xavier-hutchinson-makai-lemon-nico-collins-2/2029315",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Thu, 24 Dec 2026 18:23:08 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Benjamin James",
-    "Jordan L. Smith",
-    "Taylor Moore"
+    "Jordan L. Smith"
+   ]
+  },
+  {
+   "title": "EPL DFS Lineup Picks for DraftKings And FanDuel (12/26/26) - English Premier League Soccer Matchweek 17",
+   "link": "https://www.rotoballer.com/epl-dfs-lineup-picks-for-draftkings-and-fanduel-matchweek-17-english-premier-league-soccer-2/2029980",
+   "summary": "Welcome back to \"The Kick-Off!\" and welcome to the 2026-27 season! 'We're gonna press on, and we're gonna have the [&#8230;]",
+   "published": "Thu, 24 Dec 2026 15:56:39 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Harris English"
    ]
   },
   {
@@ -209,29 +194,6 @@
    "kind": "news",
    "golfers": [
     "Ben Martin"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 16? Tyler Warren, Pat Freiermuth, Kyle Pitts Sr., Harold Fannin Jr., Hunter Henry, Gunnar Helm, Juwan Johnson, Cade Otton, Colston Loveland, Travis Kelce",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-tyler-warren-pat-freiermuth-kyle-pitts-sr-harold-fannin-jr-hunter-henry-gunnar-helm-juwan-johnson-cade-otton-colston-loveland-travis-kelce/2029289",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Wed, 23 Dec 2026 17:57:27 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Michael Johnson"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 16? Will Howard, Baker Mayfield, Cam Ward, Jordan Love, Kirk Cousins, Jacoby Brissett, Bo Nix, Patrick Mahomes II, Jayden Daniels, Bryce Young",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-will-howard-baker-mayfield-cam-ward-jordan-love-kirk-cousins-jacoby-brissett-bo-nix-patrick-mahomes-ii-jayden-daniels-bryce-young-2/2027654",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Wed, 23 Dec 2026 17:55:23 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Chris Kirk",
-    "Carson Young"
    ]
   },
   {
