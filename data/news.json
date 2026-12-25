@@ -1,5 +1,5 @@
 {
- "updatedUtc": "2026-12-24T18:46:04Z",
+ "updatedUtc": "2026-12-25T01:21:15Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
@@ -107,9 +107,9 @@
   },
   {
    "source": "Google News: PGA DFS",
-   "ok": false,
-   "items": 0,
-   "error": "HTTP 429"
+   "ok": true,
+   "items": 100,
+   "error": null
   },
   {
    "source": "Google News: PGA WD",
@@ -139,6 +139,18 @@
  "mentions": [
   {
    "name": "Jordan L. Smith",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Blades Brown",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Troy Merritt",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -148,21 +160,32 @@
    "news": 1,
    "chatter": 0,
    "total": 1
-  },
-  {
-   "name": "Ben Martin",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Blades Brown",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 16) - Chase Brown, Samaje Perine, Jordan Addison, Jacory Croskey-Merritt, Aaron Jones Sr.",
+   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-16-2026/2030138",
+   "summary": "Hey RotoBallers! For the second time this season, the NFL will have a special Saturday slate. This weekend, we will [&#8230;]",
+   "published": "Thu, 24 Dec 2026 20:25:53 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown",
+    "Troy Merritt"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 16? Tanner McKee, C.J. Stroud, Carson Beck, Tommy DeVito, Trevor Lawrence, Brock Purdy, Malik Willis, Geno Smith, Joe Burrow, Justin Herbert",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-tanner-mckee-c-j-stroud-carson-beck-tommy-devito-trevor-lawrence-brock-purdy-malik-willis-geno-smith-joe-burrow-justin-herbert/2030132",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Thu, 24 Dec 2026 19:21:58 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith"
+   ]
+  },
   {
    "title": "Who Should I Start for Week 16? DeVonta Smith, Tank Dell, Tank Bigsby, Woody Marks, Jawhar Jordan, Marvin Harrison Jr., Xavier Hutchinson, Makai Lemon, Nico Collins",
    "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-devonta-smith-tank-dell-tank-bigsby-woody-marks-jawhar-jordan-marvin-harrison-jr-xavier-hutchinson-makai-lemon-nico-collins-2/2029315",
@@ -183,28 +206,6 @@
    "kind": "news",
    "golfers": [
     "Harris English"
-   ]
-  },
-  {
-   "title": "UTSA vs. Air Force Prediction: Best NCAAF Picks Today, CFB Best Bets for Prediction Markets (Dec. 23)",
-   "link": "https://www.fantasylabs.com/articles/utsa-vs-air-force-prediction-best-ncaaf-picks-today-cfb-best-bets-for-prediction-markets-dec-23/",
-   "summary": "The Polymarket promo code LABS is perfect to use on the Lockheed Martin Armed Forces Bowl, and this UTSA vs. Air... The post UTSA vs. Air Force Prediction: Best NCAAF Picks Today, CFB Best Bets for Prediction Markets (Dec. 23) appeared first on FantasyLabs .",
-   "published": "Wed, 23 Dec 2026 20:05:23 +0000",
-   "source": "FantasyLabs",
-   "kind": "news",
-   "golfers": [
-    "Ben Martin"
-   ]
-  },
-  {
-   "title": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks - DP World Tour",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOHBvbkFuZDlfbkw4STV6TUp3ejg3b194bE43Ui1ZTWFUR1RrNzdYdEVfbjI3d1JlVzhvN0Vhb00xN0I5d2JlWlRCODZBZjltTmt4YW9aenFybVpnUHVIM0NkN1ROUVkzSWRFVGROQVFUazNzekk1dEZEM0RzLUtQczd4dGJ4RW5mUDlWVGpTZUY5UnNETFlmYkliUlBUdk9vaVhnOU4tMWw5bmEzcVFFdHNNQkdMRE9CWk52a0FGd2R5Wnc?oc=5",
-   "summary": "Dan Brown ready for mental reset on the DP World Tour after injury setbacks DP World Tour",
-   "published": "Tue, 15 Dec 2026 13:29:18 GMT",
-   "source": "Google News: PGA WD",
-   "kind": "news",
-   "golfers": [
-    "Blades Brown"
    ]
   }
  ]
