@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-26T17:41:19Z",
+ "updatedUtc": "2026-12-26T21:52:46Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 8,
-  "golfersMentioned": 7,
-  "news": 8,
+  "items": 9,
+  "golfersMentioned": 10,
+  "news": 9,
   "chatter": 0
  },
  "sources": [
@@ -95,9 +95,9 @@
   },
   {
    "source": "Golf.com",
-   "ok": true,
-   "items": 10,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "no items"
   },
   {
    "source": "GolfWRX",
@@ -138,22 +138,40 @@
  ],
  "mentions": [
   {
-   "name": "Carson Young",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
    "name": "Troy Merritt",
    "news": 2,
    "chatter": 0,
    "total": 2
   },
   {
-   "name": "Blades Brown",
-   "news": 2,
+   "name": "Harry Hall",
+   "news": 1,
    "chatter": 0,
-   "total": 2
+   "total": 1
+  },
+  {
+   "name": "Jordan L. Smith",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Denny McCarthy",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Will Gordon",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Carson Young",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
   },
   {
    "name": "Michael Johnson",
@@ -174,13 +192,47 @@
    "total": 1
   },
   {
-   "name": "Benjamin James",
+   "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
    "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Who Should I Start for Week 16? Emeka Egbuka, J.K. Dobbins, Tyler Allgeier, DK Metcalf, Breece Hall, Ted Hurst III, Denzel Boston, Tre Tucker, Caleb Douglas, Braelon Allen",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-emeka-egbuka-j-k-dobbins-tyler-allgeier-dk-metcalf-breece-hall-ted-hurst-iii-denzel-boston-tre-tucker-caleb-douglas-braelon-allen/2031583",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sat, 26 Dec 2026 19:18:55 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Harry Hall"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 16? Jared Goff, J.J. McCarthy, Tommy DeVito, Geno Smith, Justin Herbert, Fernando Mendoza, Shedeur Sanders, Spencer Rattler, Dak Prescott",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-jared-goff-j-j-mccarthy-tommy-devito-geno-smith-justin-herbert-fernando-mendoza-shedeur-sanders-spencer-rattler-dak-prescott-2/2031475",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sat, 26 Dec 2026 19:12:57 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Jordan L. Smith",
+    "Denny McCarthy"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 16? Quinshon Judkins, Jakobi Meyers, KC Concepcion Jr., Rashee Rice, Malachi Fields, Josh Downs, Garrett Wilson, Ollie Gordon II, Jeremiyah Love",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-quinshon-judkins-jakobi-meyers-kc-concepcion-jr-rashee-rice-malachi-fields-josh-downs-garrett-wilson-ollie-gordon-ii-jeremiyah-love-2/2031614",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 16 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Sat, 26 Dec 2026 19:10:47 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Will Gordon"
+   ]
+  },
   {
    "title": "Who Should I Start for Week 16? Will Howard, Baker Mayfield, Cam Ward, Carson Beck, Jacoby Brissett, Patrick Mahomes II, Bryce Young, Trevor Lawrence, Brock Purdy, Malik Willis",
    "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-will-howard-baker-mayfield-cam-ward-carson-beck-jacoby-brissett-patrick-mahomes-ii-bryce-young-trevor-lawrence-brock-purdy-malik-willis/2031370",
@@ -238,37 +290,14 @@
    ]
   },
   {
-   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 16) - Chase Brown, Samaje Perine, Jordan Addison, Jacory Croskey-Merritt, Aaron Jones Sr.",
+   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 16) - Samaje Perine, Jordan Addison, Jacory Croskey-Merritt, Aaron Jones Sr.",
    "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-16-2026/2030138",
    "summary": "Hey RotoBallers! For the second time this season, the NFL will have a special Saturday slate. This weekend, we will [&#8230;]",
    "published": "Sat, 26 Dec 2026 15:17:53 +0000",
    "source": "RotoBaller",
    "kind": "news",
    "golfers": [
-    "Blades Brown",
     "Troy Merritt"
-   ]
-  },
-  {
-   "title": "Fantasy Football Landmines to Avoid for Week 16 - Bryce Young, Patrick Mahomes, Garrett Wilson, more",
-   "link": "https://www.rotoballer.com/fantasy-football-landmines-to-avoid-for-week-16-2026/2030073",
-   "summary": "Congratulations if you've gotten past the First Round! Now, it's time for Round Two, so close to winning a championship [&#8230;]",
-   "published": "Sat, 26 Dec 2026 15:05:32 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Carson Young"
-   ]
-  },
-  {
-   "title": "76ers vs. Lakers Predictions: Christmas Day NBA odds, picks, and player props",
-   "link": "https://vsin.com/nba/76ers-vs-lakers-predictions-christmas-day-nba-odds-picks-and-player-props/",
-   "summary": "LeBron James will get a chance to beat his former team, as his Philadelphia 76ers take on the Los Angeles Lakers on Christmas Day. This should be an exciting part of the NBA&#8217;s five-game slate on December 25, 2026. Keep reading for odds, picks, and player props for this game, and make sure you also [&#8230;] The post 76ers vs. Lakers Predictions: Christmas Day NBA odds, picks, and player prop",
-   "published": "Fri, 25 Dec 2026 05:59:02 +0000",
-   "source": "VSiN",
-   "kind": "news",
-   "golfers": [
-    "Benjamin James"
    ]
   }
  ]
