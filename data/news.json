@@ -1,5 +1,5 @@
 {
- "updatedUtc": "2026-12-26T21:52:46Z",
+ "updatedUtc": "2026-12-27T05:49:08Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
@@ -95,9 +95,9 @@
   },
   {
    "source": "Golf.com",
-   "ok": false,
-   "items": 0,
-   "error": "no items"
+   "ok": true,
+   "items": 10,
+   "error": null
   },
   {
    "source": "GolfWRX",
@@ -138,7 +138,7 @@
  ],
  "mentions": [
   {
-   "name": "Troy Merritt",
+   "name": "Michael Johnson",
    "news": 2,
    "chatter": 0,
    "total": 2
@@ -174,12 +174,6 @@
    "total": 1
   },
   {
-   "name": "Michael Johnson",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
    "name": "Matt Wallace",
    "news": 1,
    "chatter": 0,
@@ -192,6 +186,12 @@
    "total": 1
   },
   {
+   "name": "Troy Merritt",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
    "name": "Blades Brown",
    "news": 1,
    "chatter": 0,
@@ -199,6 +199,17 @@
   }
  ],
  "items": [
+  {
+   "title": "5 Fantasy Football Bold Predictions - John Johnson's Week 16 Picks (2026)",
+   "link": "https://www.rotoballer.com/week-16-fantasy-football-bold-predictions-john-johnsons-5-picks-2026/2030009",
+   "summary": "Week 16 is the second round of the playoffs for most fantasy football leagues. For managers who are missing key [&#8230;]",
+   "published": "Sat, 26 Dec 2026 23:27:03 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Michael Johnson"
+   ]
+  },
   {
    "title": "Who Should I Start for Week 16? Emeka Egbuka, J.K. Dobbins, Tyler Allgeier, DK Metcalf, Breece Hall, Ted Hurst III, Denzel Boston, Tre Tucker, Caleb Douglas, Braelon Allen",
    "link": "https://www.rotoballer.com/who-should-i-start-for-week-16-emeka-egbuka-j-k-dobbins-tyler-allgeier-dk-metcalf-breece-hall-ted-hurst-iii-denzel-boston-tre-tucker-caleb-douglas-braelon-allen/2031583",
@@ -287,17 +298,6 @@
    "kind": "news",
    "golfers": [
     "Blades Brown"
-   ]
-  },
-  {
-   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 16) - Samaje Perine, Jordan Addison, Jacory Croskey-Merritt, Aaron Jones Sr.",
-   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-16-2026/2030138",
-   "summary": "Hey RotoBallers! For the second time this season, the NFL will have a special Saturday slate. This weekend, we will [&#8230;]",
-   "published": "Sat, 26 Dec 2026 15:17:53 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Troy Merritt"
    ]
   }
  ]
