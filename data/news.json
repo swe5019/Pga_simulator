@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2026-12-31T17:14:46Z",
+ "updatedUtc": "2026-12-31T23:38:35Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 2,
-  "golfersMentioned": 2,
-  "news": 2,
+  "items": 4,
+  "golfersMentioned": 3,
+  "news": 4,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "no items"
+   "error": "HTTP 404"
   },
   {
    "source": "VSiN",
@@ -138,19 +138,47 @@
  ],
  "mentions": [
   {
-   "name": "Michael Johnson",
+   "name": "Blades Brown",
+   "news": 2,
+   "chatter": 0,
+   "total": 2
+  },
+  {
+   "name": "Chris Kirk",
    "news": 1,
    "chatter": 0,
    "total": 1
   },
   {
-   "name": "Blades Brown",
+   "name": "Michael Johnson",
    "news": 1,
    "chatter": 0,
    "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Who Should I Start for Week 17? Tee Higgins, Zay Flowers, Justice Hill, Derrick Henry, Mike Gesicki, Mark Andrews, Chase Brown, Samaje Perine, Ja'Kobi Lane, Ja'Marr Chase, Andrei Iosivas",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-17-tee-higgins-zay-flowers-justice-hill-derrick-henry-mike-gesicki-mark-andrews-chase-brown-samaje-perine-jakobi-lane-jamarr-chase-andrei-iosivas/2034364",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 17 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Thu, 31 Dec 2026 19:25:22 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Blades Brown"
+   ]
+  },
+  {
+   "title": "Who Should I Start for Week 17? Jacoby Brissett, Joe Burrow, Kirk Cousins, Jayden Daniels, Brock Purdy, Justin Herbert, Baker Mayfield, Caleb Williams, Patrick Mahomes II, Trevor Lawrence",
+   "link": "https://www.rotoballer.com/who-should-i-start-for-week-17-jacoby-brissett-joe-burrow-kirk-cousins-jayden-daniels-brock-purdy-justin-herbert-baker-mayfield-caleb-williams-patrick-mahomes-ii-trevor-lawrence-2/2035098",
+   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 17 fantasy football lineup decisions involve [&#8230;]",
+   "published": "Thu, 31 Dec 2026 19:23:05 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Chris Kirk"
+   ]
+  },
   {
    "title": "2026 Fantasy Football TE Rankings - Week 17 Start, Sit Tight Ends",
    "link": "https://www.rotoballer.com/2026-fantasy-football-te-rankings-week-17-start-sit-tight-ends/2035078",
