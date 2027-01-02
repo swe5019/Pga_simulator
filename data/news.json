@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2027-01-01T23:41:30Z",
+ "updatedUtc": "2027-01-02T06:23:36Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 5,
+  "items": 4,
   "golfersMentioned": 5,
-  "news": 5,
+  "news": 4,
   "chatter": 0
  },
  "sources": [
@@ -43,7 +43,7 @@
    "source": "Action Network",
    "ok": false,
    "items": 0,
-   "error": "HTTP 404"
+   "error": "no items"
   },
   {
    "source": "VSiN",
@@ -138,12 +138,6 @@
  ],
  "mentions": [
   {
-   "name": "David Ford",
-   "news": 2,
-   "chatter": 0,
-   "total": 2
-  },
-  {
    "name": "Luke List",
    "news": 1,
    "chatter": 0,
@@ -151,6 +145,12 @@
   },
   {
    "name": "Matt Wallace",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "David Ford",
    "news": 1,
    "chatter": 0,
    "total": 1
@@ -212,17 +212,6 @@
    "kind": "news",
    "golfers": [
     "Troy Merritt"
-   ]
-  },
-  {
-   "title": "Mid-Week Waiver Wire Rankings for Week 17 (2026): Fantasy Football Pickups for Tyrone Tracy Jr., Ryan Flournoy, Ja'Kobi Lane, Brevyn Spann-Ford, Jameis Winston, more",
-   "link": "https://www.rotoballer.com/mid-week-waiver-wire-rankings-fantasy-football-week-17-2026/2034169",
-   "summary": "Championship week has arrived! Welcome back, RotoBallers, for more waiver-wire advice for championship week. Congratulations to all the managers who [&#8230;]",
-   "published": "Fri, 01 Jan 2027 16:10:37 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "David Ford"
    ]
   }
  ]
