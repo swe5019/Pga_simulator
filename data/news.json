@@ -1,11 +1,11 @@
 {
- "updatedUtc": "2027-01-02T06:23:36Z",
+ "updatedUtc": "2027-01-02T16:18:04Z",
  "slate": "RSM_2026",
  "event": "",
  "counts": {
-  "items": 4,
-  "golfersMentioned": 5,
-  "news": 4,
+  "items": 3,
+  "golfersMentioned": 3,
+  "news": 3,
   "chatter": 0
  },
  "sources": [
@@ -107,9 +107,9 @@
   },
   {
    "source": "Google News: PGA DFS",
-   "ok": true,
-   "items": 100,
-   "error": null
+   "ok": false,
+   "items": 0,
+   "error": "HTTP 429"
   },
   {
    "source": "Google News: PGA WD",
@@ -138,37 +138,47 @@
  ],
  "mentions": [
   {
-   "name": "Luke List",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Matt Wallace",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "David Ford",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
-   "name": "Michael Johnson",
-   "news": 1,
-   "chatter": 0,
-   "total": 1
-  },
-  {
    "name": "Troy Merritt",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Carson Young",
+   "news": 1,
+   "chatter": 0,
+   "total": 1
+  },
+  {
+   "name": "Luke List",
    "news": 1,
    "chatter": 0,
    "total": 1
   }
  ],
  "items": [
+  {
+   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 17) - Antonio Williams, Jacory Croskey-Merritt, Rashee Rice, Omarion Hampton",
+   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-17-2026/2035603",
+   "summary": "Hey RotoBallers! We have another Saturday slate of NFL action! This weekend, the Washington Commanders will look to stay alive [&#8230;]",
+   "published": "Sat, 02 Jan 2027 14:30:42 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Troy Merritt"
+   ]
+  },
+  {
+   "title": "Fantasy Football Landmines to Avoid for Week 17 - Cam Ward, Bryce Young, Malik Nabers, more",
+   "link": "https://www.rotoballer.com/fantasy-football-landmines-to-avoid-for-week-17-2026/2035759",
+   "summary": "Happy New Year, RotoBallers! You're probably here because you're playing in your fantasy league's championship game and need a few [&#8230;]",
+   "published": "Sat, 02 Jan 2027 13:30:53 +0000",
+   "source": "RotoBaller",
+   "kind": "news",
+   "golfers": [
+    "Carson Young"
+   ]
+  },
   {
    "title": "8 resorts we'd book for golf trips in 2027",
    "link": "https://golf.com/travel/8-resorts-book-golf-trips-2027/",
@@ -178,40 +188,6 @@
    "kind": "news",
    "golfers": [
     "Luke List"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 17? Kaelon Black, Braelon Allen, Cam Skattebo, Emeka Egbuka, Jaylen Warren, Denzel Boston, Travis Etienne Jr., Ryan Flournoy, Harrison Wallace III",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-17-kaelon-black-braelon-allen-cam-skattebo-emeka-egbuka-jaylen-warren-denzel-boston-travis-etienne-jr-ryan-flournoy-harrison-wallace-iii-2/2035831",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 17 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Fri, 01 Jan 2027 17:48:53 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Matt Wallace"
-   ]
-  },
-  {
-   "title": "Who Should I Start for Week 17? Dalton Kincaid, Brevyn Spann-Ford, Colston Loveland, Sam LaPorta, T.J. Hockenson, Juwan Johnson, Dallas Goedert, Tommy Tremble, Gunnar Helm",
-   "link": "https://www.rotoballer.com/who-should-i-start-for-week-17-dalton-kincaid-brevyn-spann-ford-colston-loveland-sam-laporta-t-j-hockenson-juwan-johnson-dallas-goedert-tommy-tremble-gunnar-helm-2/2035802",
-   "summary": "Who Should I Start? Who Should I Sit? Some of the most common Week 17 fantasy football lineup decisions involve [&#8230;]",
-   "published": "Fri, 01 Jan 2027 17:44:30 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "David Ford",
-    "Michael Johnson"
-   ]
-  },
-  {
-   "title": "Saturday Fantasy Football Start 'Em, Sit 'Em (Week 17) - Antonio Williams, Jacory Croskey-Merritt, Rashee Rice, Omarion Hampton",
-   "link": "https://www.rotoballer.com/fantasy-football-start-em-sit-em-saturday-week-17-2026/2035603",
-   "summary": "Hey RotoBallers! We have another Saturday slate of NFL action! This weekend, the Washington Commanders will look to stay alive [&#8230;]",
-   "published": "Fri, 01 Jan 2027 16:55:42 +0000",
-   "source": "RotoBaller",
-   "kind": "news",
-   "golfers": [
-    "Troy Merritt"
    ]
   }
  ]
